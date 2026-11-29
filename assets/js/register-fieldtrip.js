@@ -1,10 +1,10 @@
-/* Bowling: shared endpoint, trip-specific registration and payment. */
+/* Skating: shared endpoint, trip-specific registration and payment. */
 (function () {
   'use strict';
   const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwhK9l0Ve9IVj9GU4F0BttzPtPD52tMxWNIBs2EUIf5Xg8prXlOQ8UD2Bon74K2aOtH/exec';
-  const TRIP_ID = 'bowling-2026-11-04';
+  const TRIP_ID = 'skate-2026-12-09';
   const PRICE = 12;
-  const CLOSE_AT = Date.parse('2026-11-02T08:00:00Z');
+  const CLOSE_AT = Date.parse('2026-12-07T08:00:00Z');
   const isClosed = () => Date.now() >= CLOSE_AT;
   const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const form = document.getElementById('reg-form');
@@ -16,9 +16,11 @@
 
   function updateTotal() {
     const cards = Array.from(list.children), count = cards.length;
-    document.getElementById('total-amount').textContent = '$' + count * PRICE;
-    document.getElementById('total-breakdown').textContent = count + ' participant' + (count === 1 ? '' : 's') + ' × $' + PRICE;
-    if (!inFlight) {submit.textContent = 'Continue to payment · $' + count * PRICE + ' ↗'; submit.disabled = isClosed();}
+    const skaters = cards.filter(card => card.querySelector('[data-field="type"]').value !== "chaperone").length;
+    document.getElementById('total-amount').textContent = '$' + skaters * PRICE;
+    document.getElementById('total-breakdown').textContent = skaters + ' skater' + (skaters === 1 ? '' : 's') + ' × $' + PRICE + ' · ' + (count - skaters) + ' free chaperone(s)';
+    document.querySelector('.payment-help').hidden = !skaters;
+    if (!inFlight) {submit.textContent = skaters ? 'Continue to payment · $' + skaters * PRICE + ' ↗' : 'Confirm free registration'; submit.disabled = isClosed();}
     document.getElementById('add-participant').disabled = count >= 50 || isClosed();
     document.getElementById('registration-closed').hidden = !isClosed();
     cards.forEach(function(card, index) {
@@ -39,22 +41,19 @@
     card.innerHTML = '<legend class="sr-only">Participant '+counter+'</legend><div class="pc-header"><span class="pc-title"></span><button type="button" class="pc-remove">Remove</button></div>' +
       '<div class="reg-row-grid-2"><div><label class="reg-label" for="'+prefix+'-first">First name<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-first" data-field="firstName" required autocomplete="off" maxlength="100"></div>' +
       '<div><label class="reg-label" for="'+prefix+'-last">Last name<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-last" data-field="lastName" required autocomplete="off" maxlength="100"></div></div>' +
-      '<div><label class="reg-label" for="'+prefix+'-type">Participant type<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-type" data-field="type" required><option value="student">Student</option><option value="adult">Adult who will bowl</option></select></div>' +
+      '<div><label class="reg-label" for="'+prefix+'-type">Participant type<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-type" data-field="type" required><option value="student">Student</option><option value="adult">Adult skater</option><option value="guest">Child skater (family or friend)</option><option value="chaperone">Adult chaperone (not skating)</option></select></div>' +
       '<div class="reg-row-grid-2" data-student-fields><div><label class="reg-label" for="'+prefix+'-program">Student program<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-program" data-field="program" required><option value="">Choose a program</option><option value="full-time">Full-time</option><option value="homeschool">Part-time / homeschool</option></select></div>' +
       '<div><label class="reg-label" for="'+prefix+'-age">Student age<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-age" data-field="age" type="number" min="1" max="99" step="1" inputmode="numeric" required></div></div>';
     const supervision = document.createElement('div');
-    supervision.innerHTML = '<div data-supervision hidden><label class="reg-label" for="'+prefix+'-supervision">Part-time student supervision<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-supervision" data-field="supervision"><option value="">Choose an arrangement</option><option value="adult">Attending with a supervising adult</option><option value="teacher">Teacher drop-off (age 13 or older)</option><option value="mary-approved">Mary-approved teacher drop-off (age 12 or younger)</option></select><label class="reg-check" data-mary-confirm hidden><input type="checkbox" data-field="maryApproved"><span>Mary has personally approved my child attending without our own supervising adult. Text Mary before selecting this option.</span></label></div>';
+    supervision.innerHTML = '<div data-supervision hidden><label class="reg-label" for="'+prefix+'-supervision">Part-time student supervision<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-supervision" data-field="supervision"><option value="">Choose an arrangement</option><option value="adult">Attending with a supervising adult</option><option value="teacher">Teacher drop-off (Mary approved)</option><option value="bus">School bus (Mary approved)</option></select><label class="reg-check" data-mary-confirm hidden><input type="checkbox" data-field="maryApproved"><span>Mary has approved this arrangement for my child. Text Mary for approval by December 6.</span></label></div>';
     card.appendChild(supervision);
     function updateSupervision() {
       const show = card.querySelector('[data-field="type"]').value === 'student' && card.querySelector('[data-field="program"]').value === 'homeschool';
       const select = card.querySelector('[data-field="supervision"]');
       const approved = card.querySelector('[data-field="maryApproved"]');
-      const age = Number(card.querySelector('[data-field="age"]').value);
       card.querySelector('[data-supervision]').hidden = !show;
       select.required = show; select.disabled = !show;
-      for(const option of select.options) {option.disabled = option.value === 'teacher' ? age < 13 : option.value === 'mary-approved' ? age > 12 : false;}
-      if(select.selectedOptions[0].disabled)select.value='';
-      const confirm = show && select.value === 'mary-approved';
+      const confirm = show && ['teacher','bus'].includes(select.value);
       card.querySelector('[data-mary-confirm]').hidden = !confirm; approved.required = confirm; approved.disabled = !confirm;
     }
     card.addEventListener('change', updateSupervision);
@@ -82,8 +81,8 @@
   function value(name) {return form.elements.namedItem(name).value.trim();}
   function buildPayload() {
     return {
-      action:'bowling_submit',
-      trip:{id:TRIP_ID,name:'Bowling at River City Lanes',date:'2026-11-04',deadline:'2026-11-01',pricePerPersonUSD:PRICE},
+      action:'skate_submit',
+      trip:{id:TRIP_ID,name:'Christmas Roller Skating at Skate Plaza',date:'2026-12-09',deadline:'2026-12-06',pricePerPersonUSD:PRICE},
       parent:{firstName:value('parentFirstName'),lastName:value('parentLastName'),email:value('parentEmail'),phone:value('parentPhone')},
       participants:Array.from(list.children).map(function(card) {
         const field = function(name) {return card.querySelector('[data-field="'+name+'"]').value.trim();};
@@ -117,12 +116,21 @@
         } catch (_) {retryKey = crypto.randomUUID();}
       }
       payload.requestId = retryKey;
-      const config = await readJSON(BACKEND_URL + '?action=bowling_config');
+      const config = await readJSON(BACKEND_URL + '?action=skate_config');
       if (config.mode !== 'live' || !config.ok || config.tripId !== TRIP_ID || config.priceUSD !== PRICE || !config.ready) {
-        showError('Bowling registration is not open. Please contact Mary.'); return;
+        showError('Skating registration is not open. Please contact Mary.'); return;
       }
       const result = await readJSON(BACKEND_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       if (!result.ok) {showError(result.error || 'We could not save your registration. Please try again.');return;}
+      if (result.confirmed && result.paymentRequired === false && /^SK-[a-f0-9-]+$/i.test(result.registrationId || '')) {
+        form.hidden = true;
+        const notice = document.getElementById('checkout-cancelled');
+        notice.textContent = 'Your chaperone registration is confirmed. No payment is due. Reference: ' + result.registrationId;
+        notice.setAttribute('role', 'status');
+        notice.hidden = false;
+        sessionStorage.removeItem(TRIP_ID);
+        return;
+      }
       if (!result.checkoutUrl) {showError('We could not open payment. Your registration is not complete. Please try again or contact Mary.');return;}
       const destination = new URL(result.checkoutUrl);
       if (destination.protocol !== 'https:' || destination.hostname !== 'checkout.stripe.com') throw new Error('Invalid payment destination');

@@ -55,6 +55,7 @@ function doPost(e) {
       return json_(handlePumpkin_(payload));
     }
     if(payload && (payload.action === "bowling_submit" || (payload.trip && payload.trip.id === "bowling-2026-11-04"))) return json_(handleBowling_(payload));
+    if(payload && (payload.action === "skate_submit" || payload.trip?.id === "skate-2026-12-09")) return json_(handleSkate_(payload));
     const result = handleSubmission(payload);
     return json_(result);
   } catch (err) {
@@ -68,6 +69,8 @@ function doGet(e) {
   if (params.action === "lunchOptOutConfig") return json_(lunchOptOutConfig_());
   if (params.action === "hiddenAcresConfig") return json_(hiddenAcresConfig_());
   if (params.action === "hiddenAcresStatus") return json_(hiddenAcresStatus_(params.session_id));
+  if (params.action === "skate_config") return json_(skateConfig_());
+  if (params.action === "skate_status") return json_(skateStatus_(params.session_id));
   if (params.action === "bowling_config") return json_(bowlingConfig_());
   if (params.action === "bowling_status") return json_(bowlingStatus_(params.session_id));
   if (params.action === "pumpkin_config") return json_(pumpkinConfig_());

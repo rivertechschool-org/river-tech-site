@@ -13,24 +13,25 @@
     title.textContent = 'Payment confirmation preview';
     status.textContent = 'No payment is checked or recorded in this preview.'; return;
   }
+  const skate = new URLSearchParams(location.search).get('trip') === 'skate-2026-12-09';
   try {
-    const response = await fetch(endpoint + '?action=bowling_status&session_id=' + encodeURIComponent(session));
+    const response = await fetch(endpoint + '?action=' + (skate ? 'skate_status' : 'bowling_status') + '&session_id=' + encodeURIComponent(session));
     if (!response.ok) throw new Error('connection');
     let result = await response.json();
     // Preserve confirmation links for the previous trip, using its own verifier.
-    if (!result.ok) {
+    if (!skate && !result.ok) {
       const pumpkin = await fetch(endpoint + '?action=pumpkin_status&session_id=' + encodeURIComponent(session));
       if(pumpkin.ok) {const old = await pumpkin.json();if(old.ok && old.tripId==='pumpkin-patch-2026-10-07')result=old;}
     }
-    if (!result.ok) {
+    if (!skate && !result.ok) {
       const previous = await fetch(endpoint + '?action=hiddenAcresStatus&session_id=' + encodeURIComponent(session));
       if (previous.ok) {const old = await previous.json(); if (old.ok && old.tripId === 'hidden-acres-2026-09-16') result = old;}
     }
-    if (!result.ok || !['bowling-2026-11-04','pumpkin-patch-2026-10-07','hidden-acres-2026-09-16'].includes(result.tripId)) throw new Error('unverified');
+    if (!result.ok || !['skate-2026-12-09','bowling-2026-11-04','pumpkin-patch-2026-10-07','hidden-acres-2026-09-16'].includes(result.tripId)) throw new Error('unverified');
     document.getElementById('upcoming-trip-details').hidden = result.tripId !== 'bowling-2026-11-04';
     if (result.paid) {
-      title.textContent = result.tripId === 'bowling-2026-11-04' ? 'You’re signed up' : 'Previous payment confirmed';
-      status.textContent = result.tripId === 'bowling-2026-11-04'
+      title.textContent = (skate || result.tripId === 'bowling-2026-11-04') ? 'You’re signed up' : 'Previous payment confirmed';
+      status.textContent = skate ? 'Your Skate Plaza registration and payment are confirmed. See you Wednesday, December 9.' : result.tripId === 'bowling-2026-11-04'
         ? 'Your Bowling registration and payment are confirmed. We look forward to seeing you on Wednesday, November 4.'
         : 'Your previous field-trip registration and payment are confirmed.';
       document.getElementById('confirmation-reference').textContent = 'Registration reference: ' + result.registrationId;
