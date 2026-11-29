@@ -41,9 +41,14 @@
     card.innerHTML = '<legend class="sr-only">Participant '+counter+'</legend><div class="pc-header"><span class="pc-title"></span><button type="button" class="pc-remove">Remove</button></div>' +
       '<div class="reg-row-grid-2"><div><label class="reg-label" for="'+prefix+'-first">First name<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-first" data-field="firstName" required autocomplete="off" maxlength="100"></div>' +
       '<div><label class="reg-label" for="'+prefix+'-last">Last name<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-last" data-field="lastName" required autocomplete="off" maxlength="100"></div></div>' +
-      '<div><label class="reg-label" for="'+prefix+'-type">Participant type<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-type" data-field="type" required><option value="student">Student</option><option value="adult">Adult skater</option><option value="guest">Child skater (family or friend)</option><option value="chaperone">Adult chaperone (not skating)</option></select></div>' +
+      '<div><label class="reg-label" for="'+prefix+'-type">Participant type<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-type" data-field="type" required><option value="student">Student</option><option value="adult">Adult skater (not chaperoning)</option><option value="chaperone-skater">Adult chaperone (skating)</option><option value="guest">Child skater (family or friend)</option><option value="chaperone">Adult chaperone (not skating)</option></select></div>' +
       '<div class="reg-row-grid-2" data-student-fields><div><label class="reg-label" for="'+prefix+'-program">Student program<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-program" data-field="program" required><option value="">Choose a program</option><option value="full-time">Full-time</option><option value="homeschool">Part-time / homeschool</option></select></div>' +
       '<div><label class="reg-label" for="'+prefix+'-age">Student age<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-age" data-field="age" type="number" min="1" max="99" step="1" inputmode="numeric" required></div></div>';
+    const contact = document.createElement('div');
+    contact.hidden = true;
+    contact.innerHTML = '<label class="reg-label" for="'+prefix+'-chaperone-phone">Chaperone phone number<span class="req">*</span></label><input class="reg-input" id="'+prefix+'-chaperone-phone" data-field="chaperonePhone" type="tel" maxlength="40" disabled>';
+    card.appendChild(contact);
+    const contactNumber = contact.querySelector('input');
     const supervision = document.createElement('div');
     supervision.innerHTML = '<div data-supervision hidden><label class="reg-label" for="'+prefix+'-supervision">Part-time student supervision<span class="req">*</span></label><select class="reg-select" id="'+prefix+'-supervision" data-field="supervision"><option value="">Choose an arrangement</option><option value="adult">Attending with a supervising adult</option><option value="teacher">Teacher drop-off (Mary approved)</option><option value="bus">School bus (Mary approved)</option></select><label class="reg-check" data-mary-confirm hidden><input type="checkbox" data-field="maryApproved"><span>Mary has approved this arrangement for my child. Text Mary for approval by December 6.</span></label></div>';
     card.appendChild(supervision);
@@ -64,6 +69,10 @@
     });
     card.querySelector('[data-field="type"]').addEventListener('change', function() {
       const student = this.value === 'student';
+      const chaperone = ['chaperone','chaperone-skater'].includes(this.value);
+      contact.hidden = !chaperone;
+      contactNumber.disabled = !chaperone;
+      contactNumber.required = chaperone;
       card.querySelector('[data-student-fields]').hidden = !student;
       ['program','age'].forEach(function(name) {
         const field = card.querySelector('[data-field="'+name+'"]');
@@ -87,7 +96,7 @@
       participants:Array.from(list.children).map(function(card) {
         const field = function(name) {return card.querySelector('[data-field="'+name+'"]').value.trim();};
         const student = field('type') === 'student';
-        return {firstName:field('firstName'),lastName:field('lastName'),age:student ? field('age') : '',type:field('type'),program:student ? field('program') : '',priceUSD:PRICE,supervision:field('supervision'),maryApproved:card.querySelector('[data-field="maryApproved"]').checked};
+        return {firstName:field('firstName'),lastName:field('lastName'),age:student ? field('age') : '',type:field('type'),program:student ? field('program') : '',chaperonePhone:card.querySelector('[data-field="chaperonePhone"]').disabled ? '' : field('chaperonePhone'),supervision:field('supervision'),maryApproved:card.querySelector('[data-field="maryApproved"]').checked};
       })
     };
   }
@@ -101,6 +110,7 @@
     if (!form.reportValidity()) return;
     const payload = buildPayload();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.parent.email)) {showError('Please enter a valid email address.');return;}
+    if (payload.participants.some(part => ['chaperone','chaperone-skater'].includes(part.type) && part.chaperonePhone.replace(/\D/g,'').length < 7)) {showError('Enter a valid phone number for every adult chaperone.');return;}
     if (preview) {showError('Preview checked: the required fields are complete. No registration or payment has been sent.');return;}
     inFlight = true; submit.disabled = true; submit.textContent = 'Opening secure payment…';
     try {

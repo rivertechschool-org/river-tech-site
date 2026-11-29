@@ -11,7 +11,7 @@ const SK_CLOSE_AT = '2026-12-07T08:00:00Z'; // Midnight after Sunday, Pacific St
 let SK_RUNTIME_CONFIG = null; // Owner-run isolated verification only; never set from public input.
 function skCfg_(key) { return SK_RUNTIME_CONFIG ? SK_RUNTIME_CONFIG[key] : cfg(key); }
 function skTab_() { return SK_RUNTIME_CONFIG && SK_RUNTIME_CONFIG.SK_QA_TAB ? SK_RUNTIME_CONFIG.SK_QA_TAB : SK_TAB; }
-const SK_HEADERS = ['Registration ID','Submitted (UTC)','Status','Student Program','Parent First','Parent Last','Parent Email','Parent Phone','Participant First','Participant Last','Participant Age','Participant Type','Transportation','Price (USD)','Registration Total (USD)','Paid','Request Hash','Stripe Session ID','Checkout URL'];
+const SK_HEADERS = ['Registration ID','Submitted (UTC)','Status','Student Program','Parent First','Parent Last','Parent Email','Parent Phone','Participant First','Participant Last','Participant Age','Participant Type','Transportation','Price (USD)','Registration Total (USD)','Paid','Request Hash','Stripe Session ID','Checkout URL','Chaperone Phone'];
 
 function skateConfig_() {
   const closed = skCfg_('SK_REGISTRATION_OPEN') === 'false' || new Date().getTime() >= new Date(SK_CLOSE_AT).getTime();
@@ -28,13 +28,18 @@ function skNormalize_(p) {
   if(!Array.isArray(p.participants) || p.participants.length<1 || p.participants.length>50)throw Error('Please add between one and fifty participants.');
   const seen=new Set();
   const participants=p.participants.map(function(part,i){
-    if(!part || !skText_(part.firstName) || !skText_(part.lastName) || ['student','adult','chaperone','guest'].indexOf(part.type)<0)throw Error('Participant '+(i+1)+': please complete the required information.');
+    if(!part || !skText_(part.firstName) || !skText_(part.lastName) || ['student','adult','chaperone','chaperone-skater','guest'].indexOf(part.type)<0)throw Error('Participant '+(i+1)+': please complete the required information.');
     if(part.type==='student' && (!/^\d{1,2}$/.test(String(part.age)) || Number(part.age)<1 || ['full-time','homeschool'].indexOf(part.program)<0))throw Error('Student '+(i+1)+': please enter an age and choose a program.');
     if(part.type==='student' && part.program==='homeschool' &&
       (!['adult','teacher','bus'].includes(part.supervision) ||
         (part.supervision!=='adult' && part.maryApproved!==true)))
       throw Error('Ask Mary for approval before choosing teacher drop-off or the school bus.');
     const normalized={firstName:part.firstName.trim(),lastName:part.lastName.trim(),type:part.type,age:part.type==='student'?Number(part.age):'',program:part.type==='student'?part.program:'',supervision:part.type==='student'&&part.program==='homeschool'?part.supervision:''};
+    if(skIsChaperone_(part.type) && part.chaperonePhone != null && part.chaperonePhone !== '') {
+      if(!skText_(part.chaperonePhone,40) || part.chaperonePhone.replace(/\D/g,'').length<7)
+        throw Error('Participant '+(i+1)+': enter a valid chaperone phone number.');
+      normalized.chaperonePhone=part.chaperonePhone.trim();
+    }
     const key=[normalized.firstName,normalized.lastName,normalized.type,normalized.age].join('|').normalize('NFKC').toLowerCase();
     if(seen.has(key))throw Error('A participant is listed twice. Please remove the duplicate.');
     seen.add(key);return normalized;
@@ -51,7 +56,12 @@ function skSheet_() {
   let sh=ss.getSheetByName(skTab_());
   if(!sh)sh=ss.insertSheet(skTab_());
   if(sh.getLastRow()===0){sh.appendRow(SK_HEADERS);sh.getRange(1,1,1,SK_HEADERS.length).setFontWeight('bold');sh.setFrozenRows(1);}
-  if(JSON.stringify(sh.getRange(1,1,1,SK_HEADERS.length).getValues()[0])!==JSON.stringify(SK_HEADERS))throw Error('Registration sheet needs attention.');
+  const header=sh.getRange(1,1,1,SK_HEADERS.length).getValues()[0];
+  if(header[19]==='' && JSON.stringify(header.slice(0,19))===JSON.stringify(SK_HEADERS.slice(0,19))) {
+    sh.getRange(1,20).setValue(SK_HEADERS[19]).setFontWeight('bold');
+    header[19]=SK_HEADERS[19];
+  }
+  if(JSON.stringify(header)!==JSON.stringify(SK_HEADERS))throw Error('Registration sheet needs attention.');
   return sh;
 }
 function skRows_(sh,id) {
@@ -69,6 +79,7 @@ function skStripe_(path,params,key) {
   if(response.getResponseCode()<200 || response.getResponseCode()>=300)throw Error('Payment service is unavailable. Please try again with the same details.');
   return JSON.parse(response.getContentText());
 }
+function skIsChaperone_(type) { return type==='chaperone' || type==='chaperone-skater'; }
 function skPrice_(type) { return type==='chaperone' ? 0 : SK_PRICE_USD; }
 function skTransport_(part) {
   if(part.program==='full-time')return 'School transportation';
@@ -111,12 +122,15 @@ function handleSkate_(payload) {
       generation=session.id;
     }
     if(!rows.length) {
+      if(p.participants.some(function(part){return skIsChaperone_(part.type) && !part.chaperonePhone;}))
+        return {ok:false,error:'Enter a phone number for every adult chaperone. Reload the form if the field is missing.'};
       const submitted=new Date().toISOString();
-      const values=p.participants.map(function(part){return [id,submitted,(total?'Submitted (awaiting payment)':'Confirmed (no payment required)'),part.program,skCellText_(p.parent.firstName),skCellText_(p.parent.lastName),skCellText_(p.parent.email),skCellText_(p.parent.phone),skCellText_(part.firstName),skCellText_(part.lastName),part.age,part.type,skTransport_(part),skPrice_(part.type),total,part.type==='chaperone'?'Not required':'No',hash,'',''];});
+      const values=p.participants.map(function(part){return [id,submitted,(total?'Submitted (awaiting payment)':'Confirmed (no payment required)'),part.program,skCellText_(p.parent.firstName),skCellText_(p.parent.lastName),skCellText_(p.parent.email),skCellText_(p.parent.phone),skCellText_(part.firstName),skCellText_(part.lastName),part.age,part.type,skTransport_(part),skPrice_(part.type),total,part.type==='chaperone'?'Not required':'No',hash,'','',skCellText_(part.chaperonePhone)];});
       const first=sh.getLastRow()+1;
       // Keep contact details and signed dates as entered; leave amount columns numeric.
       sh.getRange(first,2,values.length,1).setNumberFormat('@');
       sh.getRange(first,5,values.length,6).setNumberFormat('@');
+      sh.getRange(first,20,values.length,1).setNumberFormat('@');
       sh.getRange(first,1,values.length,SK_HEADERS.length).setValues(values);
       SpreadsheetApp.flush();
       const saved=sh.getRange(first,1,values.length,SK_HEADERS.length).getValues();
