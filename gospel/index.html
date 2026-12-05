@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.rivertechschool.com/gospel/">
+<meta name="theme-color" content="#201622">
+<meta name="description" content="Sing gospel in Post Falls. A new three-part gospel choir starts in February 2027.">
+<title>Sing Gospel in Post Falls | River Tech</title>
+<link rel="stylesheet" href="style.css">
+<script src="tracks.js" defer></script>
+<script src="player.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="mark" href="#main">Sing Gospel<span>Post Falls</span></a>
+    <nav aria-label="Main">
+      <a href="#find-your-part">Find your part</a>
+      <a class="nav-join" href="#join">Join the choir</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-photo"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">Post Falls, Idaho · February 2027</p>
+        <h1 id="hero-title">Sing<br><em>Gospel.</em></h1>
+        <p class="lede">There’s a moment when the other voices come in and you can feel the harmony all around you. Come sing with us this February.</p>
+        <div class="hero-links">
+          <a class="button gold" href="#join">Join the choir</a>
+          <a class="text-link" href="#find-your-part">Try a harmony</a>
+        </div>
+      </div>
+      <p class="photo-credit">From Dan Hegelund’s choir archive</p>
+    </div>
+  </section>
+
+  <section class="section rehearsal" id="find-your-part" aria-labelledby="part-title">
+    <div class="wrap rehearsal-inner">
+      <div class="section-copy">
+        <p class="kicker">Listen &amp; sing along</p>
+        <h2 id="part-title">Find your part.</h2>
+        <p>Hear the same phrase in soprano, alto, and baritone. Sing along with each line and notice where your voice feels most at home.</p>
+        <p class="muted">Still unsure? Choose “Help me find my part” when you sign up.</p>
+      </div>
+      <section class="player" aria-label="Everywhere II harmony player">
+        <div class="player-head">
+          <h3>Everywhere II</h3>
+          <p id="player-description">Hear the full harmony, then pick a line to try.</p>
+        </div>
+        <div class="part-buttons" role="group" aria-label="Choose a recording">
+          <button type="button" data-part="all" aria-pressed="true">All three</button>
+          <button type="button" data-part="soprano" aria-pressed="false">Soprano</button>
+          <button type="button" data-part="alto" aria-pressed="false">Alto</button>
+          <button type="button" data-part="baritone" aria-pressed="false">Baritone</button>
+        </div>
+        <div class="transport">
+          <button type="button" class="play" id="play" disabled>Play</button>
+          <div class="progress">
+            <label class="sr-only" for="seek">Playback position</label>
+            <input id="seek" type="range" min="0" max="1" value="0" step="0.05" disabled>
+            <div class="timestamps"><span id="elapsed">0:00</span><span id="length">0:00</span></div>
+          </div>
+          <button type="button" class="loop" id="loop" aria-pressed="false" disabled>Loop</button>
+        </div>
+        <p class="player-status" id="player-status" role="status"></p>
+        
+      </section>
+    </div>
+  </section>
+
+  <section class="concert section" id="watch" aria-labelledby="watch-title">
+    <div class="wrap film-inner">
+      <div class="section-copy">
+        <p class="kicker">From the concert archive</p>
+        <h2 id="watch-title">Hear the choir in full voice.</h2>
+        <p>Listen to the singers answer back, then hear how the whole room joins in.</p>
+      </div>
+      <video controls playsinline preload="none" poster="film-poster.jpg" aria-label="Past gospel choir performances">
+        <source src="campaign-draft.mp4" type="video/mp4">
+      </video>
+      <div class="archive-photos" aria-label="Photos from past choirs">
+        <img src="album-choir.jpg" alt="Gospel singers in blue and white robes clap together" loading="lazy" width="843" height="562">
+        <img src="album-stage.jpg" alt="Six singers performing together under blue stage lights" loading="lazy" width="843" height="630">
+      </div>
+    </div>
+  </section>
+
+  <section class="section signup" id="join" aria-labelledby="join-title">
+    <div class="wrap signup-inner">
+      <div class="section-copy">
+        <p class="kicker">February 2027 · Post Falls</p>
+        <h2 id="join-title">Come sing with us.</h2>
+        <p>Let us know you’re interested, and we’ll follow up with details for the first rehearsal.</p>
+      </div>
+      <form id="interest-form" action="mailto:learn@rivertech.me">
+        
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="part">Which part would you like to try? <span>(optional)</span></label>
+        <select id="part" name="part">
+          <option value="">Choose a part</option>
+          <option value="soprano">Soprano</option>
+          <option value="alto">Alto</option>
+          <option value="baritone">Baritone</option>
+          <option value="help">Help me find my part</option>
+        </select>
+        <button class="button dark" type="submit">Open signup email</button>
+        <p class="form-note">This opens an email to River Tech. Send it to let us know you’d like to sing.</p>
+        <noscript><p>To sign up, email <a href="mailto:learn@rivertech.me?subject=Gospel%20choir%20signup">learn@rivertech.me</a>.</p></noscript>
+        <p id="signup-status" class="signup-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>Sing Gospel · Post Falls</span><a href="https://www.rivertechschool.com/">River Tech School</a></div></footer>
+</body>
+</html>
