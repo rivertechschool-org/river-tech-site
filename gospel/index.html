@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://www.rivertechschool.com/gospel/">
-<meta name="theme-color" content="#201622">
+<meta name="theme-color" content="#100c12">
 <meta name="description" content="Sing gospel in Post Falls. A new three-part gospel choir starts in February 2027.">
 <title>Sing Gospel in Post Falls | River Tech</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=concert-poster-2027">
 <script src="tracks.js?v=2027-choir-continuous" defer></script>
 <script src="player.js" defer></script>
 </head>
@@ -24,18 +24,20 @@
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-photo"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="kicker">Post Falls, Idaho · February 2027</p>
-        <h1 id="hero-title">Sing<br><em>Gospel.</em></h1>
-        <p class="lede">There’s a moment when the other voices come in and you can feel the harmony all around you. Come sing with us this February.</p>
+        <h1 id="hero-title">Sing <span>Gospel</span></h1>
+        <p class="lede">A new gospel choir starts in Post Falls this February. Come find your part and sing in three-part harmony.</p>
         <div class="hero-links">
           <a class="button gold" href="#join">Join the choir</a>
           <a class="text-link" href="#find-your-part">Try a harmony</a>
         </div>
       </div>
-      <p class="photo-credit">From Dan Hegelund’s choir archive</p>
+      <figure class="hero-scene">
+        <img src="media/choir-stage.webp" srcset="media/choir-stage-mobile.webp 820w, media/choir-stage.webp 1680w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1300px) 60vw, 780px" alt="Full gospel choir on a magenta-and-gold stage before a standing audience" width="1680" height="1095" fetchpriority="high">
+        <figcaption>From Dan Hegelund’s choir archive</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -83,9 +85,10 @@
       <video controls playsinline preload="metadata" poster="film-poster.jpg" aria-label="35-second gospel choir recruitment video draft">
         <source src="campaign-draft.mp4" type="video/mp4">
       </video>
-      <div class="archive-photos" aria-label="Photos from past choirs">
-        <img src="album-choir.jpg" alt="Gospel singers in blue and white robes clap together" loading="lazy" width="843" height="562">
-        <img src="album-stage.jpg" alt="Six singers performing together under blue stage lights" loading="lazy" width="843" height="630">
+      <div class="archive-photos" role="group" aria-label="Photos from past gospel concerts">
+        <img class="archive-choir" src="media/choir-red.webp" alt="Gospel choir in white singing and clapping under red stage lights" loading="lazy" width="1100" height="733">
+        <img class="archive-solo" src="media/choir-solo.webp" alt="Soloist singing into a microphone against a deep blue stage backdrop" loading="lazy" width="720" height="478">
+        <img class="archive-ensemble" src="media/choir-ensemble.webp" alt="Four singers performing together at the front of a blue-lit stage" loading="lazy" width="820" height="615">
       </div>
     </div>
   </section>
