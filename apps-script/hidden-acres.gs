@@ -143,6 +143,7 @@ function hiddenAcresStatus_(sessionId) {
 }
 // Recovery for a parent who paid but closed Stripe without returning to the site.
 function reconcileHiddenAcresPayments() {
+  try { reconcileChristmasPartyPayments(); } catch(err) { Logger.log("Christmas party recovery: "+err.message); }
   try { reconcileSkatePayments(); } catch(err) { Logger.log("Skate recovery pending: "+err.message); }
   try { reconcileBowlingPayments(); } catch(err) { Logger.log('Bowling recovery pending: '+err.message); }
   // Keep the existing hourly trigger and recover the new trip independently.
