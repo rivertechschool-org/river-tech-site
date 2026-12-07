@@ -173,6 +173,27 @@ h2 {
 
 .concert { background: linear-gradient(160deg, #321724, var(--night) 55%); color: var(--paper); }
 video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--night); border: 1px solid #b9859166; border-radius: 5px; }
+.archive-images {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.archive-portraits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 780px);
+  margin-inline: auto;
+  gap: clamp(.7rem, 2vw, 1.6rem);
+}
+.archive-portraits img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid #ffca76bc;
+  border-radius: 50%;
+}
 .archive-photos {
   grid-column: 1 / -1;
   display: grid;
@@ -219,6 +240,9 @@ footer { background: var(--night); color: var(--paper); }
   .archive-photos img { aspect-ratio: 1.25; }
 }
 @media (max-width: 560px) {
+  .archive-portraits { max-width: 350px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .archive-portraits img { grid-column: span 2; }
+  .archive-portraits img:nth-child(4) { grid-column: 2 / span 2; }
   .mast-inner { min-height: 60px; gap: .5rem; }
   .mark { font-size: 1.05rem; }
   .mark span { display: none; }
