@@ -247,7 +247,7 @@ CSS = """
 .tp-role{font-family:var(--font-display);font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;
   color:var(--color-teacher-bg);margin:0 0 6px}
 .tp-line{font-family:var(--font-body);font-size:.92rem;line-height:1.55;color:#55516d;margin:0}
-.tp-teaches{font-family:var(--font-body);font-size:.88rem;font-style:italic;color:#7a7590;margin:8px 0 0}
+.tp-teaches{font-family:var(--font-body);font-size:.88rem;font-style:italic;color:#655f79;margin:8px 0 0}
 .tp-week{margin-top:14px;border-top:1px solid #e3ded4;padding-top:12px}
 .tp-week[hidden]{display:none}
 .tp-week h4{font-family:var(--font-display);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
@@ -502,7 +502,7 @@ def build():
         tabs.append('<button class="schedule-tab%s" type="button" data-who="%s">%s<br><small>%s</small></button>'
                     % (" active" if first else "", ini, p["name"].split()[0], p["role"]))
         panels.append(
-            '<div class="tpw-panel" id="tpw-%s"%s>%s<div class="schedule-table-wrap">'
+            '<div class="tpw-panel" id="tpw-%s"%s>%s<div class="schedule-table-wrap" tabindex="0" role="region" aria-label="Weekly teaching schedule">'
             '<table class="schedule-table"><thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th>'
             '<th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead><tbody>%s</tbody></table></div>'
             '<p class="tp-wfoot">%s&rsquo;s week &mdash; Quarter 1, as of %s. The same source as the '

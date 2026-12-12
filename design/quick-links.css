@@ -1,0 +1,36 @@
+/* Search and enrollment shortcuts within the existing header. */
+[data-open-search], .mobile-header .quick-enroll {
+  color: #272443; font: 600 16px var(--font-nav); text-decoration: none;
+  background: none; border: 0; padding: 0 4px; min-height: 44px;
+  cursor: pointer; display: inline-flex; align-items: center;
+}
+[data-open-search]:hover, .mobile-header .quick-enroll:hover { text-decoration: underline; }
+.mobile-header .hamburger { min-height: 44px; min-width: 32px; }
+@media (max-width: 370px) {
+  .mobile-header { padding: 0 7px; }
+  .mobile-header .mobile-logo { padding: 7px; }
+  .mobile-header [data-open-search], .mobile-header .quick-enroll { font-size: 14px; }
+}
+#site-search {
+  box-sizing: border-box; margin: auto; padding: clamp(16px, 4vw, 28px); width: min(640px, 94vw);
+  max-height: 80dvh; overflow: auto; background: #f6f4f0; color: #272443; border: 1px solid;
+  text-align: left; font: 17px/1.45 var(--font-nav);
+}
+#site-search::backdrop { background: rgba(39,36,67,.46); }
+#site-search form { float: right; }
+#site-search button { font-size: 28px; width: 44px; min-height: 44px; color: inherit; }
+#site-search label { display: block; padding: 10px 0; font-weight: 600; }
+#site-search input { width: 100%; padding: 12px; font: inherit; border: 1px solid; color: inherit; background: white; }
+#site-search p { margin: 4px 0; font: inherit; }
+#site-search .search-status { font-size: 15px; }
+#site-results a { display: block; padding: 12px 0; color: inherit; text-decoration: none; border-bottom: 1px solid #cecad0; }
+#site-results a:hover strong { text-decoration: underline; }
+.content-area a.cta-btn, .content-area a.cta-btn:hover { color: #9d2724; opacity: 1; }
+.content-area a.cta-btn:hover { text-decoration: underline; }
+.content-area p a:not(.cta-btn), .footer-bottom p a { color: #af302a; }
+.tpw .schedule-tab.active small, .tpw .schedule-table-wrap td small { opacity: 1 !important; }
+.tpw .schedule-tab.active { background-color: #b32928; }
+.tpw .schedule-table-wrap td small { color: #605c70; }
+@media (max-width: 520px) {
+  .professional-reference img { float: none !important; display: block; margin: 0 auto 1rem !important; }
+}

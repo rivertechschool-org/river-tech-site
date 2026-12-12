@@ -145,13 +145,15 @@
       text-align: center;
       font-family: 'Avenir Next', 'Avenir', sans-serif;
       font-size: 0.85rem;
-      color: #e21c21;
+      color: #b32928;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       font-weight: 600;
       margin-bottom: 1.5rem;
     }
   </style>
+<link rel="stylesheet" href="/design/quick-links.css?v=20261211">
+<script defer src="/design/search.js?v=20261211"></script>
 </head>
 <body>
 
@@ -191,13 +193,14 @@
     <a href="enrollment.html">Enrollment</a>
     <div class="sidebar-submenu">
       <a href="enrollment.html">How to Enroll</a>
+      <a href="/pages/enrollment.html#school-tours">School Tours</a>
       <a href="/pages/family-hub.html#billing/tuition">Tuition</a>
       <a href="/pages/family-hub.html#answers">FAQs</a>
       <a href="/pages/family-hub.html#billing/tax-credit">Tax Credit</a>
     </div>
     </div>
     <div class="nav-group">
-    <a href="/pages/family-hub.html">Resources</a><div class="sidebar-submenu"><a href="https://rivertech.me/">Parent Portal</a><a href="/pages/family-hub.html#calendar/dates">Calendar &amp; Schedules</a><a href="/pages/family-hub.html#shows">Performance Resources</a><a href="/pages/family-hub.html#daily">School Day &amp; Policies</a><a href="/pages/family-hub.html#daily/syllabuses">Course Syllabuses</a></div>
+    <a href="/pages/family-hub.html">Family Hub</a><div class="sidebar-submenu"><a href="https://rivertech.me/">Parent Portal</a><a href="/pages/family-hub.html#calendar/dates">Calendar &amp; Schedules</a><a href="/pages/family-hub.html#shows">Performance Resources</a><a href="/pages/family-hub.html#daily">School Day &amp; Policies</a><a href="/pages/family-hub.html#daily/syllabuses">Course Syllabuses</a></div>
     </div>
     <div class="nav-group">
     <a href="../pages/gallery.html">Media</a>
@@ -213,7 +216,9 @@
 </div>
 
 <!-- Top Bar -->
+<dialog aria-label="Search River Tech" id="site-search"><form method="dialog"><button aria-label="Close search">×</button></form><label for="site-query">What are you looking for?</label><input autocomplete="off" id="site-query" placeholder="Try tuition, dress code, or teachers" type="search"/><div aria-live="polite" id="site-results"></div></dialog>
 <div class="top-bar">
+  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
   <a href="join-wait-pool.html" class="enroll-btn">Join the Wait Pool</a>
   <div class="social-icons">
     <a href="https://www.youtube.com/@PostFalls" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
@@ -228,6 +233,8 @@
 <!-- Mobile Header -->
 <div class="mobile-header">
   <a href="../index.html" class="mobile-logo">River Tech</a>
+  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
+  <a class="quick-enroll" href="/pages/enrollment.html">Enrollment</a>
   <button class="hamburger" aria-label="Open menu">☰</button>
 </div>
 
@@ -260,6 +267,7 @@
   <a href="enrollment.html">Enrollment</a>
   <div class="mobile-submenu">
     <a href="enrollment.html">How to Enroll</a>
+      <a href="/pages/enrollment.html#school-tours">School Tours</a>
     <a href="/pages/family-hub.html#billing/tuition">Tuition</a>
     <a href="/pages/family-hub.html#answers">FAQs</a>
     <a href="/pages/family-hub.html#billing/tax-credit">Tax Credit</a>
@@ -285,7 +293,7 @@
     </div>
 
     <p class="gallery-intro">A glimpse into daily life at River Tech: technology projects, performing arts, sports, field trips, and the joy of learning.</p>
-    <div class="gallery-count">81 Photos</div>
+    <div class="gallery-count"></div>
 
     <!-- Gallery Grid -->
     <div class="gallery-grid" id="galleryGrid">
@@ -306,286 +314,250 @@
         <img src="../assets/images/wix/Math_Tutoring.jpg" alt="Math tutoring at River Tech" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/P1088629.jpeg','River Tech students and activities')" aria-label="View photo: River Tech activities">
-        <img src="../assets/images/wix/P1088629.jpeg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/P1088629.jpeg','Group portrait at River Tech')" aria-label="View photo: Group portrait at River Tech">
+        <img src="../assets/images/wix/P1088629.jpeg" alt="Group portrait at River Tech" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/IMG-3768.jpg','River Tech school life')" aria-label="View photo: School life">
-        <img src="../assets/images/wix/IMG-3768.jpg" alt="River Tech school life" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/IMG-3768.jpg','Students working at classroom tables')" aria-label="View photo: Students working at classroom tables">
+        <img src="../assets/images/wix/IMG-3768.jpg" alt="Students working at classroom tables" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/IMG_1102.jpg','River Tech campus')" aria-label="View photo: River Tech campus">
-        <img src="../assets/images/wix/IMG_1102.jpg" alt="River Tech campus" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/IMG_1102.jpg','Playroom with activity mats')" aria-label="View photo: Playroom with activity mats">
+        <img src="../assets/images/wix/IMG_1102.jpg" alt="Playroom with activity mats" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/girls_learning.jpeg','Girls learning at River Tech')" aria-label="View photo: Girls learning">
-        <img src="../assets/images/wix/girls_learning.jpeg" alt="Girls learning at River Tech" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/girls_learning.jpeg','Working together on a writing activity')" aria-label="View photo: Working together on a writing activity">
+        <img src="../assets/images/wix/girls_learning.jpeg" alt="Working together on a writing activity" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/83c5b99cb1344ae1b625d133cdb2905c.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/83c5b99cb1344ae1b625d133cdb2905c.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/367412406_10230879091950939_7563678879718274235_n.jpg','Outdoor portrait of a couple')" aria-label="View photo: Outdoor portrait of a couple">
+        <img src="../assets/images/wix/367412406_10230879091950939_7563678879718274235_n.jpg" alt="Outdoor portrait of a couple" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/83c5b99cb1344ae1b625d133cdb2905c_1.jpg','River Tech school activities')" aria-label="View photo: School activities">
-        <img src="../assets/images/wix/83c5b99cb1344ae1b625d133cdb2905c_1.jpg" alt="River Tech school activities" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/52358964_2223077694422317_37895854564216.jpg','Outdoor portrait of a couple')" aria-label="View photo: Outdoor portrait of a couple">
+        <img src="../assets/images/wix/52358964_2223077694422317_37895854564216.jpg" alt="Outdoor portrait of a couple" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/9c608a_e8e93ff8b3fe4fffb1f68d1f2a2b37ff_mv2_d_5735_5735_s_4_.jpg','River Tech school photo')" aria-label="View photo: River Tech">
-        <img src="../assets/images/wix/9c608a_e8e93ff8b3fe4fffb1f68d1f2a2b37ff_mv2_d_5735_5735_s_4_.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/IMG_6189_edited_edited_edited_edited.jpg','Outdoor portrait')" aria-label="View photo: Outdoor portrait">
+        <img src="../assets/images/wix/IMG_6189_edited_edited_edited_edited.jpg" alt="Outdoor portrait" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/11062b_d578b9d4ffba48c68d086ec29fe9e6f0f000.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/11062b_d578b9d4ffba48c68d086ec29fe9e6f0f000.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/Staff_Bio_Image_enhanced.jpeg','Outdoor portrait of a couple')" aria-label="View photo: Outdoor portrait of a couple">
+        <img src="../assets/images/wix/Staff_Bio_Image_enhanced.jpeg" alt="Outdoor portrait of a couple" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/367412406_10230879091950939_7563678879718274235_n.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/367412406_10230879091950939_7563678879718274235_n.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_1207ef6d140f4608ab23cf528ef6d001_mv2.jpg','Story time in the classroom')" aria-label="View photo: Story time in the classroom">
+        <img src="../assets/images/wix/a3f9bc_1207ef6d140f4608ab23cf528ef6d001_mv2.jpg" alt="Story time in the classroom" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/367412406_10230879091950939_7563678879718274235_n_1.jpg','River Tech students and activities')" aria-label="View photo: River Tech activities">
-        <img src="../assets/images/wix/367412406_10230879091950939_7563678879718274235_n_1.jpg" alt="River Tech students and activities" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_134cf7b92d814f3ea0483f225817582d_mv2.jpg','Students working together at a table')" aria-label="View photo: Students working together at a table">
+        <img src="../assets/images/wix/a3f9bc_134cf7b92d814f3ea0483f225817582d_mv2.jpg" alt="Students working together at a table" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/52358964_2223077694422317_37895854564216.jpg','River Tech school community')" aria-label="View photo: School community">
-        <img src="../assets/images/wix/52358964_2223077694422317_37895854564216.jpg" alt="River Tech school community" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_19e4d730b69648c3a889fd7dd9c408d4_mv2.jpg','Cast members in costume onstage')" aria-label="View photo: Cast members in costume onstage">
+        <img src="../assets/images/wix/a3f9bc_19e4d730b69648c3a889fd7dd9c408d4_mv2.jpg" alt="Cast members in costume onstage" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/IMG_6189_edited_edited_edited_edited.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/IMG_6189_edited_edited_edited_edited.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_19f8c1dc69984173b01110b7e533b165_mv2.jpg','Performers taking a bow')" aria-label="View photo: Performers taking a bow">
+        <img src="../assets/images/wix/a3f9bc_19f8c1dc69984173b01110b7e533b165_mv2.jpg" alt="Performers taking a bow" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/Personal-Branding-Photo-1.jpg','River Tech faculty and staff')" aria-label="View photo: Faculty and staff">
-        <img src="../assets/images/wix/Personal-Branding-Photo-1.jpg" alt="River Tech faculty and staff" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_1bc6eaad5c7440f591a2e35a0c43e5b4_mv2.jpg','A tabletop demonstration for the class')" aria-label="View photo: A tabletop demonstration for the class">
+        <img src="../assets/images/wix/a3f9bc_1bc6eaad5c7440f591a2e35a0c43e5b4_mv2.jpg" alt="A tabletop demonstration for the class" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/Staff_Bio_Image_enhanced.jpeg','River Tech staff')" aria-label="View photo: River Tech staff">
-        <img src="../assets/images/wix/Staff_Bio_Image_enhanced.jpeg" alt="River Tech staff" loading="lazy">
-      </button>
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_1207ef6d140f4608ab23cf528ef6d001_mv2.jpg','River Tech students learning')" aria-label="View photo: Students learning">
-        <img src="../assets/images/wix/a3f9bc_1207ef6d140f4608ab23cf528ef6d001_mv2.jpg" alt="River Tech students learning" loading="lazy">
-      </button>
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_134cf7b92d814f3ea0483f225817582d_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_134cf7b92d814f3ea0483f225817582d_mv2.jpg" alt="River Tech school activity" loading="lazy">
-      </button>
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_19e4d730b69648c3a889fd7dd9c408d4_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_19e4d730b69648c3a889fd7dd9c408d4_mv2.jpg" alt="River Tech school activity" loading="lazy">
-      </button>
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_19f8c1dc69984173b01110b7e533b165_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_19f8c1dc69984173b01110b7e533b165_mv2.jpg" alt="River Tech school activity" loading="lazy">
-      </button>
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_1bc6eaad5c7440f591a2e35a0c43e5b4_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_1bc6eaad5c7440f591a2e35a0c43e5b4_mv2.jpg" alt="River Tech students" loading="lazy">
-      </button>
-
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_2049574d6feb495190887007b0a33f38_mv2.jpg','River Tech students at work')" aria-label="View photo: Students at work">
-        <img src="../assets/images/wix/a3f9bc_2049574d6feb495190887007b0a33f38_mv2.jpg" alt="River Tech students at work" loading="lazy">
-      </button>
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_243d758660d543e3abf63cf7a31825db_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_243d758660d543e3abf63cf7a31825db_mv2.jpg" alt="River Tech school activity" loading="lazy">
-      </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_26ced95213254015bf19434b93311cdf_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_26ced95213254015bf19434b93311cdf_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_2049574d6feb495190887007b0a33f38_mv2.jpg','Group photo on a field trip')" aria-label="View photo: Group photo on a field trip">
+        <img src="../assets/images/wix/a3f9bc_2049574d6feb495190887007b0a33f38_mv2.jpg" alt="Group photo on a field trip" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_2bbeeddf093a450db40147bd3015c36d_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_2bbeeddf093a450db40147bd3015c36d_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_243d758660d543e3abf63cf7a31825db_mv2.jpg','Reading a wildlife sign by the lake')" aria-label="View photo: Reading a wildlife sign by the lake">
+        <img src="../assets/images/wix/a3f9bc_243d758660d543e3abf63cf7a31825db_mv2.jpg" alt="Reading a wildlife sign by the lake" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_3b933c73a9b04e4cae238d043b5e4ca9_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_3b933c73a9b04e4cae238d043b5e4ca9_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_26ced95213254015bf19434b93311cdf_mv2.jpg','Students at an indoor activity park')" aria-label="View photo: Students at an indoor activity park">
+        <img src="../assets/images/wix/a3f9bc_26ced95213254015bf19434b93311cdf_mv2.jpg" alt="Students at an indoor activity park" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_442e8e9a06064f9d9a6ec3fa2cc54747_mv2.jpg','River Tech students and community')" aria-label="View photo: Students and community">
-        <img src="../assets/images/wix/a3f9bc_442e8e9a06064f9d9a6ec3fa2cc54747_mv2.jpg" alt="River Tech students and community" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_2bbeeddf093a450db40147bd3015c36d_mv2.jpg','Outdoor group activity on a field')" aria-label="View photo: Outdoor group activity on a field">
+        <img src="../assets/images/wix/a3f9bc_2bbeeddf093a450db40147bd3015c36d_mv2.jpg" alt="Outdoor group activity on a field" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_3b933c73a9b04e4cae238d043b5e4ca9_mv2.jpg','A presentation on the classroom screen')" aria-label="View photo: A presentation on the classroom screen">
+        <img src="../assets/images/wix/a3f9bc_3b933c73a9b04e4cae238d043b5e4ca9_mv2.jpg" alt="A presentation on the classroom screen" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_4cb9e73a068e49b0891a1809936b30fc_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_4cb9e73a068e49b0891a1809936b30fc_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_442e8e9a06064f9d9a6ec3fa2cc54747_mv2.jpg','Students gathered for a presentation')" aria-label="View photo: Students gathered for a presentation">
+        <img src="../assets/images/wix/a3f9bc_442e8e9a06064f9d9a6ec3fa2cc54747_mv2.jpg" alt="Students gathered for a presentation" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_4d9b9ac44fd84febb56ebb272ce2a09f_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_4d9b9ac44fd84febb56ebb272ce2a09f_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg','A student in costume')" aria-label="View photo: A student in costume">
+        <img src="../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg" alt="A student in costume" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5084db1b79e9451096693bc547401392_mv2.jpg','River Tech students learning')" aria-label="View photo: Students learning">
-        <img src="../assets/images/wix/a3f9bc_5084db1b79e9451096693bc547401392_mv2.jpg" alt="River Tech students learning" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_4cb9e73a068e49b0891a1809936b30fc_mv2.jpg','Students working outside with a wagon')" aria-label="View photo: Students working outside with a wagon">
+        <img src="../assets/images/wix/a3f9bc_4cb9e73a068e49b0891a1809936b30fc_mv2.jpg" alt="Students working outside with a wagon" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5278e0db2ace49099463e6baa74fc890_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_5278e0db2ace49099463e6baa74fc890_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_4d9b9ac44fd84febb56ebb272ce2a09f_mv2.jpg','Group swimming outdoors')" aria-label="View photo: Group swimming outdoors">
+        <img src="../assets/images/wix/a3f9bc_4d9b9ac44fd84febb56ebb272ce2a09f_mv2.jpg" alt="Group swimming outdoors" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_53a6d89502ca464788bae099ccb41af5_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_53a6d89502ca464788bae099ccb41af5_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5084db1b79e9451096693bc547401392_mv2.jpg','Students watching a presentation')" aria-label="View photo: Students watching a presentation">
+        <img src="../assets/images/wix/a3f9bc_5084db1b79e9451096693bc547401392_mv2.jpg" alt="Students watching a presentation" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_591b53c0e1114b46b04c3a9bce37dd57_mv2.jpg','River Tech school life')" aria-label="View photo: School life">
-        <img src="../assets/images/wix/a3f9bc_591b53c0e1114b46b04c3a9bce37dd57_mv2.jpg" alt="River Tech school life" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5278e0db2ace49099463e6baa74fc890_mv2.jpg','Students talking with a police officer')" aria-label="View photo: Students talking with a police officer">
+        <img src="../assets/images/wix/a3f9bc_5278e0db2ace49099463e6baa74fc890_mv2.jpg" alt="Students talking with a police officer" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5ad64d28f2b2417bad8f823534ffb743_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_5ad64d28f2b2417bad8f823534ffb743_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_53a6d89502ca464788bae099ccb41af5_mv2.jpg','Students showing their robotics projects')" aria-label="View photo: Students showing their robotics projects">
+        <img src="../assets/images/wix/a3f9bc_53a6d89502ca464788bae099ccb41af5_mv2.jpg" alt="Students showing their robotics projects" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5c86f1e1509c477ca09c8f688d753d54_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_5c86f1e1509c477ca09c8f688d753d54_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_591b53c0e1114b46b04c3a9bce37dd57_mv2.jpg','Filming in front of a green screen')" aria-label="View photo: Filming in front of a green screen">
+        <img src="../assets/images/wix/a3f9bc_591b53c0e1114b46b04c3a9bce37dd57_mv2.jpg" alt="Filming in front of a green screen" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_612705bf07704fd7b9bf7fea56213188_mv2.jpg','River Tech students at work')" aria-label="View photo: Students at work">
-        <img src="../assets/images/wix/a3f9bc_612705bf07704fd7b9bf7fea56213188_mv2.jpg" alt="River Tech students at work" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5ad64d28f2b2417bad8f823534ffb743_mv2.jpg','Students testing small robots')" aria-label="View photo: Students testing small robots">
+        <img src="../assets/images/wix/a3f9bc_5ad64d28f2b2417bad8f823534ffb743_mv2.jpg" alt="Students testing small robots" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_61f27fd3c55043e2956db3d141b74602_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_61f27fd3c55043e2956db3d141b74602_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_5c86f1e1509c477ca09c8f688d753d54_mv2.jpg','An experiment at the lab table')" aria-label="View photo: An experiment at the lab table">
+        <img src="../assets/images/wix/a3f9bc_5c86f1e1509c477ca09c8f688d753d54_mv2.jpg" alt="An experiment at the lab table" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_624b1a21acfb417498b23992ebabf2ef_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_624b1a21acfb417498b23992ebabf2ef_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_612705bf07704fd7b9bf7fea56213188_mv2.jpg','Outdoor team activity')" aria-label="View photo: Outdoor team activity">
+        <img src="../assets/images/wix/a3f9bc_612705bf07704fd7b9bf7fea56213188_mv2.jpg" alt="Outdoor team activity" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_65b4982ac91044698ac763ecf55e9d7f_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_65b4982ac91044698ac763ecf55e9d7f_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_61f27fd3c55043e2956db3d141b74602_mv2.jpg','Students posing in animal costumes')" aria-label="View photo: Students posing in animal costumes">
+        <img src="../assets/images/wix/a3f9bc_61f27fd3c55043e2956db3d141b74602_mv2.jpg" alt="Students posing in animal costumes" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_69351f13cb9648238ede02d90ee9031c_mv2.jpeg','River Tech school life')" aria-label="View photo: School life">
-        <img src="../assets/images/wix/a3f9bc_69351f13cb9648238ede02d90ee9031c_mv2.jpeg" alt="River Tech school life" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_65b4982ac91044698ac763ecf55e9d7f_mv2.jpg','Students looking inside a police car')" aria-label="View photo: Students looking inside a police car">
+        <img src="../assets/images/wix/a3f9bc_65b4982ac91044698ac763ecf55e9d7f_mv2.jpg" alt="Students looking inside a police car" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_6a1266ca051348aab6917ca09e246aa3_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_6a1266ca051348aab6917ca09e246aa3_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_69351f13cb9648238ede02d90ee9031c_mv2.jpeg','River Tech technology program')" aria-label="View photo: River Tech technology program">
+        <img src="../assets/images/wix/a3f9bc_69351f13cb9648238ede02d90ee9031c_mv2.jpeg" alt="River Tech technology program" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_6f8c064823824afea9de5cca9aa04bf8_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_6f8c064823824afea9de5cca9aa04bf8_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_6a1266ca051348aab6917ca09e246aa3_mv2.jpg','A lesson at the whiteboard')" aria-label="View photo: A lesson at the whiteboard">
+        <img src="../assets/images/wix/a3f9bc_6a1266ca051348aab6917ca09e246aa3_mv2.jpg" alt="A lesson at the whiteboard" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_76775da01bfb4e698313ec47ba231bfb_mv2.jpg','River Tech students learning')" aria-label="View photo: Students learning">
-        <img src="../assets/images/wix/a3f9bc_76775da01bfb4e698313ec47ba231bfb_mv2.jpg" alt="River Tech students learning" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_6f8c064823824afea9de5cca9aa04bf8_mv2.jpg','Jumping at an indoor activity park')" aria-label="View photo: Jumping at an indoor activity park">
+        <img src="../assets/images/wix/a3f9bc_6f8c064823824afea9de5cca9aa04bf8_mv2.jpg" alt="Jumping at an indoor activity park" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_7ae361a7707e4709a278f964a50aa242_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_7ae361a7707e4709a278f964a50aa242_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_76775da01bfb4e698313ec47ba231bfb_mv2.jpg','Group at an indoor climbing gym')" aria-label="View photo: Group at an indoor climbing gym">
+        <img src="../assets/images/wix/a3f9bc_76775da01bfb4e698313ec47ba231bfb_mv2.jpg" alt="Group at an indoor climbing gym" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_7fec003bddc54fa392e0a0849093fbed_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_7fec003bddc54fa392e0a0849093fbed_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_7ae361a7707e4709a278f964a50aa242_mv2.jpg','A student on the climbing wall')" aria-label="View photo: A student on the climbing wall">
+        <img src="../assets/images/wix/a3f9bc_7ae361a7707e4709a278f964a50aa242_mv2.jpg" alt="A student on the climbing wall" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_8d4d0136480a41fea2b6b4783d005a36_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_8d4d0136480a41fea2b6b4783d005a36_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_7fec003bddc54fa392e0a0849093fbed_mv2.jpg','Hiking along a wooded trail')" aria-label="View photo: Hiking along a wooded trail">
+        <img src="../assets/images/wix/a3f9bc_7fec003bddc54fa392e0a0849093fbed_mv2.jpg" alt="Hiking along a wooded trail" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_9533b4379a154aaebb5b6b622f07a55e_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_9533b4379a154aaebb5b6b622f07a55e_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_8d4d0136480a41fea2b6b4783d005a36_mv2.jpg','Students at a trampoline park')" aria-label="View photo: Students at a trampoline park">
+        <img src="../assets/images/wix/a3f9bc_8d4d0136480a41fea2b6b4783d005a36_mv2.jpg" alt="Students at a trampoline park" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_978dcee46c684b6e93df3e225427c424_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_978dcee46c684b6e93df3e225427c424_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_9533b4379a154aaebb5b6b622f07a55e_mv2.jpg','Sharing lunch outdoors')" aria-label="View photo: Sharing lunch outdoors">
+        <img src="../assets/images/wix/a3f9bc_9533b4379a154aaebb5b6b622f07a55e_mv2.jpg" alt="Sharing lunch outdoors" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg','River Tech students at work')" aria-label="View photo: Students at work">
-        <img src="../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg" alt="River Tech students at work" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_978dcee46c684b6e93df3e225427c424_mv2.jpg','Building a geometric structure')" aria-label="View photo: Building a geometric structure">
+        <img src="../assets/images/wix/a3f9bc_978dcee46c684b6e93df3e225427c424_mv2.jpg" alt="Building a geometric structure" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_9b60ac5bce5c467294f8b962ea73edb3_mv2.jpeg','River Tech school life')" aria-label="View photo: School life">
-        <img src="../assets/images/wix/a3f9bc_9b60ac5bce5c467294f8b962ea73edb3_mv2.jpeg" alt="River Tech school life" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg','Journey to Bethlehem poster')" aria-label="View photo: Journey to Bethlehem poster">
+        <img src="../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg" alt="Journey to Bethlehem poster" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_9b60ac5bce5c467294f8b962ea73edb3_mv2.jpeg','River Tech performing arts program')" aria-label="View photo: River Tech performing arts program">
+        <img src="../assets/images/wix/a3f9bc_9b60ac5bce5c467294f8b962ea73edb3_mv2.jpeg" alt="River Tech performing arts program" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg','The Greatest Showman poster')" aria-label="View photo: The Greatest Showman poster">
+        <img src="../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg" alt="The Greatest Showman poster" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_af8135cdfd9b43518b3a2e5f32d5f76f_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_af8135cdfd9b43518b3a2e5f32d5f76f_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg','Frozen performance poster')" aria-label="View photo: Frozen performance poster">
+        <img src="../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg" alt="Frozen performance poster" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b3e72512b1934c96b8dd56d553c646fe_mv2.jpeg','River Tech school life')" aria-label="View photo: School life">
-        <img src="../assets/images/wix/a3f9bc_b3e72512b1934c96b8dd56d553c646fe_mv2.jpeg" alt="River Tech school life" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_af8135cdfd9b43518b3a2e5f32d5f76f_mv2.jpg','Running on a grassy field')" aria-label="View photo: Running on a grassy field">
+        <img src="../assets/images/wix/a3f9bc_af8135cdfd9b43518b3a2e5f32d5f76f_mv2.jpg" alt="Running on a grassy field" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b5210611deab4f628383e938ea624068_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_b5210611deab4f628383e938ea624068_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b3e72512b1934c96b8dd56d553c646fe_mv2.jpeg','Students at computers')" aria-label="View photo: Students at computers">
+        <img src="../assets/images/wix/a3f9bc_b3e72512b1934c96b8dd56d553c646fe_mv2.jpeg" alt="Students at computers" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b5341b00706144b7a7c7fc9fc26f4fa5_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_b5341b00706144b7a7c7fc9fc26f4fa5_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b5210611deab4f628383e938ea624068_mv2.jpg','Students gathered by a fence')" aria-label="View photo: Students gathered by a fence">
+        <img src="../assets/images/wix/a3f9bc_b5210611deab4f628383e938ea624068_mv2.jpg" alt="Students gathered by a fence" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b6ef61b74f6a45c692a0090c38b56250_mv2.jpg','River Tech students learning')" aria-label="View photo: Students learning">
-        <img src="../assets/images/wix/a3f9bc_b6ef61b74f6a45c692a0090c38b56250_mv2.jpg" alt="River Tech students learning" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b5341b00706144b7a7c7fc9fc26f4fa5_mv2.jpg','Group art project at a table')" aria-label="View photo: Group art project at a table">
+        <img src="../assets/images/wix/a3f9bc_b5341b00706144b7a7c7fc9fc26f4fa5_mv2.jpg" alt="Group art project at a table" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b6ef61b74f6a45c692a0090c38b56250_mv2.jpg','Tiger behind a fence')" aria-label="View photo: Tiger behind a fence">
+        <img src="../assets/images/wix/a3f9bc_b6ef61b74f6a45c692a0090c38b56250_mv2.jpg" alt="Tiger behind a fence" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_bb21b93863c54a5cb68e80bd6d2f0ebb_mv2.jpg','River Tech school community')" aria-label="View photo: School community">
-        <img src="../assets/images/wix/a3f9bc_bb21b93863c54a5cb68e80bd6d2f0ebb_mv2.jpg" alt="River Tech school community" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg','Students cheering at an assembly')" aria-label="View photo: Students cheering at an assembly">
+        <img src="../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg" alt="Students cheering at an assembly" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_d5c0bc41d3574996bab4c77d4ff757eef000.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_d5c0bc41d3574996bab4c77d4ff757eef000.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_bb21b93863c54a5cb68e80bd6d2f0ebb_mv2.jpg','Student working with a laptop and robot')" aria-label="View photo: Student working with a laptop and robot">
+        <img src="../assets/images/wix/a3f9bc_bb21b93863c54a5cb68e80bd6d2f0ebb_mv2.jpg" alt="Student working with a laptop and robot" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_d8ffce89e79c4f63b264e4344e9523b7_mv2.jpg','River Tech students at work')" aria-label="View photo: Students at work">
-        <img src="../assets/images/wix/a3f9bc_d8ffce89e79c4f63b264e4344e9523b7_mv2.jpg" alt="River Tech students at work" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_d5c0bc41d3574996bab4c77d4ff757eef000.jpg','Speaker seated in front of a piano')" aria-label="View photo: Speaker seated in front of a piano">
+        <img src="../assets/images/wix/a3f9bc_d5c0bc41d3574996bab4c77d4ff757eef000.jpg" alt="Speaker seated in front of a piano" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_e28688512f2049cca658406e29fa0042_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_e28688512f2049cca658406e29fa0042_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_d8ffce89e79c4f63b264e4344e9523b7_mv2.jpg','Students posing for a class photo')" aria-label="View photo: Students posing for a class photo">
+        <img src="../assets/images/wix/a3f9bc_d8ffce89e79c4f63b264e4344e9523b7_mv2.jpg" alt="Students posing for a class photo" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_e7616e760a0b4bc28a8a18dd06a503fa_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_e7616e760a0b4bc28a8a18dd06a503fa_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_e28688512f2049cca658406e29fa0042_mv2.jpg','Student with a large panda model')" aria-label="View photo: Student with a large panda model">
+        <img src="../assets/images/wix/a3f9bc_e28688512f2049cca658406e29fa0042_mv2.jpg" alt="Student with a large panda model" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_ec9c535a4c254d5b92ddd9f9711af158_mv2.jpg','River Tech school activity')" aria-label="View photo: School activity">
-        <img src="../assets/images/wix/a3f9bc_ec9c535a4c254d5b92ddd9f9711af158_mv2.jpg" alt="River Tech school activity" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_e7616e760a0b4bc28a8a18dd06a503fa_mv2.jpg','Computer code on a screen')" aria-label="View photo: Computer code on a screen">
+        <img src="../assets/images/wix/a3f9bc_e7616e760a0b4bc28a8a18dd06a503fa_mv2.jpg" alt="Computer code on a screen" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_ecef92a4792748f5bc51423c155bee52_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/a3f9bc_ecef92a4792748f5bc51423c155bee52_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_ec9c535a4c254d5b92ddd9f9711af158_mv2.jpg','Exploring a rocky shoreline')" aria-label="View photo: Exploring a rocky shoreline">
+        <img src="../assets/images/wix/a3f9bc_ec9c535a4c254d5b92ddd9f9711af158_mv2.jpg" alt="Exploring a rocky shoreline" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_f33efccf8e884e739966e775fcfd0fb5_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_f33efccf8e884e739966e775fcfd0fb5_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_ecef92a4792748f5bc51423c155bee52_mv2.jpg','Students beside a police rescue vehicle')" aria-label="View photo: Students beside a police rescue vehicle">
+        <img src="../assets/images/wix/a3f9bc_ecef92a4792748f5bc51423c155bee52_mv2.jpg" alt="Students beside a police rescue vehicle" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_f89fd0319e8e4070ae5d2854f75de680_mv2.jpg','River Tech students and activities')" aria-label="View photo: Students and activities">
-        <img src="../assets/images/wix/a3f9bc_f89fd0319e8e4070ae5d2854f75de680_mv2.jpg" alt="River Tech students and activities" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_f33efccf8e884e739966e775fcfd0fb5_mv2.jpg','Students working together with a tablet')" aria-label="View photo: Students working together with a tablet">
+        <img src="../assets/images/wix/a3f9bc_f33efccf8e884e739966e775fcfd0fb5_mv2.jpg" alt="Students working together with a tablet" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_fb610a9c3eaa4d76982f84bcb63d713e_mv2.jpg','River Tech school community')" aria-label="View photo: School community">
-        <img src="../assets/images/wix/a3f9bc_fb610a9c3eaa4d76982f84bcb63d713e_mv2.jpg" alt="River Tech school community" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_f89fd0319e8e4070ae5d2854f75de680_mv2.jpg','Playing an arcade game')" aria-label="View photo: Playing an arcade game">
+        <img src="../assets/images/wix/a3f9bc_f89fd0319e8e4070ae5d2854f75de680_mv2.jpg" alt="Playing an arcade game" loading="lazy">
       </button>
 
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_fde9efa8b5754c8a8e38f5651299f4af_mv2.jpg','River Tech school photo')" aria-label="View photo">
-        <img src="../assets/images/wix/a3f9bc_fde9efa8b5754c8a8e38f5651299f4af_mv2.jpg" alt="River Tech school photo" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_fb610a9c3eaa4d76982f84bcb63d713e_mv2.jpg','Students building geometric shapes')" aria-label="View photo: Students building geometric shapes">
+        <img src="../assets/images/wix/a3f9bc_fb610a9c3eaa4d76982f84bcb63d713e_mv2.jpg" alt="Students building geometric shapes" loading="lazy">
       </button>
-
 
-
-      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/b6b51d_a243ac943e644dfdba03d36cf87a3b5b_mv2.jpg','River Tech students')" aria-label="View photo: River Tech students">
-        <img src="../assets/images/wix/b6b51d_a243ac943e644dfdba03d36cf87a3b5b_mv2.jpg" alt="River Tech students" loading="lazy">
+      <button class="gallery-item" onclick="openLightbox('../assets/images/wix/a3f9bc_fde9efa8b5754c8a8e38f5651299f4af_mv2.jpg','Students gathered around a food table')" aria-label="View photo: Students gathered around a food table">
+        <img src="../assets/images/wix/a3f9bc_fde9efa8b5754c8a8e38f5651299f4af_mv2.jpg" alt="Students gathered around a food table" loading="lazy">
       </button>
-
-
 
       <button class="gallery-item" onclick="openLightbox('../assets/images/gallery/fb_01.jpg','Students at pottery wheels')" aria-label="View photo: Pottery class">
         <img src="../assets/images/gallery/fb_01.jpg" alt="Students at pottery wheels" loading="lazy">
@@ -675,6 +647,9 @@
 
 <!-- Lightbox Script -->
 <script>
+document.querySelector('.gallery-count').textContent =
+  document.querySelectorAll('#galleryGrid .gallery-item').length + ' Photos';
+
 function openLightbox(src, caption) {
   var lb = document.getElementById('lightbox');
   var img = document.getElementById('lightbox-img');

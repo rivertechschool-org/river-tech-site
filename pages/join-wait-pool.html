@@ -108,6 +108,7 @@
       .wp-info a { color: var(--color-red); }
       .wp-section { background: #fff; border: 1px solid rgba(39,36,67,0.12); border-radius: 10px; padding: 22px 24px; margin-bottom: 22px; }
       .wp-section-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--color-text); margin-bottom: 4px; }
+      .wp-section-sub a { color: #80231c; text-decoration: underline; }
       .wp-section-sub { font-size: 15px; color: var(--color-text); opacity: 0.75; margin-bottom: 16px; line-height: 1.55; }
       .wp-label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; color: var(--color-text); line-height: 1.5; }
       .wp-label .req { color: var(--color-red); margin-left: 3px; }
@@ -202,21 +203,27 @@
 <!-- Culture -->
 <div class="wp-section">
 <div class="wp-section-title">Our culture</div>
-<p class="wp-section-sub">River Tech has a distinct culture, and it matters more than anything else on this form. Please take a few minutes to read <a href="/pages/our-culture.html" rel="noopener" style="color: var(--color-red); font-weight: 600;" target="_blank">Our Culture</a> — it is a plain and honest description of who we are.</p>
+<p class="wp-section-sub">River Tech has a distinct culture, and it matters more than anything else on this form. Please take a few minutes to read <a href="/pages/our-culture.html" rel="noopener" style="font-weight: 600;" target="_blank">Our Culture</a> — it is a plain and honest description of who we are.</p>
 <label class="wp-check"><input id="cultureRead" required="" type="checkbox"/><span>We have read Our Culture, and it describes a school we want for our family.<span class="req">*</span></span></label>
 <label class="wp-check" style="margin-top: 18px;"><input id="worldviewAffirm" required="" type="checkbox"/><span>Our full-time school day begins with worship, prayer, and a short devotional, and everything we teach — in every program, on every day — reflects a Christian worldview. Our family is comfortable with this, and we support it.<span class="req">*</span></span></label>
 </div>
 <!-- Tuition -->
 <div class="wp-section">
 <div class="wp-section-title">Tuition, stated plainly</div>
-<p class="wp-section-sub">Full-time tuition for 2026–27 is $7,800 for five days or $6,716 for four when paid quarterly. A $250 household enrollment fee for full-time school is due only after a seat is offered and accepted. See the <a href="/pages/family-hub.html#billing/tuition">tuition page</a> for all plans, À La Carte fees, and payment options. Eligible Idaho families may apply for the <a href="/pages/family-hub.html#billing/tax-credit">Parental Choice Tax Credit</a>; an award is not automatic.</p>
+<div id="wp-rates" aria-live="polite">
+<div class="wp-section-sub" id="wp-current"><strong>2026–27</strong> <span></span>
+<a href="/pages/family-hub.html#billing/tuition" target="_blank" rel="noopener">Tuition plans</a> · <a href="/pages/family-hub.html#billing/fees" target="_blank" rel="noopener">Enrollment fees</a></div>
+<div class="wp-section-sub" id="wp-next"><strong>2027–28</strong> <span></span>
+<a href="/pages/family-hub.html?tuition-year=2027-28#billing/tuition" target="_blank" rel="noopener">Tuition plans</a> · <a href="/pages/enrollment-2027-28.html" target="_blank" rel="noopener">Enrollment fees</a></div>
+</div>
+<p class="wp-section-sub">Rates are per student for a full school year, before discounts or aid. Enrollment fees are separate. Joining the wait pool is free.</p>
 <label class="wp-label">If a seat is offered, which payment plan would your family use?<span class="req">*</span></label>
 <label class="wp-radio"><input name="payPlan" required="" type="radio" value="Quarterly"/><span>Quarterly · Our standard plan (recommended).</span></label>
-<label class="wp-radio"><input name="payPlan" type="radio" value="Annual"/><span>Annually — one payment at the start of the year.</span></label><label class="wp-radio"><input name="payPlan" type="radio" value="Monthly"/><span>Monthly · 12 payments, July through June.</span></label>
+<label class="wp-radio"><input name="payPlan" type="radio" value="Annual"/><span>Annually — one payment at the start of the year.</span></label><label class="wp-radio"><input name="payPlan" type="radio" value="Monthly"/><span>Monthly</span></label>
 <label class="wp-label" style="margin-top: 18px;">Would your child’s enrollment depend on receiving a scholarship from River Tech?<span class="req">*</span></label>
 <label class="wp-radio"><input name="scholarship" required="" type="radio" value="No"/><span>No — we can carry tuition without a scholarship.</span></label>
 <label class="wp-radio"><input name="scholarship" type="radio" value="Yes"/><span>Yes — we would need a scholarship to enroll.</span></label>
-<label class="wp-check" style="margin-top: 18px;"><input id="tuitionAffirm" required="" type="checkbox"/><span>We have reviewed the tuition above, and our family can meet the payments on time for the full school year.<span class="req">*</span></span></label>
+<label class="wp-check" style="margin-top: 18px;"><input id="tuitionAffirm" required="" type="checkbox"/><span>We have reviewed the tuition for our preferred start date.<span class="req">*</span></span></label>
 </div>
 <!-- Anything else -->
 <div class="wp-section">
@@ -337,7 +344,7 @@
 <p class="wp-help">For example, a learning difference, special needs, or a subject where your child is significantly behind.</p>
 <p class="wp-help">We adapt learning to each student’s progress while sharing teacher attention equally across the class. River Tech does not have special education teachers, so students who need specialized instruction or additional teaching time may require outside support.</p>
 </div>
-</template><footer class="draft-footer"><div class="footer-intro"><a href="/">River Tech</a><p>Life is a Stage.<br/><em>Love is our Script.</em></p></div><div class="footer-links"><a href="/pages/enrollment.html">Enrollment</a><a href="/pages/family-hub.html">Family Hub</a><a href="/pages/family-hub.html#daily/handbook">Policies</a><a href="mailto:learn@rivertech.me">learn@rivertech.me</a><span>The Heart · 927 E Polston Ave<br/>Post Falls, Idaho 83854</span></div><div class="footer-notice"><p><strong>Notice of Nondiscriminatory Policy as to Students:</strong> River Tech School admits students of any race, color, national and ethnic origin to all the rights, privileges, programs, and activities generally accorded or made available to students at the school, and does not discriminate on the basis of race, color, national or ethnic origin in administration of its educational policies, admissions policies, scholarship and loan programs, and athletic and other school-administered programs.</p><p>River Tech School is a ministry of Faithful Five Inc., an Idaho nonprofit corporation, operating under license from River Tech LLC.</p><p>© 2026 Faithful Five Inc.</p></div></footer></main><dialog aria-label="Search River Tech" id="site-search"><form method="dialog"><button aria-label="Close search">×</button></form><label for="site-query">What are you looking for?</label><input autocomplete="off" id="site-query" placeholder="Try tuition, dress code, or teachers" type="search"/><div aria-live="polite" id="site-results"></div></dialog><script defer="" src="/waitpool/ui/navigation.js?v=77ba9d90bb"></script><script defer="" src="/waitpool/ui/site.js?v=8cdbb9321f"></script><script defer="" src="/waitpool/ui/search.js?v=45c829214e"></script><script defer="" src="/waitpool/ui/refinements.js?v=c68d7fd10f"></script><script>
+</template><footer class="draft-footer"><div class="footer-intro"><a href="/">River Tech</a><p>Life is a Stage.<br/><em>Love is our Script.</em></p></div><div class="footer-links"><a href="/pages/enrollment.html">Enrollment</a><a href="/pages/family-hub.html">Family Hub</a><a href="/pages/family-hub.html#daily/handbook">Policies</a><a href="mailto:learn@rivertech.me">learn@rivertech.me</a><span>The Heart · 927 E Polston Ave<br/>Post Falls, Idaho 83854</span></div><div class="footer-notice"><p><strong>Notice of Nondiscriminatory Policy as to Students:</strong> River Tech School admits students of any race, color, national and ethnic origin to all the rights, privileges, programs, and activities generally accorded or made available to students at the school, and does not discriminate on the basis of race, color, national or ethnic origin in administration of its educational policies, admissions policies, scholarship and loan programs, and athletic and other school-administered programs.</p><p>River Tech School is a ministry of Faithful Five Inc., an Idaho nonprofit corporation, operating under license from River Tech LLC.</p><p>© 2026 Faithful Five Inc.</p></div></footer></main><dialog aria-label="Search River Tech" id="site-search"><form method="dialog"><button aria-label="Close search">×</button></form><label for="site-query">What are you looking for?</label><input autocomplete="off" id="site-query" placeholder="Try tuition, dress code, or teachers" type="search"/><div aria-live="polite" id="site-results"></div></dialog><script defer="" src="/waitpool/ui/navigation.js?v=77ba9d90bb"></script><script defer="" src="/waitpool/ui/site.js?v=8cdbb9321f"></script><script defer="" src="/design/search.js?v=20261211"></script><script defer="" src="/waitpool/ui/refinements.js?v=c68d7fd10f"></script><script>
 (function () {
   // Paste the Apps Script Web App URL here after deployment:
   var BACKEND_URL = "https://script.google.com/macros/s/AKfycbyje01hg12pZbtvzbpMavBF65jeSND5zEfnEj0jUpUozB3Y2IDbloI6e4l5T_3htABfKg/exec";
@@ -421,19 +428,87 @@
   addBtn.addEventListener("click", addChild);
   addChild();
 
-  document.querySelectorAll('input[name="program"]').forEach(function (r) {
-    r.addEventListener("change", function () {
-      document.getElementById("wp-alc-days").style.display =
-        document.querySelector('input[name="program"]:checked').value !== "Full-Time" ? "" : "none";
-    });
-  });
-
   function radioVal(name) {
     var el = document.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : "";
   }
 
   var form = document.getElementById("wp-form");
+  // Keep the public Hub calculator as the single source of tuition amounts.
+  const affirmation = document.getElementById("tuitionAffirm");
+  const current = document.getElementById("wp-current");
+  const next = document.getElementById("wp-next");
+  const dayLabel = day => form.querySelector('[name="alcDay"][value="' + day + '"] + span');
+  const money = n => "$" + n.toLocaleString("en-US");
+  let prices;
+
+  function showTuition() {
+    const start = radioVal("start");
+    const program = radioVal("program");
+    const days = form.querySelectorAll('[name="alcDay"]:checked').length;
+    const plan = radioVal("payPlan") || "Quarterly";
+    current.hidden = start === "September 2027";
+    next.hidden = start === "January 2027";
+    document.getElementById("wp-alc-days").style.display = program && program !== "Full-Time" ? "" : "none";
+    dayLabel("Tuesday").textContent = current.hidden ? "Tuesday — Technology" : next.hidden ? "Tuesday — Science & Social Studies" : "Tuesday — Science & Social Studies (2026–27) / Technology (2027–28)";
+    dayLabel("Thursday").textContent = current.hidden ? "Thursday — Academics" : next.hidden ? "Thursday — Life Skills" : "Thursday — Life Skills (2026–27) / Academics (2027–28)";
+    form.querySelector('[name="payPlan"][value="Monthly"] + span').textContent =
+      next.hidden ? "Monthly · 12 payments" : current.hidden ? "Monthly · 11 or 12 payments" : "Monthly · 12 payments (11 also available in 2027–28)";
+    const aid = radioVal("scholarship");
+    affirmation.nextElementSibling.firstChild.textContent = aid === "Yes"
+      ? "We have reviewed tuition. We could enroll only with enough scholarship support to meet the payments. We understand that a scholarship and a seat are not guaranteed."
+      : aid === "No" ? "We have reviewed tuition and can meet the payments on time for the full school year."
+      : "We have reviewed the tuition for our preferred start date.";
+    if (!prices) return;
+    [current, next].forEach((section, index) => {
+      const lines = section.querySelector("span");
+      lines.replaceChildren();
+      if (section.hidden || !program) return;
+      const rates = prices[index];
+      const describe = (name, row) => {
+        const [monthly, quarterly, annual, eleven] = row.rates;
+        let amount = money(quarterly) + " per quarter × 4 (" + money(quarterly * 4) + " per year)";
+        if (plan === "Annual") amount = money(annual) + " annually";
+        if (plan === "Monthly") amount = money(monthly) + " × 12" + (eleven ? " or " + money(eleven) + " × 11" : "");
+        lines.append(document.createElement("br"), name + ": " + amount + ".");
+      };
+      if (program !== "A La Carte") {
+        describe("Full-time, five days", rates[0]);
+        describe("Full-time, four days", rates[1]);
+      }
+      if (program !== "Full-Time") {
+        if (days) describe("À La Carte, " + days + (days === 1 ? " day" : " days"), rates[6 - days]);
+        else lines.append(document.createElement("br"), "Choose your À La Carte days above to see the rate.");
+      }
+      lines.append(document.createElement("br"));
+    });
+  }
+  form.addEventListener("change", e => {
+    if (!["program","start","alcDay","payPlan","scholarship"].includes(e.target.name)) return;
+    affirmation.checked = false;
+    showTuition();
+  });
+  showTuition();
+  window.addEventListener("pageshow", showTuition);
+  fetch("/pages/family-hub.html", {cache: "no-cache"}).then(r => {
+    if (!r.ok) throw Error();
+    return r.text();
+  }).then(html => {
+    const hub = document.createElement("template");
+    hub.innerHTML = html;
+    const data = ["tuition-data","tuition-next-year-data"].map((id, year) => {
+      const rows = JSON.parse(hub.content.getElementById(id).textContent);
+      const order = ["5-Day School","4-Day School","4-Day Homeschool","3-Day Homeschool","2-Day Homeschool","1-Day Homeschool"];
+      return order.map(name => {
+        const row = rows.find(r => r.name === name);
+        if (!row || row.rates.length !== 3 + year || !row.rates.every(n => Number.isFinite(n) && n > 0)) throw Error();
+        return row;
+      });
+    });
+    prices = data;
+    showTuition();
+  }).catch(() => { /* Year-specific links remain available when rates cannot load. */ });
+
   var errBox = document.getElementById("wp-error");
   var btn = document.getElementById("wp-submit-btn");
 
@@ -476,7 +551,7 @@
       parentCity: document.getElementById("parentCity").value.trim(),
       referredBy: document.getElementById("referredBy").value.trim(),
       program: radioVal("program"),
-      alcDays: Array.prototype.map.call(document.querySelectorAll('input[name="alcDay"]:checked'), function (x) { return x.value; }).join(", "),
+      alcDays: radioVal("program") === "Full-Time" ? "" : Array.prototype.map.call(document.querySelectorAll('input[name="alcDay"]:checked'), function (x) { return x.value; }).join(", "),
       desiredStart: radioVal("start"),
       cultureRead: document.getElementById("cultureRead").checked,
       worldviewAffirm: document.getElementById("worldviewAffirm").checked,
@@ -485,7 +560,7 @@
       tuitionAffirm: document.getElementById("tuitionAffirm").checked,
       startNotice: document.getElementById("startNotice").value,
       siblingStart: children.length > 1 ? document.getElementById("siblingStart").value : "",
-      notes: ["Start notice: " + document.getElementById("startNotice").value, children.length > 1 ? "Sibling starts: " + document.getElementById("siblingStart").value : "", document.getElementById("notes").value.trim()].concat(children.map(function (child, i) { return child.learningNeeds ? "Child " + (i + 1) + " learning needs: " + child.learningNeeds : ""; })).filter(Boolean).join("\n"),
+      notes: [radioVal("scholarship") === "Yes" ? "Tuition acknowledgment conditional on sufficient scholarship assistance." : "", "Start notice: " + document.getElementById("startNotice").value, children.length > 1 ? "Sibling starts: " + document.getElementById("siblingStart").value : "", document.getElementById("notes").value.trim()].concat(children.map(function (child, i) { return child.learningNeeds ? "Child " + (i + 1) + " learning needs: " + child.learningNeeds : ""; })).filter(Boolean).join("\n"),
       children: children
     };
 

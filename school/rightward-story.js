@@ -3,7 +3,7 @@ import{drawCel}from './cel/cel-characters.js';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),tabs=[...document.querySelectorAll('[data-level]')],replay=document.querySelector('#replay'),skip=document.querySelector('#skip'),scrub=document.querySelector('#scrub'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const D=6.8,R=8.2,P=12.3,H=0,C=2.4,names=['elementary','middle','high'],lib={images:{},reg:{}};let settled=Math.max(0,names.indexOf(location.hash.slice(1))),target=settled,direction=settled,origin=settled,elapsed=0,raf=0,last=null,ready=false,inspecting=false;const heights=[230,300,320],sheets=['young','older','teen'];
 const cycle=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
-function selected(n){tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===n));b.classList.toggle('selected',i===n);if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});target=n;history.replaceState(null,'','#'+names[n]);window.show?.()}
+function selected(n){tabs.forEach((b,i)=>{b.classList.toggle('selected',i===n);if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});target=n;history.replaceState(null,'','#'+names[n]);window.show?.()}
 function forward(t){if(t<3.3){const n=Math.min(35,Math.floor(Math.max(0,t-.25)*12));return{sheet:'young',i:t===0?14:cycle[n%14],x:225+275*n/35,h:230,f:1}}const n=Math.min(33,Math.floor(Math.max(0,t-3.75)*12));return{sheet:'older',i:t>=D?14:cycle[n%14],x:500+225*n/33,h:300,f:1}}
 function returning(t){
  if(t<.8)return{sheet:t<.12?'older':'turn-older',i:t<.12?14:Math.min(3,Math.floor((t-.12)/.17)),x:725,h:300,f:1};
