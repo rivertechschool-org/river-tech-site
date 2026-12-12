@@ -3,7 +3,7 @@ import {readEvents} from './ask-stream.js';
 const guide = 'https://ask.rivertechschool.com';
 
 document.body.insertAdjacentHTML('beforeend', `
-<aside class="ask-dock" aria-label="Ask River Tech">
+<aside hidden class="ask-dock" aria-label="Ask River Tech">
   <div class="ask-dock__inner">
     <section class="ask-dock__answer" id="ask-dock-answer" aria-label="Answer" hidden>
       <div class="ask-dock__answer-heading">
@@ -77,7 +77,7 @@ function addLink({url, title}) {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const prompt = input.value.trim();
-  if (activeRequest || !prompt) return;
+  if (!available || activeRequest || !prompt) return;
 
   const controller = new AbortController();
   activeRequest = controller;
@@ -106,13 +106,14 @@ form.addEventListener('submit', async event => {
       throw new Error('The live answer is unavailable.');
     }
     for await (const message of readEvents(response.body)) {
-      if (message.type === 'error') throw new Error(message.error);
+      if (message.type === 'error') throw Object.assign(new Error(message.error), {local:message.local});
       if (message.type === 'draft') {
         showParagraphs(message.paragraphs);
         status.textContent = '';
       }
       if (message.type === 'done') {
         const result = message.answer;
+        if (!result?.paragraphs?.some(p=>p.trim())) throw Error('Empty answer');
         showParagraphs(result.paragraphs);
         for (const source of result.sources || []) addLink(source);
         if (result.action) addLink({url: result.action.url, title: result.action.label});
@@ -124,10 +125,16 @@ form.addEventListener('submit', async event => {
       }
     }
     throw new Error('The answer ended early.');
-  } catch {
+  } catch (error) {
     if (activeRequest !== controller) return;
+    if (!error.local) {
+      setAvailable(false);
+      closeAnswer();
+      if (!input.value) input.value = prompt;
+      return;
+    }
     copy.replaceChildren();
-    status.textContent = 'Ask River Tech couldn’t load a live answer. You can look up school information in the Family Hub.';
+    status.textContent = error.message || 'Please try again shortly.';
     addLink({url: 'https://www.rivertechschool.com/pages/family-hub.html#answers', title: 'Find answers in the Family Hub'});
     if (!input.value) input.value = prompt;
   } finally {
@@ -146,7 +153,7 @@ function closeAnswer() {
   send.disabled = false;
   answer.hidden = true;
   input.placeholder = initialPlaceholder;
-  (narrow.matches ? send : input).focus({preventScroll: true});
+  if (available) (narrow.matches ? send : input).focus({preventScroll: true});
 }
 
 dock.querySelector('#ask-dock-close').addEventListener('click', closeAnswer);
@@ -155,3 +162,40 @@ document.addEventListener('keydown', event => {
     closeAnswer();
   }
 });
+
+// Start hidden. A current index alone does not prove the AI can answer.
+let available=false, timer, revision=0;
+function setAvailable(value) {
+  revision++;
+  available=value;
+  dock.hidden=!value;
+  if (!value && !activeRequest) answer.hidden=true;
+  for (const el of document.querySelectorAll('[data-ask-online]')) el.hidden=!value;
+  for (const el of document.querySelectorAll('[data-ask-fallback]')) el.hidden=value;
+}
+async function checkAvailability() {
+  clearTimeout(timer);
+  if (document.hidden) return;
+  const version=++revision;
+  let delay=30000;
+  try {
+    const response=await fetch(guide+'/api/ask/status',{
+      credentials:'omit', cache:'no-store', signal:AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw Error();
+    const status=await response.json();
+    if (version!==revision) return;
+    setAvailable(status.sourcesCurrent===true && status.answersAvailable===true);
+    if (!available && status.checking) delay=3000;
+  } catch {
+    if (version===revision) setAvailable(false);
+  } finally {
+    clearTimeout(timer);
+    timer=setTimeout(checkAvailability,delay);
+  }
+}
+document.addEventListener('visibilitychange',checkAvailability);
+window.addEventListener('pageshow',event=>{if(event.persisted)checkAvailability();});
+window.addEventListener('online',checkAvailability);
+window.addEventListener('offline',()=>setAvailable(false));
+checkAvailability();

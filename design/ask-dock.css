@@ -97,3 +97,5 @@ body:has(.ask-dock:not([hidden])) { padding-bottom: calc(78px + env(safe-area-in
 #ask-dock-sources { display: flex; flex-wrap: wrap; gap: 5px 14px; }
 #ask-dock-status:empty { margin: 0; }
 .ask-dock__form button:disabled { opacity: .55; cursor: wait; }
+
+[data-ask-online][hidden], [data-ask-fallback][hidden] { display: none !important; }
