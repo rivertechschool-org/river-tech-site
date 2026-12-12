@@ -33,8 +33,11 @@
   </script>
 <link rel="stylesheet" href="/design/quick-links.css?v=20261211">
 <script defer src="/design/search.js?v=20261211"></script>
+<link rel="stylesheet" href="/design/program-layout.css?v=1212">
+<script defer src="/design/program-layout.js?v=1212"></script>
 </head>
-<body>
+<body class="rt-program">
+<a class="rt-skip" href="#rt-content">Skip to content</a>
 
 <!-- Sidebar Navigation -->
 <div class="sidebar">
@@ -92,33 +95,22 @@
     </div>
   <div class="nav-group"><a href="/pages/teach.html">Work at River Tech</a></div>
   </nav>
+  <p class="rt-motto">Life is a Stage.<br>Love is our Script.</p>
 </div>
 
 <!-- Top Bar -->
 <dialog aria-label="Search River Tech" id="site-search"><form method="dialog"><button aria-label="Close search">×</button></form><label for="site-query">What are you looking for?</label><input autocomplete="off" id="site-query" placeholder="Try tuition, dress code, or teachers" type="search"/><div aria-live="polite" id="site-results"></div></dialog>
-<div class="top-bar">
-  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
-  <a href="join-wait-pool.html" class="enroll-btn">Join the Wait Pool</a>
-  <div class="social-icons">
-    <a href="https://www.youtube.com/@PostFalls" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-      <svg viewBox="0 0 24 24" fill="#c0392b"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13C5.12 19.56 12 19.56 12 19.56s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon fill="white" points="9.75,15.02 15.5,11.75 9.75,8.48"/></svg>
-    </a>
-    <a href="https://www.facebook.com/rivertechschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" fill="#3b5998"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-    </a>
-  </div>
-</div>
-
-<!-- Mobile Header -->
-<div class="mobile-header">
-  <a href="../index.html" class="mobile-logo">River Tech</a>
-  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
-  <a class="quick-enroll" href="/pages/enrollment.html">Enrollment</a>
-  <button class="hamburger" aria-label="Open menu">☰</button>
-</div>
-
+<header class="rt-header">
+  <a class="rt-brand" href="/">River Tech</a>
+  <p>We imagined what school could be. Then we built it.</p>
+  <nav aria-label="Quick navigation">
+    <button type="button" id="site-search-open" aria-haspopup="dialog">Search</button>
+    <a class="rt-enroll" href="/pages/enrollment.html">Enrollment</a>
+    <button type="button" class="hamburger" aria-controls="rt-menu" aria-expanded="false">Menu</button>
+  </nav>
+</header>
 <!-- Mobile Nav Overlay -->
-<div class="mobile-nav-overlay">
+<div class="mobile-nav-overlay" id="rt-menu" role="dialog" aria-label="Site menu">
   <button class="close-btn" aria-label="Close menu">✕</button>
   <a href="../index.html">River Tech School</a>
         <div class="mobile-submenu">
@@ -164,40 +156,28 @@
 </div>
 
 <!-- Main Content -->
-<div class="main-content">
+<div class="main-content" role="main" id="rt-content">
   <div class="content-area">
 
-    <div class="page-hero-inner">
-      <h1>References & Reviews</h1>
+    <div class="rt-title rt-refs">
+      <div><span class="rt-label">River Tech · Our community</span><h1>References &amp; Reviews</h1></div>
     </div>
-
-
-
-    <h2>Hear from a parent</h2>
-    <div class="video-embed">
-      <iframe src="https://www.youtube-nocookie.com/embed/qiRQFHR7JgE"
-        title="Parent Reviews River Tech School" loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="rt-film rt-friends">
+      <a href="https://www.youtube.com/watch?v=qiRQFHR7JgE" class="rt-cover" data-film="qiRQFHR7JgE" data-title="Parent review">
+        <img src="/design/film-friends.jpg" width="1280" height="720" alt="" fetchpriority="high">
+        <span class="rt-film-line"><span class="rt-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>
+        <span>Hear from a parent</span><span class="rt-runtime">3:07</span><span class="sr-only"> — Parent review</span></span>
+      </a>
     </div>
-    <p><a href="https://www.youtube.com/watch?v=qiRQFHR7JgE">Watch the parent review on YouTube ↗</a></p>
-
-    <h2>Professional references</h2>
+    <p class="rt-direct"><a href="https://www.youtube.com/watch?v=qiRQFHR7JgE">Watch the parent review on YouTube ↗</a></p>
+    <h2 class="rt-section">Professional references</h2>
     <p>Two colleagues share their experience working with our founder, Dan Hegelund.</p>
+    <figure class="rt-reference"><figcaption><img src="../assets/images/wix/Personal-Branding-Photo-1.jpg" alt="Dr. Jessi Jumper" loading="lazy"><p><strong>Dr. Jessi Jumper</strong><br>Owner of Voice In The Valley Music Academy</p></figcaption><blockquote><p>&ldquo;I have been privileged to witness Dan&rsquo;s superb instructional and performance skills. Not only is Dan a talented vocalist/pianist, but he is also a caring and genuine person. His passion for teaching and student engagement has fostered some of the highest student retention rates among all of my instructors. Dan is creative and caters each and every lesson to the specific needs and goals of the student. His positivity and energetic spirit is refreshing and a breath of fresh air.</p>
+      <p>It is a rare combination to find someone so talented, yet so humble, outgoing, and kind. Dan is honest and has the highest of integrity. He gives 110% every day, every lesson, every student, every time. As you can see, I give Dan Hegelund my highest recommendation. I will forever be grateful God allowed our paths to cross. He is a very special person, and anyone would be lucky to work with him.&rdquo;</p></blockquote></figure>
 
-    <div class="info-box professional-reference" style="text-align: left; margin: 40px 0; overflow:hidden;">
-      <img src="../assets/images/wix/Personal-Branding-Photo-1.jpg" alt="Dr. Jessi Jumper" style="float:right; max-width:180px; height:auto; border-radius:8px; margin:0 0 1rem 1.5rem;" loading="lazy">
-      <p>&ldquo;I have been privileged to witness Dan&rsquo;s superb instructional and performance skills. Not only is Dan a talented vocalist/pianist, but he is also a caring and genuine person. His passion for teaching and student engagement has fostered some of the highest student retention rates among all of my instructors. Dan is creative and caters each and every lesson to the specific needs and goals of the student. His positivity and energetic spirit is refreshing and a breath of fresh air.</p>
-      <p>It is a rare combination to find someone so talented, yet so humble, outgoing, and kind. Dan is honest and has the highest of integrity. He gives 110% every day, every lesson, every student, every time. As you can see, I give Dan Hegelund my highest recommendation. I will forever be grateful God allowed our paths to cross. He is a very special person, and anyone would be lucky to work with him.&rdquo;</p>
-      <p><strong>Dr. Jessi Jumper</strong><br>Owner of Voice In The Valley Music Academy</p>
-    </div>
-
-    <div class="info-box professional-reference" style="text-align: left; margin: 40px 0; overflow:hidden;">
-      <img src="../assets/images/wix/dedaa3_03886234ee104a8b8f12b472e6b868ae_mv2.jpg" alt="Dan Tapia" style="float:right; max-width:180px; height:auto; border-radius:8px; margin:0 0 1rem 1.5rem;" loading="lazy">
-      <p>&ldquo;Dan Hegelund is able to reconcile an atmosphere of love to people. I know of no one more favored than Dan when it comes to bringing this healing atmosphere.</p>
+    <figure class="rt-reference"><figcaption><img src="../assets/images/wix/dedaa3_03886234ee104a8b8f12b472e6b868ae_mv2.jpg" alt="Dan Tapia" loading="lazy"><p><strong>Dan Tapia</strong><br>Pastor</p></figcaption><blockquote><p>&ldquo;Dan Hegelund is able to reconcile an atmosphere of love to people. I know of no one more favored than Dan when it comes to bringing this healing atmosphere.</p>
       <p>Dan is a top grade professional in every way. There are few people that are more passionate and committed to their purpose in life. Dan goes above and beyond for people to ensure their success in life. He is incredibly gifted, patient and successful in teaching and training and encouraging people in their talents and their gifting.</p>
-      <p>I can&rsquo;t recommend anyone more than Dan. Dan is a delightful person who makes everyone&rsquo;s life better by his presence. I cannot say enough great things about Dan. He is extremely polished and professional. He has a can-do attitude, and always goes the extra mile.&rdquo;</p>
-      <p><strong>Dan Tapia</strong><br>Pastor</p>
-    </div>
+      <p>I can&rsquo;t recommend anyone more than Dan. Dan is a delightful person who makes everyone&rsquo;s life better by his presence. I cannot say enough great things about Dan. He is extremely polished and professional. He has a can-do attitude, and always goes the extra mile.&rdquo;</p></blockquote></figure>
 
     <div class="cta-buttons">
       <a href="join-wait-pool.html" class="cta-btn">Join the Wait Pool →</a>
@@ -207,14 +187,12 @@
 
     
 <!-- Discover Video -->
-    <div class="video-embed" style="margin-top: 50px;">
-      <iframe
-        src="https://www.youtube.com/embed/3gG10NDjFV4"
-        title="Discover The River Tech Difference"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
+    <div class="rt-film rt-school">
+      <a href="https://www.youtube.com/watch?v=3gG10NDjFV4" class="rt-cover" data-film="3gG10NDjFV4" data-title="Introduction to River Tech">
+        <img src="/design/film-school.jpg" width="1280" height="720" alt="" loading="lazy">
+        <span class="rt-film-line"><span class="rt-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>
+        <span>Meet River Tech</span><span class="rt-runtime">5:10</span><span class="sr-only"> — Introduction to River Tech</span></span>
+      </a>
     </div>
 
     <h2 class="section-subheading">River Tech School: Creativity Meets Innovation in Post Falls, Idaho</h2>

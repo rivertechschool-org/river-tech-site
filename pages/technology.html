@@ -36,8 +36,11 @@
   </script>
 <link rel="stylesheet" href="/assets/css/program-years.css?v=eb11584ccc"><link rel="stylesheet" href="/design/quick-links.css?v=20261211">
 <script defer src="/design/search.js?v=20261211"></script>
+<link rel="stylesheet" href="/design/program-layout.css?v=1212">
+<script defer src="/design/program-layout.js?v=1212"></script>
 </head>
-<body>
+<body class="rt-program">
+<a class="rt-skip" href="#rt-content">Skip to content</a>
 
 <!-- Sidebar Navigation -->
 <div class="sidebar">
@@ -95,33 +98,22 @@
     </div>
   <div class="nav-group"><a href="/pages/teach.html">Work at River Tech</a></div>
   </nav>
+  <p class="rt-motto">Life is a Stage.<br>Love is our Script.</p>
 </div>
 
 <!-- Top Bar -->
 <dialog aria-label="Search River Tech" id="site-search"><form method="dialog"><button aria-label="Close search">×</button></form><label for="site-query">What are you looking for?</label><input autocomplete="off" id="site-query" placeholder="Try tuition, dress code, or teachers" type="search"/><div aria-live="polite" id="site-results"></div></dialog>
-<div class="top-bar">
-  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
-  <a href="join-wait-pool.html" class="enroll-btn">Join the Wait Pool</a>
-  <div class="social-icons">
-    <a href="https://www.youtube.com/@PostFalls" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-      <svg viewBox="0 0 24 24" fill="#c0392b"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13C5.12 19.56 12 19.56 12 19.56s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon fill="white" points="9.75,15.02 15.5,11.75 9.75,8.48"/></svg>
-    </a>
-    <a href="https://www.facebook.com/rivertechschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" fill="#3b5998"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-    </a>
-  </div>
-</div>
-
-<!-- Mobile Header -->
-<div class="mobile-header">
-  <a href="../index.html" class="mobile-logo">River Tech</a>
-  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
-  <a class="quick-enroll" href="/pages/enrollment.html">Enrollment</a>
-  <button class="hamburger" aria-label="Open menu">☰</button>
-</div>
-
+<header class="rt-header">
+  <a class="rt-brand" href="/">River Tech</a>
+  <p>We imagined what school could be. Then we built it.</p>
+  <nav aria-label="Quick navigation">
+    <button type="button" id="site-search-open" aria-haspopup="dialog">Search</button>
+    <a class="rt-enroll" href="/pages/enrollment.html">Enrollment</a>
+    <button type="button" class="hamburger" aria-controls="rt-menu" aria-expanded="false">Menu</button>
+  </nav>
+</header>
 <!-- Mobile Nav Overlay -->
-<div class="mobile-nav-overlay">
+<div class="mobile-nav-overlay" id="rt-menu" role="dialog" aria-label="Site menu">
   <button class="close-btn" aria-label="Close menu">✕</button>
   <a href="../index.html">River Tech School</a>
         <div class="mobile-submenu">
@@ -167,42 +159,40 @@
 </div>
 
 <!-- Main Content -->
-<div class="main-content">
+<div class="main-content" role="main" id="rt-content">
   <div class="content-area">
 
-    <div class="page-hero-inner">
-      <h1>Technology</h1>
+    <div class="rt-title">
+      <div><span class="rt-label">Coding · Robotics · 3D Design</span><h1>Technology</h1></div>
+      <div class="school-year-picker" role="tablist" aria-label="School year"><button type="button" role="tab" id="year-tab-2026-27" data-school-year="2026-27" aria-controls="year-panel-2026-27" aria-selected="true" tabindex="0">2026–27<span>Current school year</span></button><button type="button" role="tab" id="year-tab-2027-28" data-school-year="2027-28" aria-controls="year-panel-2027-28" aria-selected="false" tabindex="-1">2027–28<span>Next school year</span></button></div>
+    </div>
+    <div id="year-panel-2026-27" role="tabpanel" aria-labelledby="year-tab-2026-27" data-school-year-panel="2026-27">    <!-- Featured Video -->
+    <div class="rt-film rt-robotics">
+      <a href="https://www.youtube.com/watch?v=g2M4g9z2XdY" class="rt-cover" data-film="g2M4g9z2XdY" data-title="Technology at River Tech">
+        <img src="/design/film-robotics.jpg" width="1280" height="720" alt="" fetchpriority="high">
+        <span class="rt-film-line"><span class="rt-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>
+        <span>Watch the film</span><span class="rt-runtime">4:12</span><span class="sr-only"> — Technology at River Tech</span></span>
+      </a>
     </div>
 
-<div class="school-year-picker" role="tablist" aria-label="School year"><button type="button" role="tab" id="year-tab-2026-27" data-school-year="2026-27" aria-controls="year-panel-2026-27" aria-selected="true" tabindex="0">2026–27<span>Current school year</span></button><button type="button" role="tab" id="year-tab-2027-28" data-school-year="2027-28" aria-controls="year-panel-2027-28" aria-selected="false" tabindex="-1">2027–28<span>Next school year</span></button></div><div id="year-panel-2026-27" role="tabpanel" aria-labelledby="year-tab-2026-27" data-school-year-panel="2026-27">    <!-- Featured Video -->
-    <div class="video-embed">
-      <iframe
-        src="https://www.youtube.com/embed/g2M4g9z2XdY"
-        title="TECHNOLOGY at River Tech School"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
-    </div>
+    <p class="rt-lead">The Technology branch at River Tech is where innovation and wisdom meet. Coding, robotics, engineering, and digital design are tools for building and stewarding God's world with excellence. Technology sharpens the mind, teaches problem-solving, and prepares students to shape the future rather than be shaped by it.</p>
 
-    <p>The Technology branch at River Tech is where innovation and wisdom meet. Coding, robotics, engineering, and digital design are tools for building and stewarding God's world with excellence. Technology sharpens the mind, teaches problem-solving, and prepares students to shape the future rather than be shaped by it.</p>
-    <div style="margin:1.5rem 0;"><img src="../assets/images/wix/52358964_2223077694422317_37895854564216.jpg" alt="River Tech - Technology" style="max-width:100%; height:auto; border-radius:8px; margin:1rem 0;" loading="lazy"></div>
 
 
     <p>At River Tech, we see technology as more than gadgets and screens. It is a calling to create, to innovate, and to bring order out of complexity. Every program written, every circuit connected, every prototype designed is an opportunity to reflect the brilliance of the Creator, who formed all things with precision and purpose.</p>
 
-    <p style="font-style: italic; text-align: center;">"Whatever you do, work heartily, as for the Lord and not for men." &ndash; Colossians 3:23 ESV</p>
+    <p class="rt-scripture">"Whatever you do, work heartily, as for the Lord and not for men." &ndash; Colossians 3:23 ESV</p>
 
     <p>Just as athletics trains the body and the arts shape the soul, technology strengthens the mind. Students learn perseverance in debugging, creativity in design, and discipline in engineering. Our vision is to raise up a generation that doesn't just consume technology but builds it, wields it responsibly, and glorifies God through innovation.</p>
 
     <p>Join us as we raise up inventors, builders, and problem-solvers who will bring excellence, courage, and ingenuity to every area of life.</p>
 
-    <p style="text-align: right;">Sincerely,<br>Jordan Ezell<br>Technology Director</p>
+    <div class="rt-signed"><div class="rt-portrait"><img src="../assets/images/wix/52358964_2223077694422317_37895854564216.jpg" alt="" style="max-width:100%; height:auto; border-radius:8px; margin:1rem 0;" loading="lazy"></div><p class="rt-signature">Sincerely,<br>Jordan Ezell<br>Technology Director</p></div>
 
     <p style="text-align:center;"><a href="teachers.html" class="cta-btn">Meet Our Teachers</a></p>
 
     <!-- Coding -->
-    <div class="section-heading">CODING</div>
+    <h2 class="rt-section">Coding</h2>
 
     <p>At River Tech, coding is more than a skill. It's a journey of discovery, creativity, and balance. We equip students with tools to thrive in a world shaped by technology, while helping them grow as well-rounded people grounded in Christian values and enriched by the arts. With screen-free Wednesdays and structured coding sessions, we promote a healthy relationship with technology.</p>
 
@@ -216,7 +206,7 @@
     </div>
 
     <!-- Robotics -->
-    <div class="section-heading">ROBOTICS</div>
+    <h2 class="rt-section">Robotics</h2>
 
     <p>Our robotics program takes students on a hands-on journey of discovery, beginning as early as second grade. Using the Vex Robotics curriculum, students learn the fundamentals of mechanical design by working with gears, shafts, standoffs, and other components to build robotic arms, cars, and Ferris wheels. This foundation builds both creativity and technical understanding as students see how individual parts come together to form working machines.</p>
 
@@ -228,7 +218,7 @@
     </div>
 
     <!-- 3D Design -->
-    <div class="section-heading">3D DESIGN</div>
+    <h2 class="rt-section">3D Design</h2>
 
     <p>Our 3D modeling program introduces students to digital creation through Blender. From designing characters and environments to producing animations and 3D prints, students gain hands-on experience that unlocks the creative, technical, and spatial parts of the mind.</p>
 
@@ -242,14 +232,12 @@
     </div>
 
     <!-- Discover Video -->
-    <div class="video-embed" style="margin-top: 50px;">
-      <iframe
-        src="https://www.youtube.com/embed/3gG10NDjFV4"
-        title="Discover The River Tech Difference"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
+    <div class="rt-film rt-school">
+      <a href="https://www.youtube.com/watch?v=3gG10NDjFV4" class="rt-cover" data-film="3gG10NDjFV4" data-title="Introduction to River Tech">
+        <img src="/design/film-school.jpg" width="1280" height="720" alt="" loading="lazy">
+        <span class="rt-film-line"><span class="rt-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>
+        <span>Meet River Tech</span><span class="rt-runtime">5:10</span><span class="sr-only"> — Introduction to River Tech</span></span>
+      </a>
     </div>
 
     <h2 class="section-subheading">River Tech School: Creativity Meets Innovation in Post Falls, Idaho</h2>

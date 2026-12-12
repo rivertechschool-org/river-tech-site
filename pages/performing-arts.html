@@ -36,8 +36,11 @@
   </script>
 <link rel="stylesheet" href="/assets/css/program-years.css?v=eb11584ccc"><link rel="stylesheet" href="/design/quick-links.css?v=20261211">
 <script defer src="/design/search.js?v=20261211"></script>
+<link rel="stylesheet" href="/design/program-layout.css?v=1212">
+<script defer src="/design/program-layout.js?v=1212"></script>
 </head>
-<body>
+<body class="rt-program">
+<a class="rt-skip" href="#rt-content">Skip to content</a>
 
 <!-- Sidebar Navigation -->
 <div class="sidebar">
@@ -95,33 +98,22 @@
     </div>
   <div class="nav-group"><a href="/pages/teach.html">Work at River Tech</a></div>
   </nav>
+  <p class="rt-motto">Life is a Stage.<br>Love is our Script.</p>
 </div>
 
 <!-- Top Bar -->
 <dialog aria-label="Search River Tech" id="site-search"><form method="dialog"><button aria-label="Close search">×</button></form><label for="site-query">What are you looking for?</label><input autocomplete="off" id="site-query" placeholder="Try tuition, dress code, or teachers" type="search"/><div aria-live="polite" id="site-results"></div></dialog>
-<div class="top-bar">
-  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
-  <a href="join-wait-pool.html" class="enroll-btn">Join the Wait Pool</a>
-  <div class="social-icons">
-    <a href="https://www.youtube.com/@PostFalls" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-      <svg viewBox="0 0 24 24" fill="#c0392b"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13C5.12 19.56 12 19.56 12 19.56s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon fill="white" points="9.75,15.02 15.5,11.75 9.75,8.48"/></svg>
-    </a>
-    <a href="https://www.facebook.com/rivertechschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" fill="#3b5998"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-    </a>
-  </div>
-</div>
-
-<!-- Mobile Header -->
-<div class="mobile-header">
-  <a href="../index.html" class="mobile-logo">River Tech</a>
-  <button type="button" data-open-search aria-haspopup="dialog">Search</button>
-  <a class="quick-enroll" href="/pages/enrollment.html">Enrollment</a>
-  <button class="hamburger" aria-label="Open menu">☰</button>
-</div>
-
+<header class="rt-header">
+  <a class="rt-brand" href="/">River Tech</a>
+  <p>We imagined what school could be. Then we built it.</p>
+  <nav aria-label="Quick navigation">
+    <button type="button" id="site-search-open" aria-haspopup="dialog">Search</button>
+    <a class="rt-enroll" href="/pages/enrollment.html">Enrollment</a>
+    <button type="button" class="hamburger" aria-controls="rt-menu" aria-expanded="false">Menu</button>
+  </nav>
+</header>
 <!-- Mobile Nav Overlay -->
-<div class="mobile-nav-overlay">
+<div class="mobile-nav-overlay" id="rt-menu" role="dialog" aria-label="Site menu">
   <button class="close-btn" aria-label="Close menu">✕</button>
   <a href="../index.html">River Tech School</a>
         <div class="mobile-submenu">
@@ -167,29 +159,27 @@
 </div>
 
 <!-- Main Content -->
-<div class="main-content">
+<div class="main-content" role="main" id="rt-content">
   <div class="content-area">
 
-    <div class="page-hero-inner">
-      <h1>Performing Arts</h1>
+    <div class="rt-title">
+      <div><span class="rt-label">Music · Theater · Dance</span><h1>Performing Arts</h1></div>
+      <div class="school-year-picker" role="tablist" aria-label="School year"><button type="button" role="tab" id="year-tab-2026-27" data-school-year="2026-27" aria-controls="year-panel-2026-27" aria-selected="true" tabindex="0">2026–27<span>Current school year</span></button><button type="button" role="tab" id="year-tab-2027-28" data-school-year="2027-28" aria-controls="year-panel-2027-28" aria-selected="false" tabindex="-1">2027–28<span>Next school year</span></button></div>
+    </div>
+    <div id="year-panel-2026-27" role="tabpanel" aria-labelledby="year-tab-2026-27" data-school-year-panel="2026-27">    <!-- Featured Video -->
+    <div class="rt-film rt-stage">
+      <a href="https://www.youtube.com/watch?v=sCi_CsAFyVs" class="rt-cover" data-film="sCi_CsAFyVs" data-title="Performing Arts at River Tech">
+        <img src="/design/film-stage.jpg" width="1280" height="720" alt="" fetchpriority="high">
+        <span class="rt-film-line"><span class="rt-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>
+        <span>Watch the film</span><span class="rt-runtime">3:50</span><span class="sr-only"> — Performing Arts at River Tech</span></span>
+      </a>
     </div>
 
-<div class="school-year-picker" role="tablist" aria-label="School year"><button type="button" role="tab" id="year-tab-2026-27" data-school-year="2026-27" aria-controls="year-panel-2026-27" aria-selected="true" tabindex="0">2026–27<span>Current school year</span></button><button type="button" role="tab" id="year-tab-2027-28" data-school-year="2027-28" aria-controls="year-panel-2027-28" aria-selected="false" tabindex="-1">2027–28<span>Next school year</span></button></div><div id="year-panel-2026-27" role="tabpanel" aria-labelledby="year-tab-2026-27" data-school-year-panel="2026-27">    <!-- Featured Video -->
-    <div class="video-embed">
-      <iframe
-        src="https://www.youtube.com/embed/sCi_CsAFyVs"
-        title="ART at River Tech School"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
-    </div>
-
-    <p>The Performing Arts live at the very heart of River Tech's identity. Music, drama, and dance awaken creativity, discipline, and joy in students, shaping both their character and their confidence. Through the arts, they learn to tell stories that matter, to move hearts, and to bring beauty into a world that desperately needs it.</p>
+    <p class="rt-lead">The Performing Arts live at the very heart of River Tech's identity. Music, drama, and dance awaken creativity, discipline, and joy in students, shaping both their character and their confidence. Through the arts, they learn to tell stories that matter, to move hearts, and to bring beauty into a world that desperately needs it.</p>
 
     <p>At River Tech, we see artistic expression as a calling, an opportunity to reflect the creativity of the Creator. Every rehearsal, every performance, every note sung or line spoken is a step toward mastering both craft and spirit.</p>
 
-    <p style="font-style: italic; text-align: center;">"Sing to him a new song; play skillfully on the strings, with loud shouts." &ndash; Psalm 33:3 ESV</p>
+    <p class="rt-scripture">"Sing to him a new song; play skillfully on the strings, with loud shouts." &ndash; Psalm 33:3 ESV</p>
 
     <p>Just as athletics trains the body and technology sharpens the mind, the arts shape the soul. Students discover the power of teamwork, perseverance, and imagination, developing gifts that will serve them in every area of life. Our vision is to raise up a generation that can move audiences, heal hearts, and glorify God through their creative expression.</p>
 
@@ -198,29 +188,22 @@
     <p style="text-align:center;"><a href="teachers.html" class="cta-btn">Meet Our Teachers</a></p>
 
     <!-- Musicals -->
-    <div class="section-heading">MUSICALS</div>
+    <h2 class="rt-section">Musicals</h2>
 
     <p>Our annual musicals are a celebration of talent, teamwork, and imagination. Every week, students rehearse singing, dancing, and acting, while a behind-the-scenes crew brings the magic to life with props, sets, and lighting. Open to anyone willing to audition and commit, each musical challenges students to push their skills further. Productions get bigger, bolder, and more spectacular each year. From the first rehearsal to the final curtain call, River Tech musicals are where creativity soars and every student has a chance to shine.</p>
-      <img src="../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg" alt="River Tech students performing in a musical on stage" style="max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0;" loading="lazy">
-
-      <img src="../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg" alt="Cast members posing together after a River Tech musical performance" style="max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0;" loading="lazy">
-
-      <img src="../assets/images/wix/a3f9bc_624b1a21acfb417498b23992ebabf2ef_mv2.jpg" alt="Students in costume for a River Tech musical production" style="max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0;" loading="lazy">
-
-      <img src="../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg" alt="Promotional poster for The Greatest Showman musical at River Tech" style="max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0;" loading="lazy">
-
-      <img src="../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg" alt="Promotional poster for Journey to Bethlehem musical at River Tech" style="max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0;" loading="lazy">
-
-      <img src="../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg" alt="Promotional poster for a River Tech musical production" style="max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0;" loading="lazy">
-
-
+      <div class="rt-photos"><a class="rt-enlarge" href="../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg"><img src="../assets/images/wix/a3f9bc_44477dc306c54bf09c883358ce143cd7_mv2.jpg" alt="River Tech students performing in a musical on stage" loading="lazy"></a>
+<a class="rt-enlarge" href="../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg"><img src="../assets/images/wix/a3f9bc_b70e78921c684495a71b9182084f54ca_mv2.jpg" alt="Cast members posing together after a River Tech musical performance" loading="lazy"></a>
+<a class="rt-enlarge" href="../assets/images/wix/a3f9bc_624b1a21acfb417498b23992ebabf2ef_mv2.jpg"><img src="../assets/images/wix/a3f9bc_624b1a21acfb417498b23992ebabf2ef_mv2.jpg" alt="Students in costume for a River Tech musical production" loading="lazy"></a>
+<a class="rt-enlarge" href="../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg"><img src="../assets/images/wix/a3f9bc_a9c167c064cc420890fa98730d71c485_mv2.jpeg" alt="Promotional poster for The Greatest Showman musical at River Tech" loading="lazy"></a>
+<a class="rt-enlarge" href="../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg"><img src="../assets/images/wix/a3f9bc_98f262922a4b47dc8a7d49894a6cfb4d_mv2.jpeg" alt="Promotional poster for Journey to Bethlehem musical at River Tech" loading="lazy"></a>
+<a class="rt-enlarge" href="../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg"><img src="../assets/images/wix/a3f9bc_aa9c276259ce446baf53cc4cdd3ab6de_mv2.jpeg" alt="Promotional poster for a River Tech musical production" loading="lazy"></a></div>
     <!-- Instruments -->
-    <div class="section-heading">INSTRUMENTS</div>
+    <h2 class="rt-section">Instruments</h2>
 
     <p>Students learn music by studying instruments like piano, guitar, and drums. Weekly lessons build strong foundational skills, while bands and our worship team give students the chance to perform, collaborate, and lead music in real settings. Whether jamming with friends, learning new pieces, or performing at assemblies, River Tech provides an inspiring environment for students to grow their musical talents and discover the joy of making music together.</p>
 
     <!-- Past Musicals -->
-    <div class="section-heading">OUR MUSICAL PERFORMANCES</div>
+    <h2 class="rt-section">Our musical performances</h2>
 
     <h2 class="section-subheading">December, 2025: Frozen</h2>
 
@@ -263,14 +246,12 @@
     <p>This production marked the beginning of our performing arts journey, sparking a new appreciation and enthusiasm for musical theater across our school community. "The Jungle Book" was the start of a lasting tradition of creativity and collaboration at River Tech.</p>
 
     <!-- Discover Video -->
-    <div class="video-embed" style="margin-top: 50px;">
-      <iframe
-        src="https://www.youtube.com/embed/3gG10NDjFV4"
-        title="Discover The River Tech Difference"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
+    <div class="rt-film rt-school">
+      <a href="https://www.youtube.com/watch?v=3gG10NDjFV4" class="rt-cover" data-film="3gG10NDjFV4" data-title="Introduction to River Tech">
+        <img src="/design/film-school.jpg" width="1280" height="720" alt="" loading="lazy">
+        <span class="rt-film-line"><span class="rt-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>
+        <span>Meet River Tech</span><span class="rt-runtime">5:10</span><span class="sr-only"> — Introduction to River Tech</span></span>
+      </a>
     </div>
 
     <h2 class="section-subheading">River Tech School: Creativity Meets Innovation in Post Falls, Idaho</h2>

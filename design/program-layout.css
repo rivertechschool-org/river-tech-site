@@ -1,0 +1,208 @@
+/* Three program views. Keep the existing menu/transition logic and the year tabs. */
+.rt-program {
+  --accent:#ad392b; --ink:#272443; --rule:#d2cbc5; --paper:#f6f4f0;
+  --ui:"Helvetica Neue",Arial,sans-serif; --serif:Palatino,"Palatino Linotype",Georgia,serif;
+  --color-red:var(--accent); --color-link:var(--accent); --font-nav:var(--serif);
+  --font-body:var(--serif); --font-display:var(--ui);
+  --gutter:clamp(22px,4vw,68px); --measure:1080px;
+  font:19px/1.65 var(--serif); color:var(--ink);
+}
+.rt-program :focus-visible{outline:3px solid #036c98;outline-offset:4px}
+.rt-skip{position:fixed;z-index:800;left:12px;top:-100px;background:white;padding:10px}
+.rt-skip:focus{top:10px}
+@media(min-width:901px){
+ .rt-program{--sidebar-width:clamp(230px,20.5vw,280px)}
+ .rt-program .sidebar{padding:18px 16px;overflow-y:auto;background:var(--paper)}
+ .rt-program .sidebar-nav{gap:7px}
+ .rt-program .nav-group>a{font-size:clamp(16px,1.36vw,19px);line-height:1.45;padding:16px 5px;border-width:1px}
+ .rt-program .sidebar-submenu a{line-height:1.35}
+}
+.rt-motto{color:#90392f;font:italic 18px/1.6 var(--serif);text-align:center;margin:32px 0 10px}
+.rt-header{display:flex;align-items:center;justify-content:space-between;background:var(--paper);margin-left:var(--sidebar-width);gap:16px;padding:12px var(--gutter);min-height:75px;border-bottom:1px solid var(--rule)}
+.rt-header p{font:italic 17px/1.3 var(--serif);color:var(--accent);margin:0}
+.rt-header nav{display:flex;align-items:center;gap:24px;font:16px var(--ui)}
+.rt-header button,.rt-header a{font:inherit;color:var(--ink);min-height:44px;text-decoration:none;align-content:center}
+.rt-header .rt-enroll{color:white;background:var(--accent);padding:12px 20px}
+.rt-header .rt-brand,.rt-header .hamburger{display:none}
+.rt-header button:hover{text-decoration:underline;text-underline-offset:5px}
+.rt-header .rt-enroll:hover{background:var(--ink)}
+.rt-program .main-content{padding:0}
+.rt-program .content-area{padding:0;max-width:var(--measure);width:calc(100% - 2 * var(--gutter));margin:0 auto 64px}
+.rt-title{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;margin:clamp(40px,4vw,64px) auto 30px}
+.rt-label,.rt-program .next-year-overview .eyebrow,.rt-program .next-year-day .day-label{
+ display:block;color:var(--accent);font:700 13px/1.4 var(--ui);letter-spacing:.13em;text-transform:uppercase
+}
+.rt-title h1{font:700 clamp(44px,4.95vw,78px)/1.03 var(--ui);letter-spacing:-.057em;color:var(--ink);margin:13px 0 0;text-transform:none}
+.rt-title .school-year-picker{display:flex;flex-wrap:nowrap;margin:0 0 3px;padding:0;border-radius:0;gap:0;background:none}
+.rt-title .school-year-picker button{font:600 18px/1.2 var(--ui);letter-spacing:-.025em;min-width:0;padding:11px 20px;color:#554e60;border:1px solid #b8b0ac;border-radius:0;white-space:nowrap}
+.rt-title .school-year-picker button+button{border-left:none}
+.rt-title .school-year-picker button span{font:400 13px/1.2 var(--ui);letter-spacing:0}
+.rt-title .school-year-picker button[aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.rt-title .school-year-picker button[aria-selected=false]:hover{background:white;color:var(--accent)}
+.rt-film{margin:0 auto 38px}
+.rt-film{position:relative;background:#fff;padding:7px;box-shadow:0 6px 24px #27244312}
+.rt-program .content-area .rt-cover{display:block;position:relative;aspect-ratio:2.16;background:var(--ink);color:white;text-decoration:none;overflow:hidden}
+.rt-cover img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform .6s ease}
+.rt-stage .rt-cover img{object-position:50% 59%}
+.rt-school .rt-cover img{object-position:50% 45%}
+.rt-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,10,29,.79),rgba(13,10,29,.39) 15%,transparent 38%)}
+.rt-robotics .rt-cover::after{background:radial-gradient(ellipse 65% 40% at left bottom,#100e21d9,transparent),linear-gradient(0deg,#140d2070,transparent 30%)}
+.rt-film-line{position:absolute;left:3.6%;bottom:7%;z-index:1;display:flex;gap:15px;align-items:center;font:600 18px var(--ui);letter-spacing:-.02em;text-shadow:0 1px 4px #18142088}
+.rt-play{background:var(--paper);color:var(--ink);border-radius:50%;width:58px;height:58px;display:grid;place-items:center;transition:background .25s,color .25s}
+.rt-play svg{margin-left:2px}
+.rt-runtime{border-left:1px solid #ffffff99;padding-left:14px;font:15px var(--ui);font-variant-numeric:tabular-nums}
+.rt-cover:is(:hover,:focus-visible) .rt-play{background:var(--accent);color:white}
+.rt-cover:is(:hover,:focus-visible) img{transform:scale(1.025)}
+.rt-modal{width:min(950px,94vw);padding:0;border:0;margin:auto;background:var(--paper);color:var(--ink)}
+.rt-modal::backdrop{background:#141129de}
+.rt-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 16px var(--ui);padding:6px 16px}
+.rt-modal button{color:var(--ink);font:32px/1 var(--ui);width:44px;height:44px}
+.rt-modal iframe{border:0;display:block;width:100%;aspect-ratio:16/9;max-height:72dvh}
+.rt-modal a{display:inline-block;margin:14px 18px;color:var(--accent);font:16px var(--ui)}
+.rt-modal:has(img){width:fit-content;max-width:92vw}
+.rt-modal img{max-height:74dvh;width:auto;max-width:100%;margin:auto}
+.rt-program [data-school-year-panel="2026-27"]> :is(p,.info-box,h2,.rt-signed,.cta-buttons){max-width:740px;margin-left:auto;margin-right:auto}
+.rt-program .content-area [data-school-year-panel] > p{font:20px/1.66 var(--serif);margin-bottom:1.25em}
+.rt-program .content-area [data-school-year-panel] > p.rt-lead{font:clamp(23px,2vw,29px)/1.42 var(--serif);letter-spacing:-.018em;color:var(--ink);max-width:820px;margin:1.6em auto 1.2em}
+.rt-program .content-area [data-school-year-panel] > .rt-scripture{border-block:1px solid var(--rule);padding:28px 0;text-align:center;color:#91382f;font:italic 25px/1.45 var(--serif);text-wrap:balance;margin-block:38px}
+.rt-signed{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.rt-portrait img{width:88px;height:88px!important;border-radius:0!important;margin:0!important;object-fit:cover}
+.rt-program .rt-signature{margin:0;font:italic 18px/1.4 var(--serif)}
+.rt-program .content-area :is(a.cta-btn,.next-year-actions a){border:1px solid var(--accent);color:white;background:var(--accent);border-radius:0;text-decoration:none;font:600 16px/1.25 var(--ui);padding:15px 23px;min-width:0}
+.rt-program .content-area :is(.cta-btn+.cta-btn,.next-year-actions a+a){background:transparent;border-color:var(--ink);color:var(--ink)}
+.rt-program .content-area :is(a.cta-btn,.next-year-actions a):hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.rt-program .rt-section,.rt-program .next-year-overview h2{font:700 clamp(32px,3.4vw,50px)/1.09 var(--ui);letter-spacing:-.05em;color:var(--ink);text-transform:none;text-align:left;margin:54px auto 22px}
+.rt-section{border-top:1px solid var(--rule);padding-top:34px}
+.rt-program .section-subheading{font:italic 30px/1.22 var(--serif);text-align:left;color:var(--accent);text-transform:none;letter-spacing:-.015em;margin:44px auto 18px}
+.rt-program .info-box{border:0;border-left:3px solid var(--accent);border-radius:0;background:#fff;padding:24px 28px;text-align:left;box-shadow:none;margin:28px auto}
+.rt-program .info-box h3{font:700 22px/1.3 var(--ui);color:var(--ink);letter-spacing:-.025em;margin:0 0 8px}
+.rt-program .info-box p:last-child{margin:0}
+.rt-program .rt-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;margin:32px auto 46px}
+.rt-photos a{display:block;min-width:0;cursor:zoom-in;background:#fff;padding:5px;box-shadow:0 4px 15px #27244310}
+.rt-photos img{width:100%;min-width:0;height:auto;aspect-ratio:1}
+.rt-program .rt-school{margin:60px auto 38px}
+.rt-program .next-year-overview{padding:0;border-top:1px solid var(--rule)}
+.rt-program .next-year-overview .eyebrow{margin-top:35px}
+.rt-program .next-year-overview h2{margin:12px 0 24px;max-width:22ch}
+.rt-program .next-year-day{border-radius:0;border-color:var(--rule);background:#fff}
+.rt-program .next-year-day h3{font:700 30px/1.2 var(--ui);letter-spacing:-.035em}
+.rt-program .next-year-day li{list-style:disc}
+.rt-program .next-year-note{border-color:var(--rule)}
+.rt-program .next-year-days:has(:only-child.next-year-day){grid-template-columns:1fr}
+.rt-program .next-year-day:only-child{display:grid;grid-template-columns:42% 1fr}
+.rt-program .next-year-day:only-child img{height:100%}
+.rt-program .site-footer{border-top:1px solid var(--rule);color:#59546c}
+.rt-program .site-footer .footer-logo{background:none;color:var(--ink);font:700 22px var(--ui);letter-spacing:-.04em;padding:0}
+.rt-program .site-footer .footer-tagline{font:italic 19px var(--serif);color:#943428}
+.rt-program .site-footer .footer-bottom p{color:#59546c}
+.rt-program .explore-links a{font:600 16px/1.4 var(--ui);color:var(--ink)}
+@media(max-width:1160px) and (min-width:901px){
+ .rt-program{--gutter:28px}
+ .rt-title h1{font-size:clamp(38px,4.35vw,52px)}
+ .rt-title .school-year-picker button{padding:10px 11px}
+}
+@media(max-width:900px){
+ .rt-program{--sidebar-width:0px;--gutter:5%}
+ .rt-header{min-height:65px;padding:9px 4%;gap:6px}
+ .rt-header .rt-brand{display:block;font:700 19px/44px var(--ui);letter-spacing:-.045em;white-space:nowrap}
+ .rt-header p{display:none}
+ .rt-header nav{gap:16px}
+ .rt-header .rt-enroll{padding:12px 14px}
+ .rt-header .hamburger{display:block}
+}
+@media(max-width:740px) {
+ .rt-program .rt-title{align-items:stretch;flex-direction:column;margin:32px auto 19px;gap:19px}
+ .rt-title h1{font-size:clamp(38px,11vw,56px);margin-top:8px}
+ .rt-label{font-size:12px;letter-spacing:.105em}
+ .rt-title .school-year-picker{margin:0}
+ .rt-title .school-year-picker button{padding:9px 5px;text-align:center;font-size:16px}
+ .rt-title .school-year-picker button span{margin-top:3px;font-size:12px}
+ .rt-program .rt-cover{aspect-ratio:1.45!important}
+ .rt-program .rt-film{padding:4px;margin-bottom:24px}
+ .rt-film-line{font-size:16px;gap:10px;left:5%}
+ .rt-play{width:44px;height:44px}
+ .rt-runtime{font-size:14px;padding-left:10px}
+ .rt-program .content-area [data-school-year-panel]>p.rt-lead{font-size:22px;margin:1.2em 0}
+ .rt-program .content-area [data-school-year-panel]>p{font-size:18px;line-height:1.6}
+ .rt-program .content-area [data-school-year-panel]>.rt-scripture{font-size:22px}
+ .rt-program .next-year-day:only-child{display:block}
+ .rt-program .next-year-day:only-child img{height:220px}
+ .rt-program .rt-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .rt-program .info-box{padding:18px}
+a){font-size:15px}
+ .rt-program .site-footer{padding-inline:5%}
+}
+@media(max-width:480px){
+ .rt-header .rt-brand{font-size:18px}
+ .rt-header nav{gap:12px;font-size:15px}
+ .rt-header .rt-enroll{padding:10px}
+}
+@media(max-width:365px){
+ .rt-header nav{gap:8px;font-size:14px}
+ .rt-header .rt-enroll{padding:10px 6px}
+ .rt-header .rt-brand{font-size:16px}
+a){font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.rt-cover:is(:hover,:focus-visible) img{transform:none}.rt-cover img,.rt-play{transition:none}}
+@media print{.rt-header,.rt-people figcaption,.rt-film{display:none}}
+.rt-program .content-area p{text-align:left}
+.rt-program .rt-robotics .rt-cover{aspect-ratio:1.94}
+.rt-robotics .rt-cover img{object-position:50% 34%}
+.rt-robotics .rt-cover::after{background:radial-gradient(ellipse 68% 43% at left bottom,#100e21ed,transparent),linear-gradient(0deg,#140d208f,transparent 32%)}
+.rt-program .explore-links{margin:0 0 24px var(--sidebar-width);padding:0 var(--gutter);gap:0 24px}
+.rt-program .explore-links a{display:block;text-decoration:underline;text-underline-offset:5px;background:none;border-radius:0;padding:12px 0}
+.rt-program .explore-links a:hover{color:var(--accent)}
+@media(max-width:620px){
+ .rt-program .rt-film .rt-film-line{bottom:6%;font-size:15px}
+ .rt-program .rt-robotics .rt-cover::after{background:linear-gradient(0deg,#100e21e3,transparent 36%)}
+}
+.rt-program .footer-col :is(a,span){color:#585363}
+.rt-program .footer-col a:hover{text-decoration:underline}
+.rt-program .rt-friends .rt-cover img{object-position:50% 26%}
+.rt-program .rt-direct{text-align:right;margin:-18px 0 24px;font:15px var(--ui)}
+.rt-program .rt-refs ~ .rt-section{margin-top:32px}
+.rt-reference{display:grid;grid-template-columns:24% 1fr;gap:6%;border-top:1px solid var(--rule);padding:38px 0}
+.rt-reference figcaption{max-width:210px}
+.rt-reference figcaption img{object-fit:cover;width:100%;aspect-ratio:1;border:5px solid white;box-shadow:0 3px 14px #27244312}
+.rt-reference figcaption p{font:16px/1.45 var(--ui);margin:16px 0 0;color:#575265}
+.rt-reference figcaption strong{font-size:19px;color:var(--ink);letter-spacing:-.03em}
+.rt-reference blockquote{font-size:20px}
+.rt-reference blockquote p:first-child{font-size:clamp(22px,2vw,27px);letter-spacing:-.01em;line-height:1.44}
+.rt-reference blockquote p:last-child{margin-bottom:0}
+@media(max-width:740px){
+ .rt-reference{grid-template-columns:1fr;gap:22px;padding:28px 0}
+ .rt-reference figcaption{max-width:none;display:flex;align-items:center;gap:16px}
+ .rt-reference figcaption img{width:90px}
+ .rt-reference figcaption p{margin:0;font-size:15px}
+ .rt-reference blockquote{font-size:18px}
+ .rt-program .rt-direct{text-align:left;margin-top:0}
+ .rt-program .rt-refs h1{font-size:clamp(31px,8.75vw,48px)}
+}
+
+/* River Tech red titles. Use the darker accent for small footer headings. */
+.rt-program .content-area :is(h1,h2,h3){color:#e21c21}
+.rt-program .site-footer h4{color:var(--accent)}
+
+/* Original River Tech lettering. Follow the existing page and section heading style. */
+.rt-program .content-area :is(h1,h2,h3),.rt-program .site-footer h4{
+ font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+ font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1px;
+ text-wrap:balance;overflow-wrap:break-word;
+}
+.rt-program .rt-title h1{font-size:clamp(28px,7vw,48px);line-height:1.1}
+.rt-program .rt-section,.rt-program .next-year-overview h2{font-size:clamp(28px,3.5vw,48px);line-height:1.16}
+.rt-program .next-year-overview h2{max-width:30ch}
+.rt-program .section-subheading{font-size:clamp(22px,2.1vw,30px)}
+.rt-program .info-box h3{font-size:clamp(20px,2vw,24px)}
+.rt-program .next-year-day h3{font-size:clamp(23px,2.2vw,30px)}
+@media(min-width:741px) and (max-width:1150px){
+ .rt-program .rt-title h1{font-size:clamp(34px,3.78vw,43px)}
+}
+@media(max-width:740px){
+ .rt-program .rt-section,.rt-program .next-year-overview h2{font-size:clamp(26px,7vw,32px);line-height:1.25}
+}
+@media(max-width:365px){
+ .rt-program .rt-title h1{font-size:26px}
+ .rt-program .info-box h3{font-size:19px}
+}
+@media(max-width:1143px){.rt-program .content-area .section-subheading{color:#da191f}}
