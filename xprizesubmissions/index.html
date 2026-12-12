@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Future Worth Building | X Prize Films · River Tech School</title>
+<meta name="description" content="Watch all six short films from River Tech’s 2026 X Prize competition, A Future Worth Building.">
+<link rel="canonical" href="https://www.rivertechschool.com/xprizesubmissions/">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f4f0;--ink:#272443;--red:#b83326;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 'Avenir Next','Segoe UI',system-ui,sans-serif}
+.wrap{width:min(1180px,90%);margin-inline:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #148bcb;outline-offset:5px}
+header,footer,.bar,.player-nav,.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:78px}
+.brand{gap:10px;line-height:1.2}
+.brand strong{display:block;font-size:17px}
+.brand svg{width:38px;fill:var(--red)}
+small,.tag,.number,.time,.count{font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+small{font-size:10px;color:#636079}
+.home,footer a{font-size:14px;font-weight:650}
+.home:hover,footer a:hover{text-decoration:underline}
+.hero{background:linear-gradient(90deg,#19172ff7 0%,#201d38e6 25%,#211e3977 60%,#211e390d),url('/x-prize/assets/a-future-worth-building.webp') center 47%/cover #211e39;color:white;padding:clamp(38px,5vw,72px) 0}
+.tag{color:#ffe0d5}
+h1{margin:15px 0 19px;font-size:clamp(48px,6.5vw,88px);letter-spacing:-.047em;line-height:.97;font-weight:850}
+h1 span{color:#ffe0d5}
+.hero p:not(.tag){max-width:42ch;font-size:clamp(16px,1.4vw,19px);text-wrap:pretty}
+.all{margin-top:24px;display:inline-flex;align-items:center;gap:12px;border-radius:5px;padding:13px 19px;background:var(--paper);color:var(--ink);font-weight:750}
+.all:hover{background:#ffe0d5}
+.all:before,.play:before{content:'';display:block;border:7px solid transparent;border-left:11px solid var(--red);border-right:0}
+.row{justify-content:flex-start;margin:40px 0 19px}
+.row:after{content:'';height:1px;flex:1;background:#d1cdd0}
+.number{color:var(--red);letter-spacing:.04em}
+h2{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.035em;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
+.film,.still,img{display:block}
+.still{position:relative;overflow:hidden;background:var(--ink);border-radius:8px;aspect-ratio:16/9}
+img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.play,.time{position:absolute;bottom:12px}
+.play{width:42px;height:42px;display:grid;place-items:center;left:12px;border-radius:50%;background:#fffffff2;box-shadow:0 1px 12px #0003}
+.play:before{margin-left:3px;border-left-color:var(--ink)}
+.time{right:12px;background:#100f1add;color:white;padding:3px 7px;border-radius:4px;letter-spacing:.04em}
+.film:is(:focus-visible,:hover) img{transform:scale(1.04)}
+.film:is(:focus-visible,:hover) .play{background:var(--red)}
+.film:is(:focus-visible,:hover) .play:before{border-left-color:white}
+h3{font-size:clamp(19px,1.65vw,23px);letter-spacing:-.025em;line-height:1.25;margin:14px 0 5px}
+article p{color:#56536a;font-size:15px;text-wrap:pretty}
+footer{margin-top:52px;border-top:1px solid #d1cdd0;padding:24px 0 32px;font-size:14px}
+dialog{background:#151425;color:white;padding:0;width:min(1080px,96vw);max-width:none;max-height:96dvh;border:none;border-radius:10px}
+dialog::backdrop{background:#070617ed}
+body:has(dialog[open]){overflow:hidden}
+.bar,.player-nav{padding:12px 18px}
+.bar h2{font-size:clamp(16px,2vw,22px)}
+.bar button{font-size:30px;line-height:1}
+dialog button{min-width:44px;min-height:44px}
+.player-nav button{font-weight:700;font-size:15px}
+dialog button:disabled{opacity:.35;cursor:default}
+video{display:block;background:#000;width:100%;aspect-ratio:16/9;max-height:calc(94dvh - 152px)}
+.count{color:#ffe0d5}
+#error{padding:15px;text-align:center}
+#error a{text-decoration:underline}
+@media(max-width:740px){
+ header{min-height:66px}.brand svg{width:30px}.brand strong{font-size:15px}small{font-size:9px}.home{font-size:13px}
+ .hero{background-position:64% center;background-image:linear-gradient(90deg,#19172ff2,#19172f99 75%,#19172f55),url('/x-prize/assets/a-future-worth-building.webp')}
+ .grid{grid-template-columns:1fr;gap:28px}.wrap{width:min(90%,530px)}
+ .tag{font-size:11px}h1{font-size:clamp(35px,10.5vw,56px)}
+ .row{margin-top:32px;gap:12px}.player-nav,.bar{padding:8px;gap:6px}
+ .player-nav button{font-size:14px}.count{font-size:10px}.extra{display:none}
+}
+@media(prefers-reduced-motion:reduce){img{transition:none}.film:hover img{transform:none}}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+ <a class="brand" href="/x-prize/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h7l21 28h-7zM27 6h7L13 34H6z"/></svg><span><strong>X Prize Competitions</strong><small>Presented by River Tech</small></span></a>
+ <a class="home" href="/">River Tech<span class="extra"> School</span> ↗</a>
+</header>
+<main>
+ <div class="hero"><div class="wrap">
+  <p class="tag">2026 &nbsp; / &nbsp; Short film showcase</p>
+  <h1>A Future<br>Worth <span>Building</span></h1>
+  <p>What will the world be like when I grow up? Six short films answer a younger sibling’s question.</p>
+  <button class="all" hidden style="display:none">Watch all six</button>
+ </div></div>
+ <section class="wrap" aria-labelledby="cat0">
+   <div class="row"><span aria-hidden="true" class="number">01</span><h2 id="cat0">AI-generated films</h2></div>
+   <div class="grid">
+      <article>
+        <a class="film" href="01.mp4" aria-label="Play Look Up, 1:24">
+          <div class="still"><img width="960" height="540" src="01.jpg" alt=""><span class="play"></span><span class="time">1:24</span></div>
+          <h3>Look Up</h3>
+        </a>
+        <p>A family puts away their phones and rediscovers the world outside.</p>
+      </article>
+      <article>
+        <a class="film" href="03.mp4" aria-label="Play A greener future, 1:17">
+          <div class="still"><img width="960" height="540" src="03.jpg" alt=""><span class="play"></span><span class="time">1:17</span></div>
+          <h3>A greener future</h3>
+        </a>
+        <p>What if the machines we build could help a forest grow?</p>
+      </article>
+      <article>
+        <a class="film" href="05.mp4" aria-label="Play Tiny Helpers, 1:30">
+          <div class="still"><img width="960" height="540" src="05.jpg" alt=""><span class="play"></span><span class="time">1:30</span></div>
+          <h3>Tiny Helpers</h3>
+        </a>
+        <p>A farmer finds some unlikely allies beneath the soil and among the flowers.</p>
+      </article>
+   </div>
+ </section>
+ <section class="wrap" aria-labelledby="cat1">
+   <div class="row"><span aria-hidden="true" class="number">02</span><h2 id="cat1">Traditionally filmed</h2></div>
+   <div class="grid">
+      <article>
+        <a class="film" href="02.mp4" aria-label="Play A change of heart, 1:30">
+          <div class="still"><img width="960" height="540" src="02.jpg" alt=""><span class="play"></span><span class="time">1:30</span></div>
+          <h3>A change of heart</h3>
+        </a>
+        <p>A boy discovers how much a small gesture can mean to someone else.</p>
+      </article>
+      <article>
+        <a class="film" href="04.mp4" aria-label="Play A Small Story About Small Actions, 1:13">
+          <div class="still"><img width="960" height="540" src="04.jpg" alt=""><span class="play"></span><span class="time">1:13</span></div>
+          <h3>A Small Story About Small Actions</h3>
+        </a>
+        <p>A stop-motion story about how kindness travels from one person to the next, told in bricks.</p>
+      </article>
+      <article>
+        <a class="film" href="06.mp4" aria-label="Play The Future Is Bright, 1:25">
+          <div class="still"><img width="960" height="540" src="06.jpg" alt=""><span class="play"></span><span class="time">1:25</span></div>
+          <h3>The Future Is Bright</h3>
+        </a>
+        <p>A field, a pair of friends and two very different visions of tomorrow.</p>
+      </article>
+   </div>
+ </section>
+</main>
+<footer class="wrap"><a href="/x-prize/">About the competition</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="now">
+ <div class="bar"><h2 id="now"></h2><button aria-label="Close player" id="close">×</button></div>
+ <video controls playsinline preload="none"></video>
+ <p hidden id="error">The player couldn’t load this film. <a href="#">Open the video directly</a></p>
+ <div class="player-nav"><button id="prev">← Previous</button><span class="count" aria-live="polite"></span><button id="next">Next →</button></div>
+</dialog>
+<script>
+const $=selector=>document.querySelector(selector);
+const cards=Array.from(document.querySelectorAll('.film'));
+const player=$('video'), modal=$('dialog');
+let current=0, playlist=false;
+function playFilm(index){
+ if(index<0||index>=cards.length)return;
+ current=index;
+ const card=cards[index];
+ $('#now').textContent=card.querySelector('h3').textContent;
+ $('.count').textContent=(index+1)+' / '+cards.length;
+ $('#prev').disabled=index===0;
+ $('#next').disabled=index===cards.length-1;
+ $('#error').hidden=true;
+ $('#error a').href=card.href;
+ if(!modal.open)modal.showModal();
+ player.poster=card.querySelector('img').src;
+ player.src=card.href;
+ player.play().catch(()=>{ /* Native controls remain available if autoplay is blocked. */ });
+}
+if(typeof modal.showModal==='function'){
+ $('.all').hidden=false;
+ $('.all').style.removeProperty('display');
+ $('.all').onclick=()=>{playlist=true;playFilm(0)};
+ cards.forEach((card,i)=>card.onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();playlist=false;playFilm(i);
+ });
+ $('#prev').onclick=()=>playFilm(current-1);
+ $('#next').onclick=()=>playFilm(current+1);
+ $('#close').onclick=()=>modal.close();
+ modal.onclose=()=>{playlist=false;player.pause();player.removeAttribute('src');player.load()};
+ player.onended=()=>{if(playlist&&modal.open)playFilm(current+1)};
+ player.onerror=()=>{if(modal.open&&player.hasAttribute('src'))$('#error').hidden=false};
+}
+</script>
+</body>
+</html>
