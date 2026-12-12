@@ -14,4 +14,5 @@
 !tools/ask-river-tech/index_website.py
 !tools/ask-river-tech/launch/server.mjs
 !tools/ask-river-tech/launch/limits.mjs
+!tools/ask-river-tech/launch/availability.mjs
 !Dockerfile

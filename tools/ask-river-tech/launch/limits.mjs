@@ -21,19 +21,30 @@ export class Limits {
   // A crashed/interrupted request keeps its maximum charge rather than resetting the cap.
   for(const row of this.db.prepare("SELECT * FROM reservations WHERE state='held' AND created<?").all(now-120000))this.charge(row,row.amount,'unknown');
  }
+ hasRoom(){
+  const date=dateParts(this.clock());
+  // Minimum reservation for a normal response, not just the tiny probe.
+  const minimum=this.testReservation || Math.ceil(2048*12.5+1536*50);
+  return [['d:'+date,this.daily],['m:'+date.slice(0,7),this.monthly]].every(([id,cap])=>{
+   const row=this.db.prepare('SELECT spent FROM periods WHERE id=?').get(id);
+   return (row?.spent||0)+minimum<=cap;
+  });
+ }
+ admitMonitor(){return this.admit(null);}
  admit(address){return this.tx(()=>{
   const now=this.clock();this.cleanup(now);
-  if(this.db.prepare('SELECT count(*) AS n FROM leases').get().n>=this.concurrent)throw fail('The guide is busy right now. Please try again shortly.');
+  if(this.db.prepare('SELECT count(*) AS n FROM leases').get().n>=this.concurrent)throw Object.assign(fail('The guide is busy right now. Please try again shortly.'),{localLimit:true});
   const date=dateParts(now),identity=createHmac('sha256',this.salt).update(date+'|'+address).digest('hex');
-  const buckets=[['m:'+Math.floor(now/60000)+':'+identity,this.perMinute,now+120000],['d:'+date+':'+identity,this.perDay,now+172800000]];
-  for(const [id,max] of buckets)if((this.db.prepare('SELECT count FROM visitors WHERE id=?').get(id)?.count||0)>=max)throw fail('You’ve reached the question limit for now. Please use the Family Hub or try again later.');
+  const buckets=address===null?[]:[['m:'+Math.floor(now/60000)+':'+identity,this.perMinute,now+120000],['d:'+date+':'+identity,this.perDay,now+172800000]];
+  for(const [id,max] of buckets)if((this.db.prepare('SELECT count FROM visitors WHERE id=?').get(id)?.count||0)>=max)throw Object.assign(fail('You’ve reached the question limit for now. Please use the Family Hub or try again later.'),{localLimit:true});
   for(const [id,,expires] of buckets)this.db.prepare('INSERT INTO visitors VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1').run(id,expires);
-  const lease={id:randomUUID(),day:'d:'+date,month:'m:'+date.slice(0,7)};this.db.prepare('INSERT INTO leases VALUES(?,?)').run(lease.id,now+110000);return lease;
+  const lease={monitor:address===null,id:randomUUID(),day:'d:'+date,month:'m:'+date.slice(0,7)};this.db.prepare('INSERT INTO leases VALUES(?,?)').run(lease.id,now+110000);return lease;
  });}
  release(lease){this.db.prepare('DELETE FROM leases WHERE id=?').run(lease.id);}
  reserve(request,lease){return this.tx(()=>{
   this.cleanup(this.clock());
   const amount=Math.ceil((Buffer.byteLength(JSON.stringify(request))+2048)*12.5+request.max_output_tokens*50);
+  if(lease.monitor && request.text) this.testReservation=amount;
   for(const [period,cap] of [[lease.day,this.daily],[lease.month,this.monthly]]){
    this.db.prepare('INSERT OR IGNORE INTO periods(id) VALUES(?)').run(period);
    const row=this.db.prepare('SELECT * FROM periods WHERE id=?').get(period);

@@ -25,7 +25,7 @@ function renderAnswer(data,existing){
 }
 function setBusy(value){busy=value;$('#send').disabled=value;$('#question').disabled=value;$('#reset').disabled=value;document.querySelectorAll('[data-sample]').forEach(b=>b.disabled=value);$('#request-status').textContent=value?(mode==='live'?'Checking River Tech’s information…':'Finding the school information…'):'';}
 async function ask(question){
-  if(busy||!question.trim())return;
+  if(!available||busy||!question.trim())return;
   welcome.hidden=true;$('#reset').hidden=false;message('user',question);setBusy(true);$('#question').value='';
   let streamingMessage;
   try{
@@ -33,7 +33,7 @@ async function ask(question){
     let data;
     if(response.ok&&response.headers.get('content-type')?.includes('text/event-stream')){
       for await(const event of readEvents(response.body)){
-        if(event.type==='error')throw Error(event.error||'The answer was interrupted. Please try again.');
+        if(event.type==='error')throw Object.assign(Error(event.error),{local:event.local});
         if(event.type==='status')$('#request-status').textContent=event.message;
         if(event.type==='draft'){
           if(!event.paragraphs?.some(Boolean)){streamingMessage?.remove();streamingMessage=null;continue;}
@@ -51,20 +51,43 @@ async function ask(question){
       if(!data)throw Error('The connection ended before the answer was complete. Please try again.');
     }else{data=await response.json();if(!response.ok)throw Error(data.error||'Please try again.');}
     renderAnswer(data,streamingMessage);streamingMessage=null;history.push({role:'user',content:question},{role:'assistant',content:[data.title,...data.paragraphs].join('\n').slice(0,2200)});history=history.slice(-6);
-  }catch(error){streamingMessage?.remove();renderAnswer({title:'Let’s try another way.',paragraphs:[error.name==='TimeoutError'?'That answer took too long. Please try again or use the Family Hub.':error.message==='Failed to fetch'?'The preview connection is unavailable. Please use the Family Hub or email the school.':error.message],sources:[],action:{label:'Open the Family Hub',url:'https://www.rivertechschool.com/pages/family-hub.html'},mode:'error'});}
+  }catch(error){streamingMessage?.remove();if(!error.local){setAvailable(false);$('#question').value=question;return;}renderAnswer({title:'Let’s try another way.',paragraphs:[error.message],sources:[],action:{label:'Open the Family Hub',url:'https://www.rivertechschool.com/pages/family-hub.html'},mode:'error'});}
   finally{setBusy(false);$('#question').focus({preventScroll:true});}
 }
 $('#ask-form').addEventListener('submit',e=>{e.preventDefault();ask($('#question').value.trim());});
 $('#question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#ask-form').requestSubmit();}});
 document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click',()=>ask(questions[b.dataset.sample])));
-$('#reset').addEventListener('click',()=>{history=[];conversation.querySelectorAll('.message').forEach(e=>e.remove());welcome.hidden=false;$('#reset').hidden=true;$('#question').value='';$('#question').focus({preventScroll:true});});
-try{
-  const response=await fetch('/api/ask/status');if(!response.ok)throw Error();const status=await response.json();mode=status.mode;
-  $('#mode-banner').textContent=status.public?'Ask River Tech · Live answers':mode==='live'?'Private preview · Live AI answers':'Private preview · Live AI not connected';
-  $('#mode-label').textContent=mode==='live'?'Answers from River Tech’s public information.':'Connect OpenAI to ask questions.';
-  $('#composer-hint').textContent=mode==='live'?'No account needed.':'Live answers need an OpenAI connection.';
-  $('#sample-disclosure').hidden=mode==='live';
-  if(status.reviewed&&status.indexedPages)$('#source-checked').textContent='School website checked '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'long',day:'numeric',year:'numeric'}).format(new Date(status.reviewed))+'. Includes '+status.indexedPages+' public pages and '+status.indexedDocuments+' PDFs.';
-}catch{
-  $('#mode-banner').textContent='Private preview · Connection unavailable';$('#request-status').textContent='Open this preview through its local server to try questions.';
+$('#reset').addEventListener('click',()=>{history=[];conversation.querySelectorAll('.message').forEach(e=>e.remove());welcome.hidden=!available;$('#reset').hidden=true;$('#question').value='';$('#question').focus({preventScroll:true});});
+let available=false, timer, revision=0;
+function setAvailable(value) {
+  revision++;
+  available=value;
+  mode=value?'live':'offline';
+  $('#ask-form').hidden=!value;
+  welcome.hidden=!value||!$('#reset').hidden;
+  $('#offline').hidden=value;
+  $('#mode-banner').textContent=value?'Ask River Tech · Live answers':'Ask River Tech';
+  $('#mode-label').textContent=value?'Answers from River Tech’s public information.':'Live answers are temporarily unavailable.';
+  $('#sample-disclosure').hidden=value;
 }
+async function checkAvailability(){
+  clearTimeout(timer);
+  if(document.hidden)return;
+  const version=++revision;
+  let delay=30000;
+  try {
+    const response=await fetch('/api/ask/status',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+    if(!response.ok)throw Error();
+    const status=await response.json();
+    if(version!==revision)return;
+    setAvailable(status.sourcesCurrent===true && status.answersAvailable===true);
+    if(!available&&status.checking)delay=3000;
+    if(status.reviewed&&status.indexedPages)$('#source-checked').textContent='School website checked '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'long',day:'numeric',year:'numeric'}).format(new Date(status.reviewed))+'. Includes '+status.indexedPages+' public pages and '+status.indexedDocuments+' PDFs.';
+  }catch{if(version===revision)setAvailable(false);}
+  finally{clearTimeout(timer);timer=setTimeout(checkAvailability,delay);}
+}
+document.addEventListener('visibilitychange',checkAvailability);
+window.addEventListener('pageshow',event=>{if(event.persisted)checkAvailability();});
+window.addEventListener('online',checkAvailability);
+window.addEventListener('offline',()=>setAvailable(false));
+checkAvailability();

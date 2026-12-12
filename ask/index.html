@@ -8,7 +8,7 @@
   <title>Ask River Tech</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/ask/ask.css">
-  <script type="module" src="/ask/ask.js"></script>
+  <script type="module" src="/ask/ask.js?v=availability1"></script>
 </head>
 <body>
   <a class="skip-link" href="#question">Skip to your question</a>
@@ -29,7 +29,8 @@
     <section class="assistant" aria-labelledby="conversation-title">
       <div class="assistant-heading"><span class="assistant-mark" aria-hidden="true">r.</span><div><h2 id="conversation-title">Your River Tech guide</h2><p id="mode-label">Programs. Practical answers. A place to begin.</p></div><button id="reset" class="reset" type="button" hidden>Start over</button></div>
       <div class="conversation" id="conversation" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
-        <div class="welcome" id="welcome">
+        <p id="offline">You can <a href="https://www.rivertechschool.com/pages/family-hub.html#answers">find answers in the Family Hub</a>.</p>
+        <div class="welcome" id="welcome" hidden>
           <p class="welcome-title">What would you like to know?</p>
           <p>Start with a question below, or ask your own.</p>
           <div class="suggestions" aria-label="Questions to try">
@@ -40,7 +41,7 @@
         </div>
       </div>
       <p id="request-status" class="request-status" role="status"></p>
-      <form id="ask-form" class="composer">
+      <form hidden id="ask-form" class="composer">
         <label for="question" class="sr-only">Your question about River Tech</label>
         <textarea id="question" name="question" rows="2" maxlength="1200" placeholder="Ask a question about River Tech…" required></textarea>
         <div class="composer-bottom"><span id="composer-hint">No account needed.</span><button id="send" type="submit" aria-label="Send your question">Ask <span aria-hidden="true">↑</span></button></div>
