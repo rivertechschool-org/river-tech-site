@@ -13,8 +13,8 @@ document.body.insertAdjacentHTML('beforeend', `
       <div class="ask-dock__answer-body" tabindex="0" aria-label="Answer text">
         <p id="ask-dock-question"></p>
         <div id="ask-dock-copy"></div>
-        <div id="ask-dock-sources" aria-label="School sources"></div>
         <p id="ask-dock-status" role="status"></p>
+        <div id="ask-dock-sources" aria-label="School sources"></div>
       </div>
     </section>
     <form class="ask-dock__form">
@@ -127,8 +127,8 @@ form.addEventListener('submit', async event => {
   } catch {
     if (activeRequest !== controller) return;
     copy.replaceChildren();
-    status.textContent = 'We couldn’t finish that answer. Try again or open Ask River Tech.';
-    addLink({url: guide + '/ask/', title: 'Open Ask River Tech'});
+    status.textContent = 'Ask River Tech couldn’t load a live answer. You can look up school information in the Family Hub.';
+    addLink({url: 'https://www.rivertechschool.com/pages/family-hub.html#answers', title: 'Find answers in the Family Hub'});
     if (!input.value) input.value = prompt;
   } finally {
     clearTimeout(timer);
