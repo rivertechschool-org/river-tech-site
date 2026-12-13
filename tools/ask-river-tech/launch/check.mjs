@@ -149,3 +149,13 @@ test('expired index and exhausted budget hide the widget without a probe',async 
  const a=await app(t,{dailyUsd:0.02});const b=await app(t,{indexLoader:()=>({...index,expiresAt:'2001-01-01'})});
  for(const x of [a,b]){assert.deepEqual(x.monitor.status(),{answersAvailable:false,checking:false});assert.equal(x.stats.calls,0);}
 });
+
+test('School day questions lead with the current hours FAQ, not deadlines or tours',async()=>{
+ const {searchWebsite}=await import('../website.mjs');
+ const faq={title:'What time do full-time and à la carte students attend?',content:'Regular attendance by program.',url:'https://www.rivertechschool.com/pages/family-hub.html#daily/faq-program-hours'};
+ const other={title:'What time does the school day start and end? School year and tour hours',content:'What time does the school tour start? When does the school year end?',url:'https://www.rivertechschool.com/pages/enrollment.html'};
+ const sources=[other,faq];
+ for(const q of ['What time does the school day start and end?','School hours?','What time does school end?','When does à la carte begin?','When do classes get out?','Full-time hours'])assert.equal(searchWebsite(q,[],sources,1)[0],faq,q);
+ for(const q of ['What time does the school tour start?','When does the school year end?','School office hours?'])assert.equal(searchWebsite(q,[],sources,1)[0],other,q);
+ assert.equal(searchWebsite('School hours?',[],[other])[0],other);
+});

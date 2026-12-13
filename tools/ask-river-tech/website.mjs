@@ -36,10 +36,20 @@ function prepare(sources){
     return {source,counts,title:new Set(title),length:words.length};
   });
 }
+// "Start" and "end" alone favor enrollment deadlines and trial days over the
+// hours FAQ. Promote the published source, not a copy of its changing times.
+function asksAboutHours(query){
+  const q=query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s]+/g,' ');
+  if(/\b(year|semester|term|date|enroll\w*|registration|tour|trial|field trip|office|concert|practice|rehearsal|camp)\b/.test(q))return false;
+  if(!/\b(school|schoolday|classes|full time|part time|homeschool\w*|a la carte)\b/.test(q))return false;
+  if(/\b(hours|start and (end|finish|stop)|dismissal|bell schedule|get out|let out)\b/.test(q))return true;
+  return /\b(what time|when|how early|how late)\b/.test(q) && /\b(start|begin|end|finish|open|close|dismiss)\b/.test(q);
+}
 export function searchWebsite(query,history=[],sources=loadIndex().sources,limit=10){
   prepare(sources);
   const tokens=[...new Set(terms(query))];
   const previous=[...new Set(terms(history.filter(x=>x.role==='user').map(x=>x.content).join(' ')))];
+  const hours=asksAboutHours(query);
   const scored=prepared.map(row=>{
     let score=0;
     for(const word of tokens){
@@ -48,8 +58,9 @@ export function searchWebsite(query,history=[],sources=loadIndex().sources,limit
       score+=idf*(tf*2.2/(tf+1.2*(.25+.75*row.length/200))+(row.title.has(word)?2.5:0));
     }
     for(const word of previous)if(row.title.has(word))score+=.15;
-    return {...row,score};
-  }).filter(row=>row.score>0).sort((a,b)=>b.score-a.score);
+    const direct=hours && row.source.url?.endsWith('/pages/family-hub.html#daily/faq-program-hours');
+    return {...row,score,direct:Boolean(direct)};
+  }).filter(row=>row.direct||row.score>0).sort((a,b)=>b.direct-a.direct||b.score-a.score);
   // Avoid filling all results with duplicated FAQ summaries of the same section.
   const seen=new Set();const result=[];
   for(const row of scored){const signature=row.source.content.replace(/\s/g,'').slice(0,250);if(seen.has(signature))continue;seen.add(signature);result.push(row.source);if(result.length>=limit)break;}

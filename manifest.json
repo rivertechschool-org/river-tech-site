@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-12T02:06:20.878584+00:00",
+  "createdAt": "2026-12-13T17:05:23.852Z",
   "files": [
     {
       "file": "ask/index.html",
@@ -27,7 +27,7 @@
     },
     {
       "file": "tools/ask-river-tech/website.mjs",
-      "sha256": "db22e48ce2b499c26b1e4fa86dd454c53a157719cfad430d73736fe06cc715c1"
+      "sha256": "7233240f25a7909dcb8665769739da5bf6d843dffece65c1b966c6bf782133c4"
     },
     {
       "file": "tools/ask-river-tech/website-index.json",
