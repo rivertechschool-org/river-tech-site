@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-13T17:05:23.852Z",
+  "createdAt": "2026-12-13T17:15:20.243348+00:00",
   "files": [
     {
       "file": "ask/index.html",
@@ -27,7 +27,7 @@
     },
     {
       "file": "tools/ask-river-tech/website.mjs",
-      "sha256": "7233240f25a7909dcb8665769739da5bf6d843dffece65c1b966c6bf782133c4"
+      "sha256": "256c282669612b387690f7f63b453e227a8bc722a137524e9ef0bf7eb071aab7"
     },
     {
       "file": "tools/ask-river-tech/website-index.json",
@@ -35,7 +35,7 @@
     },
     {
       "file": "tools/ask-river-tech/index_website.py",
-      "sha256": "94f1ae691ef3a286887c6df20cc48d87c799e381e0273ebfd66b5b49223f047a"
+      "sha256": "e40f4b9cda2e6ea68064409a864a37566703205d4fdbea22ea0304779cc61cd4"
     },
     {
       "file": "tools/ask-river-tech/launch/server.mjs",

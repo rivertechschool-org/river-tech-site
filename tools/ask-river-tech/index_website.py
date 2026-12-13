@@ -90,6 +90,23 @@ class Page(HTMLParser):
     def __init__(self,url):
         super().__init__();self.url=url;self.stack=[];self.links=set();self.outbound=set();self.document_notes={};self.lines=[];self.title=[];self.heading='';self.anchor='';self.redirect=None;self.has_main=False
         self.hub_calendar = urlsplit(url).path == '/pages/family-hub.html'
+    def schedule_cell(self,tag,attrs):
+        # A merged Monday production occupies the next row too. Use the
+        # actual headings (homeschool skips Wednesday), not a weekday offset.
+        grid=self.schedule
+        if tag=='tr':
+            grid['row']+=1
+            grid['col']=0
+        if tag=='th':
+            grid['heading']=''
+        if tag!='td':return
+        col=grid['col']
+        while grid['until'].get(col,0)>=grid['row']:col+=1
+        end=col+int(attrs.get('colspan',1))
+        grid['col']=end
+        for i in range(col,end):grid['until'][i]=grid['row']+int(attrs.get('rowspan',1))-1
+        if col==0:self.add(grid['level']+' · ')
+        else:self.add('/'.join(grid['headers'][col:end])+': ')
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='main' or 'main-content' in a.get('class','').split():self.has_main=True
@@ -104,6 +121,11 @@ class Page(HTMLParser):
             elif full.startswith(('https://','http://')):self.outbound.add(full)
         if tag in {'h1','h2','h3','h4','p','li','tr','summary','blockquote','figcaption','dt','dd'}:self.flush()
         if tag in {'td','th'}:self.add(' | ')
+        if tag=='table' and 'schedule-table' in a.get('class','').split() and urlsplit(self.url).path=='/pages/family-hub.html':
+            levels={'panel-all':'All classes','panel-elem':'Elementary','panel-ms':'Younger Middle','panel-jh':'Junior High','panel-hs':'High School','panel-home':'Homeschool'}
+            level=next((levels[node['attrs']['id']] for node in reversed(self.stack) if node['attrs'].get('id') in levels), 'Class schedule')
+            self.schedule={'row':0,'col':0,'headers':[],'until':{},'level':level}
+        if getattr(self,'schedule',None):self.schedule_cell(tag,a)
         if tag=='br':self.add(' / ')
         if tag=='img' and a.get('alt'):self.add('[Image: '+a['alt']+']')
         if tag not in VOID:
@@ -114,6 +136,9 @@ class Page(HTMLParser):
                 self.anchor = 'calendar/' + a['id']
             self.stack.append(item)
     def handle_endtag(self,tag):
+        if getattr(self,'schedule',None):
+            if tag=='th':self.schedule['headers'].append(self.schedule.pop('heading','').strip())
+            if tag=='table':self.schedule=None
         for n in range(len(self.stack)-1,-1,-1):
             item=self.stack[n]
             if item['tag']==tag:
@@ -153,6 +178,7 @@ class Page(HTMLParser):
     def add(self,text):
         if self.active():self.lines.append((self.heading,self.anchor,text,any(x['tag']=='main' or 'main-content' in x['attrs'].get('class','').split() for x in self.stack)))
     def handle_data(self,data):
+        if getattr(self,'schedule',None) and 'heading' in self.schedule:self.schedule['heading']+=data
         for x in self.stack:
             if x['heading']:x['text'].append(data)
         if any(x['tag']=='title' for x in self.stack):self.title.append(data)
@@ -385,6 +411,7 @@ def run():
         (DEST.parent/'website-refresh-failure.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         raise RuntimeError('Coverage gaps detected; preserving the last complete index. See website-refresh-failure.json.')
     report['mode']='local-preview' if PREVIEW else 'published'
+    report['scheduleFormat']=2
     report['externalDocuments']=external_documents
     index={'generatedAt':NOW.isoformat(),'expiresAt':(NOW+timedelta(days=7)).isoformat(),'sources':sources,'coverage':report}
     DEST.parent.mkdir(parents=True,exist_ok=True)

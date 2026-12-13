@@ -15,7 +15,7 @@ export function refreshIndex(){
   const index=loadIndex();
   const hasTuitionSchedules=index.sources.some(source=>source.kind==='tuition-schedule');
   const hasCalendarEvents=index.sources.some(source=>source.kind==='calendar-event');
-  if(hasTuitionSchedules&&hasCalendarEvents&&Date.now()-Date.parse(index.generatedAt)<6*3600*1000)return;
+  if(index.coverage.scheduleFormat===2&&hasTuitionSchedules&&hasCalendarEvents&&Date.now()-Date.parse(index.generatedAt)<6*3600*1000)return;
   refreshing=true;
   const python=process.env.ASK_INDEX_PYTHON||'/Users/danhegelund/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
   const child=spawn(python,[fileURLToPath(new URL('./index_website.py',import.meta.url))],{stdio:'ignore',timeout:300000});
