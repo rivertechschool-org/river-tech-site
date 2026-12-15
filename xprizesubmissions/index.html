@@ -64,6 +64,10 @@ footer{font-size:14px;margin-top:20px;border-top:1px solid var(--rule);padding:2
  h3{margin-top:14px}.extra{display:none}
 }
 @media(max-width:490px){h1{max-width:10ch}.tag{font-size:11px}.hero{padding:22px 0}.hero p:last-child{max-width:28ch}.wrap{width:91%}#position{font-size:11px}}
+details{font-size:14px;color:var(--muted);margin:10px 0 20px}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+details p{margin:8px 0}
+select{border:1px solid #b3adba;padding:8px;border-radius:5px;color:var(--ink);background:white;font:inherit;font-size:16px}
 </style>
 </head>
 <body>
@@ -72,24 +76,28 @@ footer{font-size:14px;margin-top:20px;border-top:1px solid var(--rule);padding:2
 <div class="hero"><div class="wrap"><p class="tag">2026 &nbsp; / &nbsp; Judges’ screening room</p><h1>A Future Worth Building</h1><p>Six short films &nbsp; · &nbsp; Two categories &nbsp; · &nbsp; 8 min 19 sec</p></div></div>
 <div class="wrap layout">
 <section id="viewer" aria-label="Film player">
-<div class="screen"><iframe title="Look Up" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://drive.google.com/file/d/1-E-YZC2d-lwl33KDbBlDG15P3CZlxUHG/preview"></iframe></div>
-<div class="bar"><span id="position">Film 1 of 6 &nbsp; · &nbsp; 1:24</span><a id="open" href="https://drive.google.com/file/d/1-E-YZC2d-lwl33KDbBlDG15P3CZlxUHG/view" rel="noopener noreferrer" target="_blank">Open in Drive ↗</a></div>
+<div class="screen"><iframe title="Look Up" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://drive.google.com/file/d/1-E-YZC2d-lwl33KDbBlDG15P3CZlxUHG/preview?authuser=0"></iframe></div>
+<div class="bar"><span id="position">Film 1 of 6 &nbsp; · &nbsp; 1:24</span><a id="open" href="https://drive.google.com/file/d/1-E-YZC2d-lwl33KDbBlDG15P3CZlxUHG/view?authuser=0" rel="noopener noreferrer" target="_blank">Open in Drive ↗</a></div>
 <div aria-live="polite" aria-atomic="true"><h2 id="title">Look Up</h2><p id="summary">A family puts away their phones and rediscovers the world outside.</p></div>
 <div class="controls" hidden><button id="previous" disabled>← Previous</button><button id="next">Next film →</button></div>
+<details id="accounts" hidden><summary>Using another Google account?</summary>
+<p>Choose the account with judging access, in the order it appears in your Google account menu. If your browser blocks playback here, use <strong>Open in Drive</strong>.</p>
+<label>Google account &nbsp;<select id="account"><option value="0">First account</option><option value="1">Second account</option><option value="2">Third account</option><option value="3">Fourth account</option><option value="4">Fifth account</option><option value="5">Sixth account</option><option value="">Let Google choose</option></select></label>
+</details>
 </section>
 <nav aria-label="Choose a film"><h2>All six films</h2>
 <h3>AI-generated films</h3>
-<a class="film" id="film-1" href="https://drive.google.com/file/d/1-E-YZC2d-lwl33KDbBlDG15P3CZlxUHG/view" target="_blank" rel="noopener noreferrer" data-summary="A family puts away their phones and rediscovers the world outside." aria-current="true"><span class="num">01</span><span class="name">Look Up</span><span class="duration">1:24</span></a>
+<a class="film" id="film-1" href="https://drive.google.com/file/d/1-E-YZC2d-lwl33KDbBlDG15P3CZlxUHG/view?authuser=0" target="_blank" rel="noopener noreferrer" data-summary="A family puts away their phones and rediscovers the world outside." aria-current="true"><span class="num">01</span><span class="name">Look Up</span><span class="duration">1:24</span></a>
 
-<a class="film" id="film-2" href="https://drive.google.com/file/d/1wPG2lLkxcXpxH4K8jtsJP3hLr5cG7MEt/view" target="_blank" rel="noopener noreferrer" data-summary="What if the machines we build could help a forest grow?" ><span class="num">02</span><span class="name">A Greener Future</span><span class="duration">1:17</span></a>
+<a class="film" id="film-2" href="https://drive.google.com/file/d/1wPG2lLkxcXpxH4K8jtsJP3hLr5cG7MEt/view?authuser=0" target="_blank" rel="noopener noreferrer" data-summary="What if the machines we build could help a forest grow?" ><span class="num">02</span><span class="name">A Greener Future</span><span class="duration">1:17</span></a>
 
-<a class="film" id="film-3" href="https://drive.google.com/file/d/1urPEijqqRX5rN2z3Ag7t9LdIffAzplvw/view" target="_blank" rel="noopener noreferrer" data-summary="A farmer finds some unlikely allies beneath the soil and among the flowers." ><span class="num">03</span><span class="name">Tiny Helpers</span><span class="duration">1:30</span></a>
+<a class="film" id="film-3" href="https://drive.google.com/file/d/1urPEijqqRX5rN2z3Ag7t9LdIffAzplvw/view?authuser=0" target="_blank" rel="noopener noreferrer" data-summary="A farmer finds some unlikely allies beneath the soil and among the flowers." ><span class="num">03</span><span class="name">Tiny Helpers</span><span class="duration">1:30</span></a>
 <h3>Traditionally filmed shorts</h3>
-<a class="film" id="film-4" href="https://drive.google.com/file/d/1TBZ3HxnV3jVQ7jxBIbA3-ywdzC8t2W_z/view" target="_blank" rel="noopener noreferrer" data-summary="A boy discovers how much a small gesture can mean to someone else." ><span class="num">04</span><span class="name">A Change of Heart</span><span class="duration">1:30</span></a>
+<a class="film" id="film-4" href="https://drive.google.com/file/d/1TBZ3HxnV3jVQ7jxBIbA3-ywdzC8t2W_z/view?authuser=0" target="_blank" rel="noopener noreferrer" data-summary="A boy discovers how much a small gesture can mean to someone else." ><span class="num">04</span><span class="name">A Change of Heart</span><span class="duration">1:30</span></a>
 
-<a class="film" id="film-5" href="https://drive.google.com/file/d/1m06X8kxz7BRNkbJx6lo-zg3_sVaTDkeT/view" target="_blank" rel="noopener noreferrer" data-summary="A stop-motion story about how kindness travels from one person to the next, told in bricks." ><span class="num">05</span><span class="name">A Small Story About Small Actions</span><span class="duration">1:13</span></a>
+<a class="film" id="film-5" href="https://drive.google.com/file/d/1m06X8kxz7BRNkbJx6lo-zg3_sVaTDkeT/view?authuser=0" target="_blank" rel="noopener noreferrer" data-summary="A stop-motion story about how kindness travels from one person to the next, told in bricks." ><span class="num">05</span><span class="name">A Small Story About Small Actions</span><span class="duration">1:13</span></a>
 
-<a class="film" id="film-6" href="https://drive.google.com/file/d/1Z4YLVmtpSuVooZXBPbRm-PIVKzYLOk9i/view" target="_blank" rel="noopener noreferrer" data-summary="A field, a pair of friends and two very different visions of tomorrow." ><span class="num">06</span><span class="name">The Future Is Bright</span><span class="duration">1:25</span></a>
+<a class="film" id="film-6" href="https://drive.google.com/file/d/1Z4YLVmtpSuVooZXBPbRm-PIVKzYLOk9i/view?authuser=0" target="_blank" rel="noopener noreferrer" data-summary="A field, a pair of friends and two very different visions of tomorrow." ><span class="num">06</span><span class="name">The Future Is Bright</span><span class="duration">1:25</span></a>
 <p class="note"><strong>Judges</strong> &nbsp; Sign in with the Google account that has viewing access. If the player asks you to sign in, select <strong>Open in Drive</strong> and choose that account.</p>
 </nav>
 </div>
@@ -100,15 +108,15 @@ const films=Array.from(document.querySelectorAll('.film'));
 const get=id=>document.getElementById(id);
 const frame=document.querySelector('iframe');
 let current=0;
-function selectFilm(i,scroll=true){
+function selectFilm(i,scroll=true,refresh=false){
  if(i<0||i>=films.length)return;
  const film=films[i];
  const name=film.querySelector('.name').textContent;
  films[current].removeAttribute('aria-current');
  film.setAttribute('aria-current','true');
- if(i!==current){
+ if(i!==current||refresh){
   frame.title=name;
-  frame.src=film.href.replace(/\/view$/, '/preview');
+  frame.src=film.href.replace('/view','/preview');
  }
  current=i;
  get('open').href=film.href;
@@ -129,6 +137,14 @@ films.forEach((f,i)=>f.addEventListener('click',e=>{
 get('previous').onclick=()=>selectFilm(current-1);
 get('next').onclick=()=>selectFilm(current+1);
 document.querySelector('.controls').hidden=false;
+get('accounts').hidden=false;
+function setAccount(){
+ const choice=get('account').value;
+ films.forEach(f=>{f.search=choice===''?'':'?authuser='+choice});
+ selectFilm(current,false,true);
+}
+get('account').addEventListener('change',setAccount);
+if(get('account').value!=='0')setAccount();
 if(/^#watch-[1-6]$/.test(location.hash))selectFilm(Number(location.hash.slice(7))-1,false);
 </script>
 </body>
