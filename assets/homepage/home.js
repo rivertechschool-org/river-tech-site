@@ -6,7 +6,7 @@ function renderDays(){if(!program)return;const choices=program.value==='full'?[4
 function updatePrice(){const ix={month:0,quarter:1,year:2}[payment.value],count=[12,4,1][ix],cost=rates[program.value][days][ix],fmt=n=>'$'+n.toLocaleString('en-US');$('#plan-label').textContent=days+'-day '+(program.value==='full'?'full-time school':'homeschool');$('#plan-price').textContent=fmt(cost);$('#plan-total').textContent='per '+['month','quarter','year'][ix]+' · '+fmt(cost*count)+' tuition over the year';$('#week-preview').textContent=program.value==='home'?'Choose '+days+' of Monday, Tuesday, Thursday, and Friday.':'Core academics + performing arts + technology.'}
 program?.addEventListener('change',renderDays);payment?.addEventListener('change',updatePrice);renderDays();
 
-document.querySelector('.ticker-toggle').addEventListener('click',e=>{const paused=document.querySelector('.ticker').classList.toggle('paused');e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.setAttribute('aria-label',paused?'Resume scrolling text':'Pause scrolling text');e.currentTarget.textContent=paused?'▶':'Ⅱ'});
+document.querySelector('.ticker-toggle')?.addEventListener('click',e=>{const paused=document.querySelector('.ticker').classList.toggle('paused');e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.setAttribute('aria-label',paused?'Resume scrolling text':'Pause scrolling text');e.currentTarget.textContent=paused?'▶':'Ⅱ'});
 
 // Keep the homepage shortcuts visible through March 31 in Post Falls.
 const showSeasonalTaxCredit = Date.now() < Date.parse('2027-04-01T00:00:00-07:00');

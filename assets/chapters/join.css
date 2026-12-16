@@ -1,0 +1,30 @@
+@font-face{font-family:Book;src:url(preview/art/InstrumentSerif-Regular.ttf);font-display:swap}@font-face{font-family:Book;src:url(preview/art/InstrumentSerif-Italic.ttf);font-style:italic}@font-face{font-family:Geo;src:url(preview/art/SpaceGrotesk-Variable.ttf);font-weight:300 700}
+#rt-chapters{display:block;isolation:isolate;position:relative}
+@media(min-width:901px){#rt-chapters~.side{position:sticky;float:left;top:0;height:100dvh;bottom:auto;margin-top:-60px}}
+body:has(#rt-chapters[data-visible]) .ask-dock:not([hidden]){visibility:hidden;pointer-events:none}
+
+/* Living World: approved placement after the three curiosity panels. */
+.hero{padding-bottom:clamp(10px,2vw,36px)}
+#spark{padding-bottom:clamp(28px,3vw,54px)}
+#spark + .world-frame{margin-bottom:clamp(32px,4vw,80px)}
+.tour-strip{background:#252340;color:#fffdf7;text-align:center;font:500 14px/1.25 Geo,Arial,sans-serif}
+.tour-strip .ticker{display:block;mask-image:none;font:inherit;color:inherit;container-type:normal}
+.tour-strip .ticker-track{display:flex;align-items:center;justify-content:center;gap:.62em;margin:0 auto;padding:6px 8px;min-height:38px;max-width:100%;width:fit-content;animation:none;flex-wrap:wrap;row-gap:2px;letter-spacing:.01em}
+.tour-strip .ticker-track span{padding:0;white-space:normal}
+.tour-strip svg,.tour-strip b{color:#ffe0a6}
+.tour-strip strong,.tour-strip b{font-weight:650}
+.tour-strip i{font-style:normal;color:#dfccaf}
+.tour-strip b{margin-left:.45em}
+.tour-strip a:hover{text-decoration:none}
+.tour-strip a:hover b{text-decoration:underline;text-underline-offset:3px}
+.tour-strip a:focus-visible{outline-offset:-3px;outline:2px solid #ffe0a6}
+.tour-strip .short-date{display:none}
+@media(min-width:901px){#rt-chapters~.sitebar{justify-content:flex-end}}
+@media(max-width:620px){
+ .tour-strip{font-size:13px}
+ .tour-strip .ticker-track{min-height:40px;gap:.48em}
+ .tour-strip .long-date{display:none}
+ .tour-strip .short-date{display:inline}
+ .tour-strip svg{width:14px;height:14px}
+}
+@media(max-width:360px){.tour-strip{font-size:12px}.tour-strip svg{display:none}}
