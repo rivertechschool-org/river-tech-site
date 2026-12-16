@@ -7,7 +7,7 @@
    "role": "Founder & Principal",
    "line": "Leads our productions, plus leadership and academics.",
    "photo": "2026-27/dan.jpg",
-   "bio": "Dan Hegelund, principal at River Tech, holds a B.S. and M.S in Political Science. Dan is a professional vocal coach, choir director, music director, etc. He has thirty years of experience teaching and producing music and heads the River Tech Arts department. Expect concerts, musicals, studio recordings, music videos, choir trips, talent shows, music festivals, etc."
+   "bio": "Dan Hegelund, principal at River Tech, holds a B.S. and M.S. in Political Science. Dan is a professional vocal coach, choir director, music director, etc. He has thirty years of experience teaching and producing music and heads the River Tech Arts department. Expect concerts, musicals, studio recordings, music videos, choir trips, talent shows, music festivals, etc."
   },
   {
    "initials": "MA",
@@ -69,7 +69,8 @@
    "role": "Teacher Assistant",
    "line": "Performing arts and musical direction.",
    "photo": null,
-   "bio": ""
+   "bio": "For <em>Aladdin</em>, Charlotte prepared the script and audition materials, selected and edited songs, and worked with Evelyn and Caitlin on the dances.",
+   "section": "production"
   },
   {
    "initials": "EV",
@@ -84,7 +85,7 @@
    "initials": "KI",
    "name": "Kirsten Decker",
    "role": "Teacher",
-   "line": "Fridays &mdash; English, math, geography, and Bible.",
+   "line": "Bible, geography, English and filmmaking.",
    "photo": "2026-27/kirsten.jpg",
    "bio": "Kirsten Decker is in her first year teaching at River Tech. She holds a bachelor&rsquo;s degree in Psychology with a minor in Communication, and is working on an associate&rsquo;s degree in Theology at Sun City College. For almost three years she has served as a youth leader, working with students across a wide range of ages, and that experience shaped her love for teaching.<br><br>What she loves most about River Tech is combining biblical truth with subjects like geography for the homeschoolers, and helping students learn to dig into and understand their Bibles for themselves in Bible class. There is nothing quite like watching a student make those connections firsthand.<br><br>Outside of River Tech, Kirsten serves at Sun City Post Falls as a worship leader on the worship team and as part of the youth ministry team. She is looking forward to a great year getting to know the River Tech families."
   },
@@ -92,9 +93,9 @@
    "initials": "EM",
    "name": "Emily Allison",
    "role": "Classroom Assistant",
-   "line": "Math, robotics, and arts.",
+   "line": "Coding, crafts, drawing and classroom support.",
    "photo": "2026-27/emily.jpg",
-   "bio": ""
+   "bio": "Emily helps students with projects ranging from coding to drawing and crafts. She also helps families with questions about school merchandise."
   },
   {
    "initials": "PH",
@@ -117,16 +118,16 @@
    "name": "Penny Burciaga",
    "role": "Operations &amp; Leadership",
    "line": "Teaches Leadership Mindset and Organizational Design &amp; Management.",
-   "photo": null,
-   "bio": ""
+   "photo": "2026-27/penny.jpg",
+   "bio": "Penny teaches Leadership Mindset and Organizational Design &amp; Management. In her high school classes, students explore how to lead a team and organize its work."
   },
   {
    "initials": "AN",
-   "name": "Angie",
+   "name": "Angie Farb",
    "role": "Costumes",
    "line": "Costumes for both productions.",
    "photo": null,
-   "bio": "",
+   "bio": "Angie leads the costume work for River Tech’s productions. She works with Caitlin and the performing arts team to bring each character to life onstage.",
    "manual_slots": [
     {
      "day": "Monday",
@@ -140,7 +141,8 @@
      "group": "Productions",
      "what": "Costumes for &ldquo;Peter &amp; Alice&rdquo;, Talent Show &amp; Summer Concert &#127908;"
     }
-   ]
+   ],
+   "section": "production"
   },
   {
    "initials": "KA",
@@ -148,7 +150,7 @@
    "role": "Props",
    "line": "Props for both productions.",
    "photo": null,
-   "bio": "",
+   "bio": "From the marketplace to the Cave of Wonders, Kara plans the props and scenery for <em>Aladdin</em>. She holds a bachelor’s degree in Biblical Studies from Indiana Bible College and has spent a decade organizing events and field trips for homeschool families.",
    "manual_slots": [
     {
      "day": "Monday",
@@ -162,23 +164,25 @@
      "group": "Productions",
      "what": "Props for &ldquo;Peter &amp; Alice&rdquo;, Talent Show &amp; Summer Concert &#127908;"
     }
-   ]
+   ],
+   "section": "production"
   },
   {
    "initials": "BR",
    "name": "Brooke Donnelly",
    "role": "Executive Assistant",
    "line": "The first person you will hear back from when you write to the school.",
-   "photo": null,
-   "bio": ""
+   "photo": "2026-27/brooke-donnelly.png",
+   "bio": "Have a question about enrollment, records or a payment? Brooke works in the school office. If you’re trying to reach a teacher, include their name in your message and Brooke will pass it along.",
+   "section": "office"
   },
   {
    "initials": "RY",
    "name": "Ryan",
    "role": "Filmmaking",
    "line": "Filmmaking.",
-   "photo": null,
-   "bio": ""
+   "photo": "2026-27/ryan.jpg",
+   "bio": "Ryan teaches filmmaking to high school students. His class is one of the places where River Tech’s two main tracks, performing arts and technology, meet."
   }
  ],
  "grades": [

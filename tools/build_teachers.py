@@ -210,206 +210,8 @@ def per_teacher(slots, people):
 
 # ---------------------------------------------------------------- page
 
-CSS = """
-<style>
-/* ---- Teachers page. Uses the site's own colours, fonts and spacing. ---- */
-.tp-now{font-family:var(--font-body);font-size:1.05rem;line-height:1.75;background:#fff;
-  border-left:4px solid var(--color-teacher-bg);border-radius:0 8px 8px 0;padding:18px 22px;
-  margin:26px 0 34px;box-shadow:0 1px 4px rgba(39,36,67,.08)}
-.tp-now .tp-clock{display:block;font-family:var(--font-display);font-size:.72rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--color-teacher-bg);margin-bottom:8px}
-.tp-controls{margin:0 0 10px}
-.tp-controls h2{font-family:var(--font-display);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
-  color:#6b6780;margin:0 0 10px}
-.tp-grades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tp-grades button{font-family:var(--font-body);font-size:.95rem;color:var(--color-text);background:#fff;
-  border:1px solid #ddd8cd;border-radius:999px;padding:7px 16px;cursor:pointer;
-  transition:background .3s ease-in-out,color .3s ease-in-out,border-color .3s ease-in-out}
-.tp-grades button:hover{border-color:var(--color-teacher-bg)}
-.tp-grades button[aria-pressed="true"]{background:var(--color-teacher-bg);border-color:var(--color-teacher-bg);color:#fff}
-.tp-search{width:100%;max-width:420px;font-family:var(--font-body);font-size:1rem;color:var(--color-text);
-  background:#fff;border:1px solid #ddd8cd;border-radius:999px;padding:9px 18px;margin-bottom:6px}
-.tp-answer{font-family:var(--font-body);font-style:italic;color:#55516d;min-height:1.6em;margin:6px 0 22px}
-.tp-team-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:24px 0 34px;box-shadow:0 2px 10px rgba(39,36,67,.12)}
-.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:22px;margin:0 0 40px;padding:0;list-style:none}
-.tp-card{margin:0}
-.tp-card[hidden]{display:none}
-.tp-card button.tp-face{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
-.tp-portrait{position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#e9e4da}
-.tp-portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.02);
-  transition:filter .5s ease-in-out,transform .5s ease-in-out}
-.tp-card:hover .tp-portrait img,.tp-card:focus-within .tp-portrait img{filter:saturate(1) contrast(1);transform:scale(1.03)}
-.tp-portrait.tp-pending{display:flex;align-items:center;justify-content:center;
-  background:repeating-linear-gradient(135deg,#efeae1,#efeae1 9px,#e9e4da 9px,#e9e4da 18px)}
-.tp-portrait.tp-pending span{font-family:var(--font-display);font-size:.66rem;letter-spacing:.13em;
-  text-transform:uppercase;color:#8f8a7d}
-.tp-name{font-family:var(--font-body);font-size:1.12rem;margin:12px 0 2px;color:var(--color-text)}
-.tp-role{font-family:var(--font-display);font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--color-teacher-bg);margin:0 0 6px}
-.tp-line{font-family:var(--font-body);font-size:.92rem;line-height:1.55;color:#55516d;margin:0}
-.tp-teaches{font-family:var(--font-body);font-size:.88rem;font-style:italic;color:#655f79;margin:8px 0 0}
-.tp-week{margin-top:14px;border-top:1px solid #e3ded4;padding-top:12px}
-.tp-week[hidden]{display:none}
-.tp-week h4{font-family:var(--font-display);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
-  color:#6b6780;margin:12px 0 4px}
-.tp-week h4:first-child{margin-top:0}
-.tp-week ul{list-style:none;margin:0;padding:0}
-.tp-week li{font-family:var(--font-body);font-size:.9rem;line-height:1.5;color:var(--color-text);
-  display:flex;gap:10px;padding:2px 0}
-.tp-week li.tp-duty{color:#8b8799}
-.tp-week .tp-t{flex:0 0 92px;color:#8b8799;font-variant-numeric:tabular-nums}
-.tp-open{font-family:var(--font-display);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--color-teacher-bg);margin-top:10px;display:inline-block}
-.tp-h2{font-family:var(--font-display);font-size:1.25rem;color:var(--color-text);margin:8px 0 4px}
-.tp-sub{font-family:var(--font-body);color:#55516d;margin:0 0 4px}
-.tpw .schedule-tabs{justify-content:flex-start}
-.tpw .schedule-tab{font-size:13px;padding:8px 13px}
-.tpw-panel[hidden]{display:none}
-.tpw .schedule-table td{vertical-align:top}
-.tpw .schedule-table td.tpw-duty{color:#8b8799;font-weight:400}
-.tp-wfoot{font-size:.8rem;color:#666;font-style:italic;text-align:center;margin:.4rem 0 2.2rem}
-.tp-contact{background:#fff;border:1px solid #e3ded4;border-radius:10px;padding:22px 26px;margin:0 0 34px}
-.tp-contact h3{margin-top:0}
-.tp-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--font-body);font-size:.86rem;color:#6b6780;margin:0 0 40px}
-.tp-empty{font-family:var(--font-body);font-style:italic;color:#7a7590}
-.tp-empty[hidden]{display:none}
-@media (prefers-reduced-motion: reduce){.tp-portrait img{transition:none}.tp-card:hover .tp-portrait img{transform:none}}
-@media print{.sidebar,.top-bar,.mobile-header,.site-footer,.tp-controls,.tp-now,.scroll-top{display:none!important}
-  .tp-grid{grid-template-columns:1fr 1fr}.tp-week{display:block!important}}
-</style>
-"""
-
-JS = """
-<script>
-(function(){
-  var SLOTS = %(slots)s;
-  var NAMES = %(names)s;
-  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-
-  /* ---- Right now at River Tech ---------------------------------------- */
-  function list(a){ if(a.length===1) return a[0];
-    if(a.length===2) return a[0]+" and "+a[1];
-    return a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
-
-  function nowLine(){
-    var el = document.getElementById("tp-now-text"), clock = document.getElementById("tp-now-clock");
-    if(!el) return;
-    var d = new Date(), day = DAYS[d.getDay()], mins = d.getHours()*60 + d.getMinutes();
-    var hh = d.getHours()%%12; if(hh===0) hh=12;
-    var stamp = hh + ":" + String(d.getMinutes()).padStart(2,"0") + " " + (d.getHours()<12?"a.m.":"p.m.") + " on " + day;
-    clock.textContent = stamp;
-    var live = SLOTS.filter(function(s){ return s.d===day && s.a<=mins && mins<s.b && !s.duty; });
-    if(!live.length){
-      var next = SLOTS.filter(function(s){ return s.d===day && s.a>mins; }).sort(function(x,y){return x.a-y.a;})[0];
-      if(next){
-        var nh = Math.floor(next.a/60)%%12 || 12, nm = String(next.a%%60).padStart(2,"0");
-        el.textContent = "The halls are quiet just now. The next thing on today\\u2019s timetable is at " + nh + ":" + nm + " \\u2014 " + next.w + ".";
-      } else if(day==="Saturday" || day==="Sunday"){
-        el.textContent = "It is the weekend, and the school is resting. On Monday morning the week begins at 8:30 with Assembly, and the whole school is in one room.";
-      } else {
-        el.textContent = "The school day is over and the building is quiet. Tomorrow begins at 8:30 with Assembly, and the whole school is in one room.";
-      }
-      return;
-    }
-    var seen = {}, phrases = [];
-    live.forEach(function(s){
-      var who = s.p.map(function(i){ return NAMES[i] || i; });
-      var key = who.join("+") + "|" + s.w;
-      if(seen[key]) return; seen[key] = 1;
-      var verb = who.length>1 ? "are" : "is";
-      phrases.push(s.stage
-        ? list(who) + " " + verb + " rehearsing " + s.w
-        : list(who) + " " + verb + " teaching " + s.w + " to the " + s.g.toLowerCase());
-    });
-    if(phrases.length > 5) phrases = phrases.slice(0,5).concat(["and more besides"]);
-    el.textContent = "Right now " + list(phrases) + ".";
-  }
-  nowLine(); setInterval(nowLine, 30000);
-
-  /* ---- Show me my child's teachers ------------------------------------ */
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".tp-card"));
-  var empty = document.getElementById("tp-empty");
-  var grade = null, term = "";
-
-  function apply(){
-    var shown = 0;
-    cards.forEach(function(c){
-      var okG = !grade || (c.dataset.grades||"").split(" ").indexOf(grade) > -1;
-      var okT = !term || (c.dataset.search||"").indexOf(term) > -1;
-      c.hidden = !(okG && okT);
-      if(!c.hidden) shown++;
-    });
-    if(empty) empty.hidden = shown > 0;
-    say();
-  }
-
-  function say(){
-    var answer = document.getElementById("tp-answer");
-    if(!answer) return;
-    if(!term){ answer.textContent = ""; return; }
-    var who = cards.filter(function(c){ return !c.hidden; }).map(function(c){ return c.dataset.first; });
-    answer.textContent = who.length
-      ? (term.charAt(0).toUpperCase()+term.slice(1)) + " is taught by " + list(who) + "."
-      : "Nobody teaches that yet \u2014 try \u201ccoding\u201d, \u201cdance\u201d, \u201cSpanish\u201d or \u201crobotics\u201d.";
-  }
-
-  document.querySelectorAll(".tp-grades button").forEach(function(b){
-    b.addEventListener("click", function(){
-      var g = b.dataset.grade || null;
-      grade = (grade === g) ? null : g;
-      document.querySelectorAll(".tp-grades button").forEach(function(o){
-        o.setAttribute("aria-pressed", String(o.dataset.grade === grade));
-      });
-      apply();
-    });
-  });
-
-  /* ---- Ask it a question ---------------------------------------------- */
-  var box = document.getElementById("tp-search"), answer = document.getElementById("tp-answer");
-  if(box) box.addEventListener("input", function(){
-    term = box.value.trim().toLowerCase();
-    apply();
-    if(!term){ answer.textContent = ""; return; }
-    var who = cards.filter(function(c){ return !c.hidden; })
-                   .map(function(c){ return c.dataset.first; });
-    answer.textContent = who.length
-      ? (term.charAt(0).toUpperCase()+term.slice(1)) + " is taught by " + list(who) + "."
-      : "Nobody teaches that yet \\u2014 try \\u201ccoding\\u201d, \\u201cdance\\u201d, \\u201cSpanish\\u201d or \\u201crobotics\\u201d.";
-  });
-
-  /* ---- Teachers as tabs: choose a name, see that week ------------------ */
-  function showWeek(who, scroll){
-    var panel = document.getElementById("tpw-" + who);
-    if(!panel) return false;
-    document.querySelectorAll(".tpw-panel").forEach(function(p){ p.hidden = (p !== panel); });
-    document.querySelectorAll(".tpw .schedule-tab").forEach(function(t){
-      t.classList.toggle("active", t.dataset.who === who);
-    });
-    if(scroll) panel.parentNode.scrollIntoView({behavior:"smooth", block:"start"});
-    return true;
-  }
-
-  document.querySelectorAll(".tpw .schedule-tab").forEach(function(t){
-    t.addEventListener("click", function(){ showWeek(t.dataset.who, false); });
-  });
-
-  document.querySelectorAll(".tp-face").forEach(function(btn){
-    btn.addEventListener("click", function(){ showWeek(btn.dataset.who, true); });
-  });
-
-  /* Approved biographies belong on the visible teacher cards. Generated from
-     teachers.json: everyone whose "bio" is not empty, so adding one is enough. */
-  %(bios)s.forEach(function(who){
-    var bio = document.querySelector("#tpw-" + who + " .tp-bio");
-    var summary = document.querySelector('.tp-face[data-who="' + who + '"] .tp-line');
-    if(!bio || !summary) return;
-    summary.innerHTML = bio.innerHTML;
-    bio.remove();
-  });
-
-})();
-</script>
-"""
+CSS = '<link rel="stylesheet" href="/assets/css/people.css?v=20261216">\n'
+JS = '<script defer src="/assets/js/people.js?v=20261216"></script>'
 
 
 def build():
@@ -421,7 +223,7 @@ def build():
     weeks = per_teacher(slots, people)
 
     # ---- cards
-    cards = []
+    cards = {"faculty": [], "production": [], "office": []}
     for p in people:
         if p.get("hidden"):
             continue
@@ -438,31 +240,22 @@ def build():
             if key and key not in uniq:
                 uniq[key] = raw
         subjects = [uniq[k] for k in sorted(uniq)]
-        searchable = " ".join([p["name"], p["role"], strip_tags(p["line"])] + subjects).lower()
-
+        group = p.get("section", "faculty")
+        searchable = htmlmod.escape(htmlmod.unescape(" ".join([p["name"], p["role"], strip_tags(p["line"])] + subjects)), quote=True)
+        portrait = ""
         if p.get("photo"):
-            portrait = ('<div class="tp-portrait"><img src="../assets/images/teachers/%s" alt="%s" loading="lazy"></div>'
-                        % (p["photo"], p["name"]))
-        else:
-            portrait = '<div class="tp-portrait tp-pending"><span>portrait coming</span></div>'
-
-        week_html = ""
-
-        teaches = ""
-        if subjects:
-            shown = subjects[:6]
-            teaches = '<p class="tp-teaches">%s%s</p>' % (
-                ", ".join(shown), "…" if len(subjects) > len(shown) else "")
-
-        cards.append(
-            '<li class="tp-card" data-grades="%s" data-search="%s" data-first="%s">'
-            '<button class="tp-face" data-who="%s">%s'
-            '<h3 class="tp-name">%s</h3><p class="tp-role">%s</p><p class="tp-line">%s</p>%s'
-            '%s</button>%s</li>'
-            % (" ".join(gids), searchable.replace('"', ""), p["name"].split()[0],
-               ini, portrait, p["name"], p["role"], p["line"], teaches,
-               '<span class="tp-open">See their week ↓</span>' if mine else "",
-               week_html))
+            portrait = '<div class="portrait"><img src="/assets/images/teachers/%s" alt="%s" loading="lazy"></div>' % (p["photo"], p["name"])
+        bio = p.get("bio") or p["line"]
+        link = ""
+        if mine:
+            link = '<a class="week" data-who="%s" href="#tpw-%s">View %s’s week <span aria-hidden="true">↓</span></a>' % (ini, ini, p["name"].split()[0])
+        if group == "office":
+            link = '<a class="week" href="mailto:learn@rivertech.me">learn@rivertech.me ↗</a>'
+        cards[group].append(
+            '<li class="tp-card" data-grades="%s" data-search="%s" id="profile-%s">%s'
+            '<div class="profile"><h3>%s</h3><p class="role">%s</p>'
+            '<div class="bio" id="bio-%s">%s</div>%s</div></li>'
+            % (" ".join(gids), searchable, ini, portrait, p["name"], p["role"], ini, bio, link))
 
     # ---- every teacher's week, as tabs
     tabs, panels = [], []
@@ -502,13 +295,11 @@ def build():
         tabs.append('<button class="schedule-tab%s" type="button" data-who="%s">%s<br><small>%s</small></button>'
                     % (" active" if first else "", ini, p["name"].split()[0], p["role"]))
         panels.append(
-            '<div class="tpw-panel" id="tpw-%s"%s>%s<div class="schedule-table-wrap" tabindex="0" role="region" aria-label="Weekly teaching schedule">'
+            '<div class="tpw-panel" id="tpw-%s"%s><h3 tabindex="-1">%s</h3><div class="schedule-table-wrap" tabindex="0" role="region" aria-label="Weekly teaching schedule">'
             '<table class="schedule-table"><thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th>'
             '<th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead><tbody>%s</tbody></table></div>'
-            '<p class="tp-wfoot">%s&rsquo;s week &mdash; Quarter 1, as of %s. The same source as the '
-            '<a href="calendar.html">Schedule &amp; Calendar</a> page, so the two can never disagree.</p></div>'
-            % (ini, "" if first else " hidden",
-               ('<p class="tp-bio">%s</p>' % p["bio"]) if p.get("bio") else "",
+            '<p class="tp-wfoot">%s’s week · Quarter 1 · %s</p></div>'
+            % (ini, "" if first else " hidden", p["name"],
                "".join(rows), p["name"].split()[0], schedule["as_of"]))
         first = False
 
@@ -518,57 +309,54 @@ def build():
 
     key = "".join('<span>%s %s</span>' % (sym, name) for sym, name in rooms)
 
-    # ---- slots for the live line
-    def plain_text(x):
-        return htmlmod.unescape(strip_tags(x)).replace("\u2013", "-").strip()
-
-    js_slots = [{"d": e["day"], "a": e["span"][0], "b": e["span"][1],
-                 "p": e["who"], "w": plain_text(e.get("plain") or e["what"]),
-                 "g": e["group"], "duty": bool(e["duty"]),
-                 "stage": e["room"] == "\U0001F3A4"}
-                for e in slots if e["span"]]
-    names = {p["initials"]: p["name"].split()[0] for p in people}
-
     body = """
-    <div class="page-hero-inner">
-      <h1>Our Teachers</h1>
-    </div>
-
-    <p style="font-style: italic; text-align: center; margin-top: 30px;">Small classes exist so that every teacher knows every child by name.</p>
-
-    <img class="tp-team-photo" src="../assets/images/teachers/2026-27/group-normal.jpg" alt="River Tech School teaching team for the 2026–27 school year">
-
-    <p class="tp-now"><span class="tp-clock" id="tp-now-clock">At River Tech today</span><span id="tp-now-text">%(fallback)s</span></p>
-
-    <div class="tp-controls">
-      <h2>Show me the teachers for&hellip;</h2>
-      <div class="tp-grades">%(buttons)s</div>
-      <label class="sr-only" for="tp-search">What does your child love?</label>
-      <input class="tp-search" id="tp-search" type="search" placeholder="What does your child love? Try &ldquo;coding&rdquo;&hellip;" autocomplete="off">
-      <p class="tp-answer" id="tp-answer"></p>
-    </div>
-
-    <ul class="tp-grid">%(cards)s</ul>
-    <p class="tp-empty" id="tp-empty" hidden>No one matches that just yet. Clear the filters and try another word.</p>
-
-    <h2 class="tp-h2">About our teachers &amp; their week</h2>
-    <p class="tp-sub">Choose a name to read their biography and see their whole week &mdash; when they teach, which class, and which room.</p>
-    <div class="schedule-tabs-container tpw">
-      <div class="schedule-tabs">%(tabs)s</div>
-      %(panels)s
-    </div>
-
-    <div class="tp-contact">
-      <h3>Reaching a teacher</h3>
-      <p>Write to <a href="mailto:learn@rivertech.me">learn@rivertech.me</a>, say which teacher you would like to reach, and Brooke passes your message straight to them. We keep teachers&rsquo; addresses off the public web so their inboxes stay for families rather than for strangers.</p>
-      <p>If something is unresolved after speaking with a teacher, write to the Principal and copy the teacher. That ladder is set out in full on the <a href="school-start-hub.html">School Start Hub</a>.</p>
-    </div>
-
-    <h3>The rooms</h3>
-    <div class="tp-key">%(key)s</div>
-""" % {"fallback": "Choose a class below to see the adults who will know your child by name.",
-       "buttons": buttons, "cards": "".join(cards), "key": key,
-       "tabs": "".join(tabs), "panels": "".join(panels)}
+    <main class="people">
+      <section class="team-intro">
+        <div><h1>Our teachers</h1>
+          <p>Small classes mean we know <em>your child by name.</em></p>
+          <a class="intro-link" href="#find">Find a teacher ↓</a>
+        </div>
+        <figure>
+          <img id="team" src="/assets/images/teachers/2026-27/group-normal.jpg" alt="River Tech teaching team outside the school" fetchpriority="high">
+          <figcaption><span>River Tech · 2026–27</span><button hidden id="candid" type="button">See the outtake ↗</button></figcaption>
+        </figure>
+      </section>
+      <section id="find" aria-labelledby="finder">
+        <div class="find-head"><h2 id="finder">Meet the team</h2>
+        <label class="sr-only" for="tp-search">Search by name or subject</label>
+        <input type="search" id="tp-search" placeholder="Name or subject, e.g. robotics"></div>
+        <div class="tp-grades" role="group" aria-label="Filter by grade">
+          <button type="button" data-grade="" aria-pressed="true">Everyone</button>%(buttons)s
+        </div>
+        <p id="tp-answer" role="status"></p>
+        <div class="group"><ul class="profiles">%(faculty)s</ul></div>
+        <section class="group curtain">
+          <div class="backdrop"><h2>Behind the curtain</h2></div>
+          <ul class="profiles">%(production)s</ul>
+        </section>
+        <section class="group office">
+          <h2>School office</h2>
+          <ul class="profiles">%(office)s</ul>
+        </section>
+        <p id="no-results" hidden>No one matches those filters. <button type="button" id="clear">Show everyone</button></p>
+      </section>
+      <section id="weeks">
+        <h2>A week at River Tech</h2>
+        <p>These teaching schedules show the first quarter, as of September 17, 2026. For class times, see the <a href="/pages/family-hub.html#calendar/schedules">Family Hub</a>.</p>
+        <div class="tpw">
+          <div class="schedule-tabs">%(tabs)s</div>
+          %(panels)s
+        </div>
+        <div class="tp-key">%(key)s</div>
+        <a class="week" href="#find">Back to the team ↑</a>
+      </section>
+      <section class="contact"><h2>Reaching a teacher</h2>
+        <p>Email <a href="mailto:learn@rivertech.me">learn@rivertech.me</a> with the teacher’s name. Brooke will pass your message along.</p>
+        <p>If a concern is still unresolved after you speak with the teacher, write to the principal and copy the teacher.</p>
+      </section>
+    </main></div>
+""" % dict(buttons=buttons, key=key, tabs="".join(tabs), panels="".join(panels),
+           **{key: "".join(items) for key, items in cards.items()})
 
     # ---- shell
     shell = io.open(SHELL_PAGE, encoding="utf-8").read()
@@ -576,31 +364,24 @@ def build():
     tail_start = shell.index('<!-- Footer -->')
     head, tail = shell[:head_end], shell[tail_start:]
 
-    head = head.replace("Why River Tech? | Christian School in Post Falls, ID",
-                        "Our Teachers | River Tech School, Post Falls, ID")
-    head = re.sub(r'(<meta name="description" content=")[^"]*(")',
-                  r'\1Meet the teachers of River Tech School in Post Falls, Idaho. See who teaches your child, what they teach, and their week — and how to reach them.\2', head, count=1)
-    head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
-                  r'\1Meet the teachers of River Tech School — who teaches your child, what they teach, and their week.\2', head, count=1)
-    head = head.replace('content="Why River Tech? | Christian School in Post Falls, ID"',
-                        'content="Our Teachers | River Tech School, Post Falls, ID"')
-    head = head.replace("https://www.rivertechschool.com/why-river-tech",
-                        "https://www.rivertechschool.com/pages/teachers.html")
-    head = head.replace("https://www.rivertechschool.com/pages/why-river-tech.html",
-                        "https://www.rivertechschool.com/pages/teachers.html")
-    head = head.replace('"name": "Why River Tech? | Christian School in Post Falls, ID"',
-                        '"name": "Our Teachers | River Tech School, Post Falls, ID"')
+    title = "Our Teachers | River Tech School, Post Falls, ID"
+    desc = "Meet River Tech’s teachers and staff in Post Falls, Idaho. Find a teacher by name, subject or grade and learn how to contact the school."
+    url = "https://www.rivertechschool.com/pages/teachers.html"
+    head = re.sub(r'<title>.*?</title>', '<title>'+title+'</title>', head)
+    head = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m[1]+desc, head)
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1]+title, head)
+    head = head.replace("https://www.rivertechschool.com/pages/why-river-tech.html", url)
+    def schema(m):
+        data = json.loads(m[1])
+        for obj in data.get("@graph", []):
+            if obj.get("@type") == "WebPage":
+                obj.update(name=title, description=desc, url=url)
+        return '<script type="application/ld+json">'+json.dumps(data, ensure_ascii=False)+'</script>'
+    head = re.sub(r'<script type="application/ld\+json">(.*?)</script>', schema, head)
     head = head.replace("</head>", CSS + "</head>")
-    head = head.replace('<a href="why-river-tech.html" class="active">', '<a href="why-river-tech.html">')
-
-    js = JS % {"slots": json.dumps(js_slots, ensure_ascii=False),
-               "names": json.dumps(names, ensure_ascii=False),
-               "bios": json.dumps([p["initials"] for p in people
-                                   if p.get("bio") and not p.get("hidden")],
-                                  ensure_ascii=False)}
-    tail = tail.replace("</body>", js + "</body>")
-
-    rendered = head + body + tail
+    head = head.replace('href="why-river-tech.html" class="active"', 'href="why-river-tech.html"')
+    js = JS
+    rendered = head + body + js + tail
     if "--check" in sys.argv:
         if io.open(OUT, encoding="utf-8").read() != rendered:
             raise SystemExit("teachers.html disagrees with the schedule or people source")
@@ -610,10 +391,7 @@ def build():
         fh.write(rendered)
 
     print("Wrote %s" % OUT)
-    print("  %d people, %d with a scheduled week, %d portraits, %d timed slots for the live line"
-          % (len([p for p in people if not p.get("hidden")]),
-             len([p for p in people if weeks.get(p["initials"]) and not p.get("hidden")]),
-             len([p for p in people if p.get("photo") and not p.get("hidden")]), len(js_slots)))
+    print("  %d public profiles" % sum(map(len, cards.values())))
     missing = [p["name"] for p in people if not p.get("photo") and not p.get("hidden")]
     print("  portraits still needed (%d): %s" % (len(missing), ", ".join(missing)))
 
