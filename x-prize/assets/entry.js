@@ -38,7 +38,7 @@ async function sendToIntake(endpoint, body, timeout = 45000) {
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {'Content-Type': 'text/plain;charset=UTF-8'},
-    body: JSON.stringify(body),
+    body: JSON.stringify({...body, round: 'door-2027'}),
     signal: AbortSignal.timeout(timeout),
   });
   if (!response.ok) throw new Error('Intake request failed');
