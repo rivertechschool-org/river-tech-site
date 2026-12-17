@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A day at River Tech · Full story</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+figure{margin:0;position:relative;width:100%;height:calc(100% - 30px)}
+canvas,.opening{display:block;width:100%;height:100%;position:absolute;inset:0}
+.opening{object-fit:contain;object-position:center 90%}
+.logo{position:absolute;top:4px;left:50%;transform:translateX(-50%);height:clamp(48px,16%,96px);width:auto;pointer-events:none}
+button{display:grid;place-items:center;position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;cursor:pointer;padding:0;border:0;background:none;opacity:.12;transition:opacity .25s;color:#853729}
+button span{display:grid;place-items:center;width:33px;height:33px;border:1px solid #8b3a3a55;border-radius:50%;font:14px Arial,sans-serif;background:#f6f4f0}
+figure:hover button,button:focus-visible,button[aria-pressed=true]{opacity:1}
+button:focus-visible{outline:2px solid;border-radius:50%}
+[hidden]{display:none!important}
+figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:480px){.logo{height:clamp(68px,22vw,84px);top:10px}canvas,.opening{height:min(100%,calc(47vw + 108px))}}
+@media(hover:none),(pointer:coarse){button{opacity:.74}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<script defer src="day.js"></script>
+</head>
+<body>
+<figure aria-label="A day at River Tech. Two illustrated students and their friends draw, build a robot, make films and play music.">
+  <img class="opening" src="opening.webp" width="1000" height="390" alt="" fetchpriority="high">
+  <canvas aria-hidden="true"></canvas>
+  <img class="logo" src="logo.webp" alt="River Tech" width="96" height="96">
+  <button type="button" aria-label="Pause the full story" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span></button>
+  <figcaption>Two students test a robot route and prepare their camera.</figcaption>
+</figure>
+</body></html>
