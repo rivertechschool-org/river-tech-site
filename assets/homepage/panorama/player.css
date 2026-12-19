@@ -1,0 +1,23 @@
+#rt-living-world .sd-controls{position:absolute;display:flex;gap:4px;right:0;top:1%;align-items:center}
+#rt-living-world .sd-controls button{box-sizing:border-box;cursor:pointer;display:grid;place-items:center;border:1px solid #392e4733;background:#fff8;border-radius:50%;padding:0;width:36px;height:36px;color:#453a4a;box-shadow:none;min-height:0}
+#rt-living-world .sd-controls button:hover,#rt-living-world .sd-controls button:focus-visible,#rt-living-world .sd-audio[aria-pressed=true]{background:#272443;color:white}
+#rt-living-world .sd-play svg{fill:currentColor}
+#rt-living-world .sd-audio[aria-pressed=false] .sd-hear,#rt-living-world .sd-audio[aria-pressed=true] .sd-mute{display:none}
+#rt-living-world .sd-controls button:focus-visible{outline-offset:-3px}
+#rt-living-world{width:100%;position:relative;isolation:isolate;background:#f6f4f0;margin:0 auto clamp(24px,2.5vw,44px);container-type:inline-size}
+#rt-living-world video{display:block;width:100%;height:auto;aspect-ratio:7/2;object-fit:contain;mix-blend-mode:darken;background:#f6f4f0}
+#rt-living-world .sd-controls{top:-17px;right:0;gap:6px}
+#rt-living-world .sd-controls button{width:36px;height:36px;background:#f6f4f0}
+#rt-living-world .sd-controls button:focus-visible{outline-offset:1px}
+#rt-living-world .sd-controls button:hover,#rt-living-world .sd-audio[aria-pressed=true]{background:#272443;color:white}
+#rt-living-world .sd-audio{display:flex!important;width:auto!important;gap:6px;padding:0 12px!important;border-radius:25px!important;font:600 13px Avenir,Arial,sans-serif!important}
+#rt-living-world .sd-audio:after{content:'Music'}
+#rt-living-world .sd-notice{font:13px Avenir,Arial,sans-serif}
+@container(max-width:780px){
+ #rt-living-world .sd-controls{position:relative;top:0;justify-content:center;margin-top:6px}
+ #rt-living-world .sd-controls button{width:39px;height:39px}
+}
+@media(max-width:660px){#rt-living-world{width:108%;margin-inline:-4%}}
+
+#rt-living-world{scroll-margin-block-start:110px}
+#spark:has(+ #rt-living-world){padding-bottom:clamp(28px,3vw,54px)}
