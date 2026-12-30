@@ -126,6 +126,9 @@ class Page(HTMLParser):
             level=next((levels[node['attrs']['id']] for node in reversed(self.stack) if node['attrs'].get('id') in levels), 'Class schedule')
             self.schedule={'row':0,'col':0,'headers':[],'until':{},'level':level}
         if getattr(self,'schedule',None):self.schedule_cell(tag,a)
+        # Keep adjacent age, time and arrival labels separate in day cards.
+        if tag in {'span','a'} and self.stack and 'day-practical' in self.stack[-1]['attrs'].get('class','').split():
+            self.add(' ')
         if tag=='br':self.add(' / ')
         if tag=='img' and a.get('alt'):self.add('[Image: '+a['alt']+']')
         if tag not in VOID:

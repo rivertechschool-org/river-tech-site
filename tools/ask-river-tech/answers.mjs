@@ -12,7 +12,7 @@ export const actions = {
 export const samples = {
   programs: {question: 'We homeschool. Can we come for acting and robotics?', title: 'Two days. Two ways to create.', paragraphs: [
     'Yes—the À La Carte program is designed for this. Monday focuses on performing arts, including music, theater, and dance. Friday is technology day, with coding, robotics, filmmaking, and digital arts.',
-    'The published enrollment guide lists ages 9–15 for À La Carte. You can choose one to four days a week, so Monday and Friday could be a good starting point.',
+    'Monday Performing Arts is for ages 8–16. Friday and the other homeschool days are for ages 9–15.',
     'The school’s published enrollment page currently directs new families to the free wait pool. A place and start date depend on availability.'
   ], citations: ['homeschool','enrollment'], action: 'programs'},
   tuition: {question: 'How much would two days a week cost?', title: 'Two-day homeschool tuition', paragraphs: [

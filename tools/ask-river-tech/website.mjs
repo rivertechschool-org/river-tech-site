@@ -50,6 +50,8 @@ export function searchWebsite(query,history=[],sources=loadIndex().sources,limit
   const tokens=[...new Set(terms(query))];
   const previous=[...new Set(terms(history.filter(x=>x.role==='user').map(x=>x.content).join(' ')))];
   const hours=asksAboutHours(query);
+  const homeschoolAge=/\b(?:ages?|how old|\d{1,2}[ -]?(?:years?[ -]?old|yo))\b/i.test(query)
+    && /\b(?:homeschool\w*|[aà] la carte|part[ -]time|monday)\b/i.test(query);
   const scored=prepared.map(row=>{
     let score=0;
     for(const word of tokens){
@@ -58,7 +60,8 @@ export function searchWebsite(query,history=[],sources=loadIndex().sources,limit
       score+=idf*(tf*2.2/(tf+1.2*(.25+.75*row.length/200))+(row.title.has(word)?2.5:0));
     }
     for(const word of previous)if(row.title.has(word))score+=.15;
-    const direct=hours && row.source.url?.endsWith('/pages/family-hub.html#daily/faq-program-hours');
+    const direct=(hours && row.source.url?.endsWith('/pages/family-hub.html#daily/faq-program-hours'))
+      || (homeschoolAge && row.source.url?.endsWith('/pages/a-la-carte.html#page-content') && /Monday Performing Arts: ages/i.test(row.source.content));
     return {...row,score,direct:Boolean(direct)};
   }).filter(row=>row.direct||row.score>0).sort((a,b)=>b.direct-a.direct||b.score-a.score);
   // Avoid filling all results with duplicated FAQ summaries of the same section.

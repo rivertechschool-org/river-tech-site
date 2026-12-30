@@ -159,3 +159,11 @@ test('School day questions lead with the current hours FAQ, not deadlines or tou
  for(const q of ['What time does the school tour start?','When does the school year end?','School office hours?'])assert.equal(searchWebsite(q,[],sources,1)[0],other,q);
  assert.equal(searchWebsite('School hours?',[],[other])[0],other);
 });
+
+test('homeschool age questions prioritize the published day-specific age ranges',async()=>{
+ const {searchWebsite}=await import('../website.mjs');
+ const days={title:'Programs',url:'https://www.rivertechschool.com/pages/a-la-carte.html#page-content',content:'Monday Performing Arts: ages 8–16. Other days: ages 9–15.'};
+ const other={title:'Monday homeschooler auditions',url:'https://www.rivertechschool.com/pages/family-hub.html',content:'Can my 8 year old homeschooler attend Monday auditions?'};
+ for(const q of ['Can my 8 year old homeschooler attend Monday?', 'What ages for À La Carte?','How old for part-time?'])assert.equal(searchWebsite(q,[],[other,days],1)[0],days);
+ assert.equal(searchWebsite('Monday auditions',[],[other,days],1)[0],other);
+});
