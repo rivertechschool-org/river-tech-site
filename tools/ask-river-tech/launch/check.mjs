@@ -172,8 +172,9 @@ test('high school leadership overview outranks junior high without overriding co
  const {searchWebsite}=await import('../website.mjs');
  const overview={title:'High',url:'https://www.rivertechschool.com/school/#high',content:'Leadership Development\nStudents teach dance.'};
  const course={title:'Junior high school leadership skills syllabus',url:'https://www.rivertechschool.com/course.pdf',content:'Leadership skills and assignments'};
- const first=q=>searchWebsite(q,[],[course,overview],1)[0];
+ const senior={title:'High school',url:'https://www.rivertechschool.com/leadership-high-school.pdf#page=1',content:'Leadership Mindset Syllabus'};
+ const first=q=>searchWebsite(q,[],[course,overview,senior],1)[0];
  assert.equal(first('How do high school students develop leadership skills?'),overview);
  assert.equal(first('Junior high leadership skills'),course);
- assert.equal(first('High school leadership syllabus'),course);
+ assert.equal(first('High school leadership syllabus'),senior);
 });
