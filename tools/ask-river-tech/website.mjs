@@ -52,6 +52,9 @@ export function searchWebsite(query,history=[],sources=loadIndex().sources,limit
   const hours=asksAboutHours(query);
   const homeschoolAge=/\b(?:ages?|how old|\d{1,2}[ -]?(?:years?[ -]?old|yo))\b/i.test(query)
     && /\b(?:homeschool\w*|[aà] la carte|part[ -]time|monday)\b/i.test(query);
+  const highLeadership=/\b(?:high[ -]?school(?:ers?)?|hs)\b/i.test(query)
+    && /\bleadership\b/i.test(query)
+    && !/\b(?:junior|jr|jh|syllab\w*|assignments?|homework|grading|schedule|teacher|instructor|quarter|rubric|materials?)\b/i.test(query);
   const scored=prepared.map(row=>{
     let score=0;
     for(const word of tokens){
@@ -61,6 +64,7 @@ export function searchWebsite(query,history=[],sources=loadIndex().sources,limit
     }
     for(const word of previous)if(row.title.has(word))score+=.15;
     const direct=(hours && row.source.url?.endsWith('/pages/family-hub.html#daily/faq-program-hours'))
+      || (highLeadership && row.source.url?.endsWith('/school/#high') && row.source.content.startsWith('Leadership Development'))
       || (homeschoolAge && row.source.url?.endsWith('/pages/a-la-carte.html#page-content') && /Monday Performing Arts: ages/i.test(row.source.content));
     return {...row,score,direct:Boolean(direct)};
   }).filter(row=>row.direct||row.score>0).sort((a,b)=>b.direct-a.direct||b.score-a.score);
