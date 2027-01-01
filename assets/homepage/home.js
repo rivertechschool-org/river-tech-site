@@ -1,3 +1,24 @@
+// Keep offscreen images out of the initial film download. Hidden interest
+// panels start loading when selected, and the panorama gets its still before play.
+(() => {
+  const media = document.querySelectorAll('[data-later-src], [data-later-poster]');
+  const show = element => {
+    if (element.dataset.laterSrc) element.src = element.dataset.laterSrc;
+    if (element.dataset.laterPoster) element.poster = element.dataset.laterPoster;
+    element.removeAttribute('data-later-src');
+    element.removeAttribute('data-later-poster');
+  };
+  if (!('IntersectionObserver' in window)) return media.forEach(show);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      show(entry.target);
+    }
+  }, {rootMargin:'350px 0px'});
+  media.forEach(element => observer.observe(element));
+})();
+
 const $=s=>document.querySelector(s);
 document.querySelectorAll('[data-video]').forEach(cover=>cover.querySelector('a').addEventListener('click',e=>{e.preventDefault();const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+cover.dataset.video+'?autoplay=1';frame.title='Introduction to River Tech';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;cover.replaceChildren(frame)}));
 const rates={full:{5:[699,1950,7999],4:[600,1679,6900]},home:{4:[430,1199,4999],3:[339,960,4019],2:[239,690,2855],1:[135,365,1500]}};
