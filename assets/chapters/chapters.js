@@ -26,7 +26,8 @@ style.textContent+=`
 .deck[data-fit=B].home .scene .chapter-title{font-size:clamp(54px,min(5.35vw,10svh),126px);line-height:1.05;letter-spacing:-.025em;margin-top:.12em}
 .deck[data-fit=B].home .scene .chapter-title i{font-size:clamp(24px,min(2.62vw,5.3svh),62px);line-height:1.14;letter-spacing:-.01em;margin-top:.18em;text-wrap:balance}
 .deck[data-fit=B].home .scene .eyebrow{letter-spacing:.18em}
-.deck[data-fit=B].home .story .opening{font:450 clamp(17px,min(1.47vw,2.75svh),34px)/1.42 var(--body);max-width:33ch;text-wrap:balance}
+.deck[data-fit=B].home .story .opening{font:450 clamp(17px,min(1.47vw,2.75svh),34px)/1.42 var(--body);max-width:33ch}
+.deck[data-fit=B].home .story .opening p{text-wrap:balance;hyphens:none}
 @media(max-width:740px){
  .deck[data-fit=B].home .scene .headline{max-width:none}
  .deck[data-fit=B].home .scene .chapter-title{font-size:clamp(44px,11.2vw,70px);margin:.16em 0 .4em}
