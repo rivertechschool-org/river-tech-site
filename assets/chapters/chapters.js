@@ -147,6 +147,7 @@ const chapterMedia='assets/chapters/preview/hd/';
 const lightFilm=chapterMedia+'welcome-lite.mp4';
 let halted=reduced.matches, blockedPlayback=false;
 let advancing=false,attempt=0,watchdog=0,offerPlay=false;
+let sampleTimer=0,kickTimer=0,pendingFrame=null,lastTime=-1,kicked=false,needsReload=false;
 function openingFilm(){
  const link=navigator.connection;
  if(link?.saveData || (link?.downlink>0 && link.downlink<=1.6))return lightFilm;
@@ -157,7 +158,7 @@ function eligible(){
 }
 function controls(){
  const button=$('.motion'),moving=advancing&&!halted;
- const label=moving?'Pause motion':'Play motion';
+ const label=moving?'Pause background video':'Play background video';
  deck.classList.toggle('still',halted);
  button.classList.toggle('offer',offerPlay&&!moving);
  button.innerHTML=ico(moving?'pause':'play')+(offerPlay&&!moving?'<span>Play video</span>':'');
@@ -165,29 +166,63 @@ function controls(){
  button.title=label;
 }
 function stopWatch(){
- clearTimeout(watchdog);
- watchdog=0;
+ clearTimeout(watchdog);clearTimeout(sampleTimer);clearTimeout(kickTimer);
+ watchdog=sampleTimer=kickTimer=0;
+ if(pendingFrame){
+  pendingFrame.video.cancelVideoFrameCallback(pendingFrame.id);
+  pendingFrame=null;
+ }
 }
-function manual(v){
+function manual(v,failed=false){
  if(v!==reel)return;
+ needsReload=failed;
  blockedPlayback=true;offerPlay=true;halted=true;motion();
 }
 function recover(v){
  if(v!==reel || !eligible())return;
  if(v.dataset.film==='dan-opening' && v.dataset.file!==lightFilm){
   // One bounded retry, using a full-length, lower-bandwidth encode.
+  v.poster=chapterMedia+'welcome.jpg';
   v.dataset.file=lightFilm;
   motion(true);
- }else manual(v);
+ }else manual(v,true);
+}
+function progress(v,time){
+ if(v!==reel || !watchdog || v.paused || !eligible() || !(time>.03) || time===lastTime)return;
+ lastTime=time;
+ stopWatch();
+ if(!advancing){
+  advancing=true;offerPlay=false;blockedPlayback=false;
+  v.removeAttribute('poster');
+  controls();
+ }
+ // Sample once a second while visible, without running JS on every frame.
+ sampleTimer=setTimeout(()=>{sampleTimer=0;watch(v)},1000);
 }
 function watch(v){
- if(watchdog || !eligible() || v!==reel)return;
- const mark=v.currentTime;
- watchdog=setTimeout(()=>{
-  watchdog=0;
-  if(v!==reel || !eligible() || v.currentTime>mark+.03)return;
-  recover(v);
- },v.dataset.file===lightFilm?5000:2700);
+ if(watchdog || sampleTimer || !eligible() || v!==reel)return;
+ watchdog=setTimeout(()=>recover(v),v.dataset.file===lightFilm?5000:2700);
+ // Safari can advance the media clock without presenting another frame.
+ if(v.requestVideoFrameCallback){
+  const next=()=>{
+   const request={video:v};
+   pendingFrame=request;
+   request.id=v.requestVideoFrameCallback((_,frame)=>{
+    if(pendingFrame!==request)return;
+    pendingFrame=null;
+    progress(v,frame.mediaTime);
+    if(watchdog && v===reel && eligible())next();
+   });
+  };
+  next();
+ }
+ if(!kicked && v.dataset.film==='dan-opening'){
+  kickTimer=setTimeout(()=>{
+   if(v!==reel || !eligible() || v.readyState<2)return;
+   // Restart a stuck decoder once, without dropping the buffered video.
+   kicked=true;advancing=false;v.pause();motion();
+  },1300);
+ }
 }
 function motion(reload=false){
  const v=reel;
@@ -198,7 +233,7 @@ function motion(reload=false){
  }
  if(reload!==true && advancing && !v.paused)return;
  const id=++attempt;
- if(reload===true){stopWatch();advancing=false}
+ if(reload===true){stopWatch();advancing=false;lastTime=-1}
  controls();
  v.muted=true;v.autoplay=true;
  if(reload===true || !v.hasAttribute('src')){
@@ -216,6 +251,7 @@ function swap(key){
  if(key==='overview')key='dan-opening';
  const n=++version,previous=$('.screen .visible');
  ++attempt;stopWatch();advancing=false;offerPlay=blockedPlayback;
+ lastTime=-1;kicked=false;needsReload=false;
  $$('.screen video').forEach(v=>{v.autoplay=false;v.pause();if(v!==previous)v.remove()});
  const intro=key==='dan-opening';
  const v=document.createElement('video');reel=v;
@@ -232,12 +268,8 @@ function swap(key){
  }
  v.addEventListener('loadeddata',reveal,{once:true});
  v.addEventListener('error',()=>{if(v===reel && v.error){reveal();recover(v)}});
- // A fulfilled play request alone doesn't guarantee that frames are advancing.
- v.addEventListener('timeupdate',()=>{
-  if(v!==reel||v.paused||v.currentTime<.03||!eligible()||advancing)return;
-  stopWatch();advancing=true;offerPlay=false;blockedPlayback=false;
-  reveal();controls();
- });
+ // Older browsers lack a callback for presented frames.
+ if(!v.requestVideoFrameCallback)v.addEventListener('timeupdate',()=>progress(v,v.currentTime));
  v.addEventListener('waiting',()=>{
   if(v!==reel||!eligible())return;
   advancing=false;controls();watch(v);
@@ -260,7 +292,7 @@ $('#app').innerHTML=`<header>${brand.replace('art/seal','assets/chapters/preview
 <div class="headline"><div class="eyebrow"><span></span></div><div class="chapter-title" role="heading" aria-level="2"></div></div>
 <nav class="spheres" aria-label="Chapters">${rail}</nav>
 <section class="story" aria-live="polite" aria-atomic="true"><div class="opening"></div><div class="rest"></div><div class="actions"></div></section>
-<button type="button" class="motion" aria-label="Play motion">${ico('play')}</button></div>
+<button type="button" class="motion" aria-label="Play background video">${ico('play')}</button></div>
 <dialog class="nav" aria-label="School menu"><div class="sheet"><h2>River Tech</h2><nav>${links+tour}</nav></div><button aria-label="Close" class="close">${ico('close')}</button></dialog>`
 const dialog=$('dialog');
 const pickHash=()=>subjects.findIndex(x=>'#chapter-'+x[0]===location.hash);
@@ -288,9 +320,10 @@ $$('.orb').forEach((el,i)=>{el.onclick=()=>pick(i);el.onpointermove=e=>{let b=el
 $('.menu').onclick=()=>{dialog.showModal();motion()};
 $('.close').onclick=()=>dialog.close();dialog.onclose=motion;dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 $('.motion').onclick=()=>{
- const play=!advancing||halted;
+ const play=!advancing||halted, retry=needsReload||Boolean(reel.error);
+ needsReload=false;
  blockedPlayback=false;offerPlay=false;halted=!play;
- motion(play && Boolean(reel.error));
+ motion(play && retry);
 };
 root.addEventListener('keydown',e=>{
  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
